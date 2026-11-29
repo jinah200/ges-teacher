@@ -4,39 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>1 · 여는 성찰 — 나는 무엇을 원하는가</title>
-<link rel="stylesheet" href="style.css?v=20261126c">
+<link rel="stylesheet" href="style.css?v=20261129d">
+<style>
+  .hl{background:linear-gradient(180deg,transparent 58%,#ffe4a0 58%);padding:0 .05em;}
+  .hl-g{background:linear-gradient(180deg,transparent 58%,#d2e7d8 58%);padding:0 .05em;color:var(--blue-d);font-weight:700;}
+  .reflect-wait{background:var(--bg-soft);border:1px dashed var(--line);border-radius:12px;padding:14px 16px;margin:10px 0 0;font-size:.9rem;color:var(--gray);line-height:1.65;}
+  #reflectFrame{width:100%;border:1px solid var(--line);border-radius:16px;background:#fbf7ef;display:block;}
+</style>
 </head>
 <body>
 <div class="wrap">
   <div class="mod-head"><span class="pill">1 · 여는 성찰</span><span class="pill">약 25분</span></div>
   <h1>나는, 무엇을 원하는가</h1>
-  <p class="lead">오늘 우리는 끝내 <b>앱 하나</b>를 만들어 나갑니다. 그런데 그 앱은 기술에서 시작하지 않습니다. <b>내가 교실에서 붙들고 있는 물음</b>에서 시작합니다. 지금 적는 한 문장이 오늘의 씨앗이 됩니다.</p>
-
-  <div class="epigraph">
-    <div class="t">강아지똥조차 민들레 한 송이를 피우는 거름이 됩니다. 하찮아 보이는 것은 없습니다 — 한 아이도, 오늘 하루의 작은 수업도.</div>
-    <div class="w">권정생 『강아지똥』의 뜻을 옮김</div>
-  </div>
+  <p class="lead">오늘 우리는 끝내 <span class="hl-g">앱 하나</span>를 만들어 나갑니다. 그런데 그 앱은 기술에서 시작하지 않습니다. <span class="hl">내가 교실에서 붙들고 있는 물음</span>에서 시작합니다. 지금 적는 한 문장이 오늘의 씨앗이 됩니다.</p>
 
   <h2>세 물음에 답하기</h2>
-  <p class="lead">정답은 없습니다. 짧아도 좋으니 지금 떠오르는 대로 적으세요. 이 문장은 <b>다음 모든 단계로 따라옵니다.</b> (적은 내용은 이 브라우저에만 남습니다.)</p>
-  <div class="journal" id="journal">
-    <label>1. 나는 AI에게 <b>무엇을 맡기고</b> 싶은가?</label>
-    <textarea data-j="give" placeholder="예: 반복되는 자료 만들기, 안내문 초안…"></textarea>
-    <label>2. 나는 교사로서 <b>무엇을 끝까지 지키고</b> 싶은가?</label>
-    <textarea data-j="keep" placeholder="예: 학생과의 눈 맞춤, 질문을 던지는 일…"></textarea>
-    <label>3. 오늘 <b>꼭 풀고 싶은 나의 물음</b> 하나는? <span class="hint">← 이것이 앱의 씨앗이 됩니다</span></label>
-    <textarea data-j="ask" placeholder="예: 발표를 두려워하는 아이도 자기 생각을 꺼내게 하려면?"></textarea>
-    <button class="save" id="jsave">내 성찰 저장</button>
-    <span class="hint" id="jhint"></span>
-  </div>
+  <p class="lead">정답은 없습니다. 짧아도 좋으니 지금 떠오르는 대로 적으세요. 저장하면 선생님들의 <span class="hl">공용 시트</span>에 담기고, 바로 아래에서 서로의 물음을 함께 볼 수 있습니다. 여기 적은 세 물음은 <b>다음 모든 단계로 따라옵니다.</b></p>
+  <div id="reflect-embed"></div>
 
   <h2>그럼에도, 씨앗을 심는 이유</h2>
-  <p class="lead">세상은 자주 저물어 가는 것처럼 보입니다. 그런 날에도 교실 문을 여는 이유를, 어두운 시대에도 <b>아이들 곁을 지켰던 우리 선생님들</b>에게 물어봅니다.</p>
+  <p class="lead">세상은 자주 저물어 가는 것처럼 보입니다. 그런 날에도 교실 문을 여는 이유를, 어두운 시대에도 <span class="hl">아이들 곁을 지켰던 선생님들</span>에게 물어봅니다.</p>
   <div class="thinkers">
     <div class="thinker">
       <div class="nm">권정생<span class="yr">1937–2007</span></div>
       <div class="bk">『강아지똥』</div>
-      <div class="ans">길가의 강아지똥조차 민들레 한 송이를 피우는 <b>거름</b>이 됩니다. 하찮아 보이는 것은 없습니다 — 한 아이도, 오늘 하루의 작은 수업도.</div>
+      <div class="ans">길가의 강아지똥조차 민들레 한 송이를 피우는 <b>거름</b>이 됩니다. 하찮아 보이는 것은 없습니다. 한 아이도, 오늘 하루의 작은 수업도.</div>
     </div>
     <div class="thinker">
       <div class="nm">이오덕<span class="yr">1925–2003</span></div>
@@ -46,34 +38,71 @@
     <div class="thinker">
       <div class="nm">김용택<span class="yr">1948–</span></div>
       <div class="bk">섬진강 시인 · 38년간 초등 교사</div>
-      <div class="ans">산골 작은 학교에서 평생 아이들과 살며 시를 썼습니다. 특별한 교육이 따로 있지 않습니다 — <b>아이들과 함께 보낸 하루하루</b>가 곧 수업이었습니다.</div>
+      <div class="ans">산골 작은 학교에서 평생 아이들과 살며 시를 썼습니다. 특별한 교육이 따로 있지 않았습니다. <b>아이들과 함께 보낸 하루하루</b>가 곧 수업이었습니다.</div>
     </div>
   </div>
 
   <h2>한 걸음 더 · 동반자와 대화하기 <span class="opt">선택</span></h2>
-  <p class="lead">조금 더 깊이 들어가고 싶다면, 위 사상가 중 한 사람과 대화해 보세요. 답을 구하기보다 <b>더 나은 물음</b>을 얻기 위한 것입니다. <b>어렵게 느껴지면 지나쳐도 괜찮습니다</b> — 오늘의 핵심은 위에 적은 <b>세 물음</b>이니까요.</p>
-  <p class="lead" style="margin-top:-.3em;color:var(--gray);font-size:.95rem;">아래에서 고른 뒤 <b>💬 복사 후 Gemini 열기</b>를 누르면, 프롬프트가 복사되고 Gemini가 새 창으로 열립니다. 입력창에 붙여넣기(Ctrl+V)만 하면 대화가 시작돼요.</p>
+  <p class="lead">조금 더 깊이 들어가고 싶다면, 위 사상가 중 한 분과 대화해 보세요. 답을 구하기보다 <span class="hl">더 나은 물음</span>을 얻기 위한 것입니다. 어렵게 느껴지면 지나쳐도 괜찮습니다. 오늘의 핵심은 위에 적은 세 물음이니까요.</p>
+  <p class="lead" style="margin-top:-.3em;color:var(--gray);font-size:.95rem;">아래에서 고른 뒤 <b>💬 복사 후 Gemini 열기</b>를 누르면, 프롬프트가 복사되고 Gemini가 새 창으로 열립니다. 입력창에 붙여넣기(Ctrl+V)만 하면 대화가 시작됩니다.</p>
   <div class="builder" data-b="thinker"></div>
 
   <div class="nextstep">
-    <span class="ns-t"><b>위에 저장한 세 물음</b>은 다음 〈2 · 소크라테스 문답법〉 화면 맨 위로 <b>그대로 따라옵니다.</b> 거기서 버튼 한 번으로 불러와, Gemini와 묻고 답하며 <b>앱 기획</b>으로 또렷하게 만듭니다.</span>
+    <span class="ns-t"><b>위에 저장한 세 물음</b>은 다음 〈2 · 소크라테스 문답법〉 화면 맨 위로 그대로 따라옵니다. 거기서 버튼 한 번으로 불러와, Gemini와 묻고 답하며 <span class="hl-g">앱 기획</span>으로 또렷하게 만듭니다.</span>
   </div>
   <div class="foot">생각하는 교사의 AI 수업 · 1 · 여는 성찰</div>
 </div>
-<script src="app.js?v=20261126c"></script>
-<script src="builder-engine.js?v=20261126c"></script>
-<script src="builders.js?v=20261126c"></script>
-<script src="builders-v2.js?v=20261126c"></script>
+<script src="app.js?v=20261129d"></script>
+<script src="builder-engine.js?v=20261129d"></script>
+<script src="builders.js?v=20261129d"></script>
+<script src="builders-v2.js?v=20261129d"></script>
 <script>
 (function(){
-  var K='reflect_journal', saved={};
-  try{ saved=JSON.parse(localStorage.getItem(K)||'{}'); }catch(e){}
-  document.querySelectorAll('#journal textarea').forEach(function(t){ if(saved[t.dataset.j]) t.value=saved[t.dataset.j]; });
-  document.getElementById('jsave').addEventListener('click',function(){
-    var o={}; document.querySelectorAll('#journal textarea').forEach(function(t){ o[t.dataset.j]=t.value; });
-    try{ localStorage.setItem(K,JSON.stringify(o)); document.getElementById('jhint').textContent='저장했습니다. 다음 단계에서 그대로 불러옵니다.'; }
-    catch(e){ document.getElementById('jhint').textContent='저장 공간이 가득 찼어요.'; }
-  });
+  // ▼ 구글 Apps Script 웹앱을 배포한 뒤 발급되는 /exec 주소를 여기에 붙여넣으세요.
+  //    (배포 전에는 아래 기본 입력 폼이 그대로 동작합니다.)
+  var REFLECT_APP_URL = '';
+
+  var K = 'reflect_journal';
+  var mount = document.getElementById('reflect-embed');
+
+  function syncDown(o){
+    try{ localStorage.setItem(K, JSON.stringify({give:o.give||'', keep:o.keep||'', ask:o.ask||''})); }catch(e){}
+  }
+
+  if (REFLECT_APP_URL) {
+    // 1) 배포됨 — 시트 연동 웹앱을 임베드(폼 + 함께 보기)
+    var f = document.createElement('iframe');
+    f.id = 'reflectFrame';
+    f.src = REFLECT_APP_URL;
+    f.style.height = '760px';
+    mount.appendChild(f);
+    window.addEventListener('message', function(ev){
+      var d = ev.data || {};
+      if (d.type === 'reflect-height' && d.h) { f.style.height = Math.max(420, d.h) + 'px'; }
+      if (d.type === 'reflect-saved') { syncDown(d); }
+    });
+  } else {
+    // 2) 미배포 — 이 브라우저에만 저장하는 기본 폼으로 동작
+    mount.innerHTML =
+      '<div class="journal" id="journal">' +
+      '<label>1. 나는 AI에게 <span class="hl">무엇을 맡기고</span> 싶은가?</label>' +
+      '<textarea data-j="give" placeholder="예: 반복되는 자료 만들기, 안내문 초안…"></textarea>' +
+      '<label>2. 나는 교사로서 <span class="hl">무엇을 끝까지 지키고</span> 싶은가?</label>' +
+      '<textarea data-j="keep" placeholder="예: 학생과 눈 맞추는 시간, 먼저 질문을 건네는 일…"></textarea>' +
+      '<label>3. 오늘 <span class="hl">꼭 풀고 싶은 나의 물음</span> 하나는? <span class="hint">← 이것이 앱의 씨앗이 됩니다</span></label>' +
+      '<textarea data-j="ask" placeholder="예: 발표를 어려워하는 아이도 제 생각을 꺼내게 하려면?"></textarea>' +
+      '<button class="save" id="jsave">내 성찰 저장</button><span class="hint" id="jhint"></span>' +
+      '</div>' +
+      '<div class="reflect-wait">※ 서로의 성찰을 함께 보는 화면은 구글시트 연결(웹앱 배포) 후에 열립니다.</div>';
+    var saved = {};
+    try{ saved = JSON.parse(localStorage.getItem(K) || '{}'); }catch(e){}
+    mount.querySelectorAll('#journal textarea').forEach(function(t){ if (saved[t.dataset.j]) t.value = saved[t.dataset.j]; });
+    document.getElementById('jsave').addEventListener('click', function(){
+      var o = {}; mount.querySelectorAll('#journal textarea').forEach(function(t){ o[t.dataset.j] = t.value; });
+      syncDown(o);
+      document.getElementById('jhint').textContent = '저장했습니다. 다음 단계에서 그대로 불러옵니다.';
+    });
+  }
 })();
 </script>
 </body>
