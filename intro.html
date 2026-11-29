@@ -60,7 +60,7 @@
 (function(){
   // ▼ 구글 Apps Script 웹앱을 배포한 뒤 발급되는 /exec 주소를 여기에 붙여넣으세요.
   //    (배포 전에는 아래 기본 입력 폼이 그대로 동작합니다.)
-  var REFLECT_APP_URL = '';
+  var REFLECT_APP_URL = 'https://script.google.com/macros/s/AKfycbx7f2larR4VRrIKWMLOF7-V1FvjPBmx87GcBS6QewubORqEEEfQeQrcmTls8ITUD2FDow/exec';
 
   var K = 'reflect_journal';
   var mount = document.getElementById('reflect-embed');
@@ -74,12 +74,13 @@
     var f = document.createElement('iframe');
     f.id = 'reflectFrame';
     f.src = REFLECT_APP_URL;
-    f.style.height = '760px';
+    f.style.height = '860px';
+    f.setAttribute('loading','lazy');
     mount.appendChild(f);
     window.addEventListener('message', function(ev){
       var d = ev.data || {};
-      if (d.type === 'reflect-height' && d.h) { f.style.height = Math.max(420, d.h) + 'px'; }
-      if (d.type === 'reflect-saved') { syncDown(d); }
+      if (d && d.type === 'reflect-height' && d.h) { f.style.height = Math.max(520, d.h) + 'px'; }
+      if (d && d.type === 'reflect-saved') { syncDown(d); }
     });
   } else {
     // 2) 미배포 — 이 브라우저에만 저장하는 기본 폼으로 동작
