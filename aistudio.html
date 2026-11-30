@@ -6,21 +6,48 @@
     <title>Google AI Studio, 안심하고 만들기 — 교사용 실습 도우미</title>
     <!-- Tailwind CSS 로드 -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts (Inter & Noto Sans KR) -->
+    <script>
+      // 교안 공유 팔레트로 색 스케일을 리맵(크림·전나무 초록·황금·크랜베리)
+      tailwind.config = { theme: { extend: {
+        colors: {
+          slate:{50:'#fbf7ef',100:'#f4eee0',200:'#e7ddcf',300:'#d8ccb8',400:'#b3a593',500:'#8c8070',600:'#6d645a',700:'#534c43',800:'#3a342d',900:'#2b2622',950:'#231f1a'},
+          blue:{50:'#e9f1ec',100:'#d6e6da',200:'#b9d3c1',300:'#8fb89e',400:'#5f9a76',500:'#2f6b4a',600:'#27603f',700:'#20503a',800:'#1a4230',900:'#153626',950:'#0e2419'},
+          sky:{50:'#e9f1ec',100:'#d6e6da',200:'#b9d3c1',300:'#8fb89e',400:'#5f9a76',500:'#2f6b4a',600:'#27603f',700:'#20503a',800:'#1a4230',900:'#153626'},
+          teal:{50:'#e9f1ec',100:'#d6e6da',200:'#b9d3c1',300:'#8fb89e',400:'#5f9a76',500:'#2f6b4a',600:'#27603f',700:'#20503a',800:'#1a4230',900:'#153626'},
+          indigo:{50:'#e6ede9',100:'#cdddd4',200:'#9fbcab',300:'#6f9880',400:'#437358',500:'#20503a',600:'#1a4230',700:'#153626',800:'#123023',900:'#0d241a'},
+          emerald:{50:'#f9f1dc',100:'#f3e6c2',200:'#e8cf93',300:'#dab75f',400:'#cfa23c',500:'#c99a2e',600:'#a87d20',700:'#856119',800:'#654a16',900:'#4c3711'},
+          green:{50:'#e9f1ec',100:'#d6e6da',200:'#b9d3c1',300:'#8fb89e',400:'#5f9a76',500:'#3f7a52',600:'#346542',700:'#2a5236',800:'#214129',900:'#18311f'},
+          amber:{50:'#f9f1dc',100:'#f3e6c2',200:'#e8cf93',300:'#dab75f',400:'#cfa23c',500:'#c99a2e',600:'#a87d20',700:'#856119',800:'#654a16',900:'#4c3711'},
+          yellow:{50:'#f9f1dc',100:'#f3e6c2',200:'#e8cf93',300:'#dab75f',400:'#cfa23c',500:'#c99a2e',600:'#a87d20',700:'#856119',800:'#654a16',900:'#4c3711'},
+          red:{50:'#fbeaea',100:'#f6d6d8',200:'#ecb3b7',300:'#dd868c',400:'#c75a62',500:'#b0303a',600:'#982832',700:'#7c2028',800:'#641a20',900:'#4f151a'},
+          rose:{50:'#fbeaea',100:'#f6d6d8',200:'#ecb3b7',300:'#dd868c',400:'#c75a62',500:'#b0303a',600:'#982832',700:'#7c2028',800:'#641a20',900:'#4f151a'},
+          purple:{50:'#f1e9ec',100:'#e6d6dc',200:'#d3b4c0',300:'#b98b9d',400:'#a06f81',500:'#8a5a66',600:'#754a57',700:'#5e3b46',800:'#4a2f38',900:'#3b252c'}
+        },
+        fontFamily:{
+          sans:['Pretendard Variable','Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','sans-serif'],
+          serif:['Noto Serif KR','Nanum Myeongjo','serif']
+        }
+      } } };
+    </script>
+    <!-- Google Fonts (교안 공유 글꼴) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@500;600;700;900&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Inter', 'Noto Sans KR', sans-serif;
-            background-color: #f8fafc;
-            color: #0f172a;
+            font-family: 'Pretendard Variable','Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+            background-color: #fbf7ef;
+            color: #2b2622;
         }
+        /* 제목은 교안과 같은 명조 */
+        h1, h2 { font-family: 'Noto Serif KR','Nanum Myeongjo',serif; letter-spacing: -.01em; }
+        /* 흰 카드 바탕을 종이 크림으로 (교안 --card) */
+        .bg-white { background-color: #fffdf8 !important; }
 
         /* 상단 탭 활성화 스타일 */
         .tab-active {
-            color: #1d4ed8;
-            border-bottom: 2.5px solid #1d4ed8;
+            color: #20503a;
+            border-bottom: 2.5px solid #20503a;
             font-weight: 700;
         }
 
@@ -55,7 +82,7 @@
             height: 5px;
         }
         .thin-scroll::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
+            background: #d8ccb8;
             border-radius: 9999px;
         }
     </style>
