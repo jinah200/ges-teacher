@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google AI Studio, 안심하고 만들기 — 교사용 실습 도우미</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Inter & Noto Sans KR) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        /* 상단 탭 활성화 스타일 */
+        .tab-active {
+            color: #1d4ed8;
+            border-bottom: 2.5px solid #1d4ed8;
+            font-weight: 700;
+        }
+
+        /* 과금 주의 핫스팟 맥박 애니메이션 */
+        @keyframes pulse-ring {
+            0% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65);
+            }
+            70% {
+                box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+            }
+        }
+        .hotspot-pulse {
+            animation: pulse-ring 1.8s infinite;
+        }
+
+        /* 실제 AI Studio 메인 카드의 무지개빛 글로우 효과 */
+        .studio-rainbow-glow {
+            box-shadow:
+                -6px -6px 20px rgba(59, 130, 246, 0.35),
+                6px -6px 20px rgba(245, 158, 11, 0.35),
+                6px 6px 20px rgba(16, 185, 129, 0.35),
+                -6px 6px 20px rgba(168, 85, 247, 0.25);
+        }
+
+        /* 스크롤바 깔끔하게 처리 */
+        .thin-scroll::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        .thin-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+    <!-- ========================================================= -->
+    <!-- 상단 헤더 & 네비게이션 -->
+    <!-- ========================================================= -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0">
+                        AI
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
+                                Google AI Studio, 안심하고 만들기
+                            </h1>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">
+                                교사용 실습 도우미
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-500">
+                            요금 걱정은 내려놓으셔도 됩니다. 메뉴를 미리 눌러 보며, 생각보다 쉽고 안전하게 앱을 만드는 길을 함께 익혀요.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 핵심 안심 배지 -->
+                <div class="flex items-center gap-2 text-xs font-semibold">
+                    <span class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 border border-blue-200">
+                        🛡️ 결제 카드 미등록 시 과금 0원
+                    </span>
+                </div>
+            </div>
+
+            <!-- 메인 탭 네비게이션 -->
+            <nav class="flex items-center gap-1 sm:gap-6 overflow-x-auto thin-scroll -mb-px">
+                <button onclick="switchMainTab('simulator')" id="tab-btn-simulator" class="tab-active py-3 px-2 sm:px-3 text-xs sm:text-sm whitespace-nowrap transition-colors cursor-pointer">
+                    🖥️ 1. 화면 미리 눌러 보기
+                </button>
+                <button onclick="switchMainTab('ideas')" id="tab-btn-ideas" class="py-3 px-2 sm:px-3 text-xs sm:text-sm text-slate-500 hover:text-slate-800 whitespace-nowrap transition-colors cursor-pointer">
+                    💡 2. 수업에 바로 쓰는 앱 아이디어 6
+                </button>
+                <button onclick="switchMainTab('checklist')" id="tab-btn-checklist" class="py-3 px-2 sm:px-3 text-xs sm:text-sm text-slate-500 hover:text-slate-800 whitespace-nowrap transition-colors cursor-pointer">
+                    ✅ 3. 요금 안심 체크리스트
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- 메인 콘텐츠 영역 -->
+    <!-- ========================================================= -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- 섹션 1: 실제 Google AI Studio 정밀 재현 시뮬레이터 -->
+        <!-- ========================================================= -->
+        <section id="section-simulator" class="space-y-5">
+            <!-- 안심·쉬움 강조 카드 -->
+            <div class="bg-white border border-emerald-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+                <div class="flex items-start gap-3">
+                    <span class="text-2xl shrink-0">🌱</span>
+                    <div class="space-y-2">
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900">선생님, 요금 걱정부터 내려놓으셔도 됩니다.</h2>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Google AI Studio는 <strong class="text-emerald-700">결제 카드를 등록하지 않으면 요금이 0원</strong>입니다. 무료 한도를 넘겨도 요금이 청구되는 게 아니라 잠깐 멈출 뿐이에요. 그러니 마음 편히 이것저것 눌러 보셔도 됩니다.
+                        </p>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            그리고 생각보다 <strong class="text-blue-700">훨씬 쉽습니다.</strong> 코드를 몰라도 괜찮아요 — 만들고 싶은 걸 말로 설명하면 AI가 작동하는 앱을 지어 줍니다. 아래 화면을 한 번씩 눌러 보며, 어디를 살펴보면 되는지만 가볍게 익혀 두세요.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 상단 안내 배너 -->
+            <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start sm:items-center gap-3">
+                    <span class="text-xl shrink-0">👆</span>
+                    <div class="text-xs sm:text-sm text-blue-950 leading-relaxed">
+                        <strong>한번 눌러 볼까요.</strong> 아래는 실제 Google AI Studio 화면을 본떠 만든 연습용 화면입니다. <strong>빨간 점(●)</strong>이 깜빡이는 곳을 눌러 보면, 요금과 관련해 어디를 챙기면 되는지 미리 알아 둘 수 있어요.
+                    </div>
+                </div>
+                <button onclick="selectSimMenu('playground')" class="px-3 py-1.5 rounded-lg bg-white border border-blue-200 text-blue-700 hover:bg-blue-100 text-xs font-bold shrink-0 cursor-pointer transition-colors">
+                    ↺ 초기화면으로
+                </button>
+            </div>
+
+            <!-- 2단 레이아웃: 좌측 모사 UI (8컬럼) + 우측 교안 설명 (4컬럼) -->
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+                <!-- 좌측: 실제 Google AI Studio 화면을 정밀 재현한 모사 UI -->
+                <div class="xl:col-span-8 bg-white rounded-2xl border border-slate-300 shadow-lg overflow-hidden select-none">
+                    <!-- 브라우저 상단 바 -->
+                    <div class="bg-[#f1f3f4] border-b border-slate-200 px-3.5 py-2 flex items-center justify-between">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56] shrink-0"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e] shrink-0"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f] shrink-0"></span>
+                            <span id="sim-url-bar" class="ml-2 text-[11px] text-slate-600 font-mono bg-white px-2.5 py-0.5 rounded-md border border-slate-200/80 truncate">
+                                aistudio.google.com/prompts/new_chat
+                            </span>
+                        </div>
+                        <span class="text-[10px] font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200 shrink-0 ml-2">
+                            연습용 미리보기 화면
+                        </span>
+                    </div>
+
+                    <!-- AI Studio 내부 3단 레이아웃 -->
+                    <div class="grid grid-cols-12 min-h-[580px] text-xs bg-white">
+                        
+                        <!-- 1) 좌측 사이드바 (실제 Google AI Studio 좌측 패널 완벽 재현) -->
+                        <div class="col-span-4 sm:col-span-3 bg-[#f8f9fa] border-r border-slate-200/90 p-2.5 flex flex-col justify-between">
+                            <div class="space-y-3.5">
+                                <!-- 로고 + 사이드바 접기 아이콘 -->
+                                <div class="flex items-center justify-between px-1.5 pt-0.5">
+                                    <span class="font-bold text-[#1f1f1f] text-[13px] tracking-tight truncate">Google AI Studio</span>
+                                    <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+                                </div>
+                                
+                                <!-- EXPLORE -->
+                                <div>
+                                    <div class="text-[9.5px] font-semibold text-slate-500 tracking-wider px-2 mb-1">EXPLORE</div>
+                                    <button onclick="selectSimMenu('playground')" id="sim-btn-playground" class="sim-nav-btn w-full text-left px-2 py-1.5 rounded-full bg-[#e8eaed] font-semibold text-[#1f1f1f] flex items-center gap-2 text-[11.5px] cursor-pointer transition-colors">
+                                        <svg class="w-3.5 h-3.5 text-slate-800 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>
+                                        <span>Playground</span>
+                                    </button>
+                                    <div class="px-2 py-1.5 text-slate-600 flex items-center gap-2 text-[11.5px]">
+                                        <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+                                        <span>History</span>
+                                    </div>
+                                </div>
+
+                                <!-- BUILD -->
+                                <div>
+                                    <div class="text-[9.5px] font-semibold text-slate-500 tracking-wider px-2 mb-1">BUILD</div>
+                                    <div class="px-2 py-1.5 text-slate-600 flex items-center gap-2 text-[11.5px]">
+                                        <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                        <span>New app</span>
+                                    </div>
+                                    <!-- 핫스팟 1: My apps -->
+                                    <button onclick="selectSimMenu('myapps')" id="sim-btn-myapps" class="sim-nav-btn w-full text-left px-2 py-1.5 rounded-full hover:bg-red-50 text-[#1f1f1f] font-medium flex items-center justify-between border border-red-300 bg-red-50/40 transition-all cursor-pointer text-[11.5px] mt-0.5">
+                                        <span class="flex items-center gap-2 truncate">
+                                            <svg class="w-3.5 h-3.5 text-slate-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                                            <span class="truncate">My apps</span>
+                                        </span>
+                                        <span class="w-2 h-2 rounded-full bg-red-500 hotspot-pulse shrink-0"></span>
+                                    </button>
+                                    <div class="px-2 py-1.5 text-slate-600 flex items-center gap-2 text-[11.5px]">
+                                        <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                        <span>Gallery</span>
+                                    </div>
+                                </div>
+
+                                <!-- MANAGE -->
+                                <div>
+                                    <div class="text-[9.5px] font-semibold text-slate-500 tracking-wider px-2 mb-1">MANAGE</div>
+                                    <!-- 핫스팟 2: Dashboard -->
+                                    <button onclick="selectSimMenu('dashboard')" id="sim-btn-dashboard" class="sim-nav-btn w-full text-left px-2 py-1.5 rounded-full hover:bg-red-50 text-[#1f1f1f] font-medium flex items-center justify-between border border-red-300 bg-red-50/40 transition-all cursor-pointer text-[11.5px]">
+                                        <span class="flex items-center gap-2 truncate">
+                                            <svg class="w-3.5 h-3.5 text-slate-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20v-6M6 20V10M18 20V4"/></svg>
+                                            <span class="truncate">Dashboard</span>
+                                        </span>
+                                        <span class="flex items-center gap-1 shrink-0">
+                                            <span class="w-2 h-2 rounded-full bg-red-500 hotspot-pulse"></span>
+                                            <span class="text-slate-400 text-[10px]">›</span>
+                                        </span>
+                                    </button>
+                                    <div class="px-2 py-1.5 text-slate-600 flex items-center justify-between text-[11.5px] mt-0.5">
+                                        <span class="flex items-center gap-2 truncate">
+                                            <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                            <span class="truncate">Documentation</span>
+                                        </span>
+                                        <span class="text-slate-400 text-[10px]">›</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 좌측 하단 유틸리티 영역 (실제 스크린샷의 배너 + 4개 아이콘 바 + 프로필) -->
+                            <div class="pt-3 space-y-1.5">
+                                <!-- 하단 안내 카드 모사 -->
+                                <div class="hidden sm:block p-2 rounded-xl bg-white border border-slate-200/90 shadow-xs">
+                                    <div class="text-[10px] font-bold text-slate-800">무료로 쓰는 중</div>
+                                    <div class="text-[9px] text-slate-500 leading-snug mt-0.5">카드 미등록 — 요금 걱정 없음</div>
+                                </div>
+
+                                <!-- 4개 아이콘 줄 (알림, 설정, 검색, 열쇠 API Key) -->
+                                <div class="grid grid-cols-4 gap-1 bg-white border border-slate-200/90 rounded-xl p-1">
+                                    <div class="flex items-center justify-center py-1 text-slate-500" title="알림">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                                    </div>
+                                    <div class="flex items-center justify-center py-1 text-slate-500" title="설정">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                                    </div>
+                                    <div class="flex items-center justify-center py-1 text-slate-500" title="검색">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                    </div>
+                                    <!-- 핫스팟 3: 열쇠(API Key) 아이콘 버튼 -->
+                                    <button onclick="selectSimMenu('apikey')" id="sim-btn-apikey" title="Get API key (클릭하여 티어 확인)" class="relative flex items-center justify-center py-1 rounded-lg bg-red-50 border border-red-300 text-slate-800 hover:bg-red-100 cursor-pointer transition-all">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                                        <span class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-red-500 hotspot-pulse"></span>
+                                    </button>
+                                </div>
+
+                                <!-- 계정 프로필 바 -->
+                                <div class="flex items-center justify-between px-2 py-1.5 bg-white border border-slate-200/90 rounded-xl text-[10px] text-slate-600">
+                                    <div class="flex items-center gap-1.5 truncate">
+                                        <span class="w-4 h-4 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-[9px] shrink-0">T</span>
+                                        <span class="truncate">teacher@school...</span>
+                                    </div>
+                                    <span class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-[9px] font-bold text-slate-600 shrink-0">FREE</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2) 중앙 작업 화면 (실제 Playground 메인 화면 및 전환 뷰) -->
+                        <div class="col-span-8 sm:col-span-6 p-3.5 bg-white flex flex-col justify-between">
+                            <!-- 상단 Playground 헤더 바 -->
+                            <div class="flex items-center justify-between pb-2 border-b border-slate-100 text-[11px] text-slate-500">
+                                <span id="sim-center-header" class="font-medium text-slate-800">Playground</span>
+                                <div class="flex items-center gap-3 text-slate-500">
+                                    <span title="공유">☍</span>
+                                    <span title="프롬프트 비교">✎</span>
+                                    <span title="새 프롬프트">+</span>
+                                    <span title="더보기">⋮</span>
+                                </div>
+                            </div>
+
+                            <!-- 동적 중앙 콘텐츠 영역 -->
+                            <div id="sim-center-view" class="my-auto py-3">
+                                <!-- JS로 초기 Playground 화면 또는 선택한 메뉴 화면 렌더링 -->
+                            </div>
+
+                            <!-- 하단 프롬프트 입력 바 (실제 스크린샷 하단 바 정밀 재현) -->
+                            <div class="p-2.5 rounded-2xl border border-slate-300/90 bg-[#f8f9fa] space-y-2">
+                                <div class="px-1.5 text-[10.5px] text-slate-400">Start typing a prompt to see what our models can do</div>
+                                <div class="flex items-center justify-between pt-0.5 gap-1">
+                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                        <span class="w-5 h-5 rounded-full border border-slate-300 bg-white flex items-center justify-center text-slate-600 text-[11px]">+</span>
+                                        <span class="px-2 py-0.5 rounded-full border border-slate-300 bg-white text-[9.5px] text-slate-700 font-medium">🎛️ Tools</span>
+                                        <button onclick="selectSimMenu('runsettings')" class="px-2 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[9.5px] text-blue-700 font-medium flex items-center gap-1 cursor-pointer hover:bg-blue-100 transition-colors" title="클릭하여 검색 도구 과금 주의사항 확인">
+                                            <span>G Grounding with Google Search</span>
+                                            <span class="text-blue-400">×</span>
+                                        </button>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-full bg-[#e8eaed] text-slate-600 font-semibold text-[10px] shrink-0">Run Ctrl ↵</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3) 우측 Run settings 패널 (실제 우측 설정창 정밀 재현) -->
+                        <div class="hidden sm:flex sm:col-span-3 bg-white border-l border-slate-200/90 p-2.5 flex-col justify-between text-[11px]">
+                            <div class="space-y-2.5">
+                                <!-- 상단 헤더: Run settings / <> Get code -->
+                                <div class="flex items-center justify-between pb-1.5 border-b border-slate-100">
+                                    <span class="font-semibold text-slate-800">Run settings</span>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="px-1.5 py-0.5 rounded border border-slate-200 text-[9px] text-slate-600 font-mono">&lt;&gt; Get code</span>
+                                        <span class="text-slate-400 text-[11px]">×</span>
+                                    </div>
+                                </div>
+
+                                <!-- 핫스팟 4: 모델 선택 카드 -->
+                                <button onclick="selectSimMenu('runsettings')" id="sim-btn-runsettings" class="w-full text-left p-2 rounded-xl border border-red-300 bg-red-50/40 hover:bg-red-50 transition-all cursor-pointer">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-bold text-slate-800 text-[11px]">Gemini Flash</span>
+                                        <span class="w-2 h-2 rounded-full bg-red-500 hotspot-pulse"></span>
+                                    </div>
+                                    <div class="text-[9.5px] text-slate-400 font-mono">gemini-2.5-flash</div>
+                                    <div class="text-[9.5px] text-slate-500 mt-1 leading-tight">초저비용·고속 가성비 모델 (교육용 권장)</div>
+                                </button>
+
+                                <!-- System instructions 카드 -->
+                                <div class="p-2 rounded-xl border border-slate-200 bg-white">
+                                    <div class="font-semibold text-slate-800 text-[10.5px]">System instructions</div>
+                                    <div class="text-[9.5px] text-slate-400 mt-0.5 leading-tight">Optional tone and style instructions for the model</div>
+                                </div>
+
+                                <!-- Thinking level 드롭다운 -->
+                                <div class="space-y-1">
+                                    <div class="font-semibold text-slate-700 text-[10.5px]">Thinking level</div>
+                                    <div class="flex items-center justify-between px-2 py-1.5 rounded-lg border border-slate-200 bg-[#f8f9fa] text-[10px] text-slate-700">
+                                        <span>Low (토큰 절약 권장)</span>
+                                        <span>▾</span>
+                                    </div>
+                                </div>
+
+                                <!-- Tools 토글 스위치 목록 (실제 스크린샷과 동일) -->
+                                <div class="space-y-2 pt-1.5 border-t border-slate-100">
+                                    <div class="flex items-center justify-between text-[10px] font-semibold text-slate-500">
+                                        <span>Tools</span>
+                                        <span>⌃</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-[10px] text-slate-700">
+                                        <span>Structured outputs</span>
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="text-[9px] text-slate-400">Edit</span>
+                                            <span class="w-6 h-3.5 rounded-full bg-slate-200 relative inline-block"><span class="w-2.5 h-2.5 rounded-full bg-white absolute left-0.5 top-0.5"></span></span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between text-[10px] text-slate-700">
+                                        <span>Code execution</span>
+                                        <span class="w-6 h-3.5 rounded-full bg-slate-200 relative inline-block"><span class="w-2.5 h-2.5 rounded-full bg-white absolute left-0.5 top-0.5"></span></span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-[10px] text-slate-700">
+                                        <span>Function calling</span>
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="text-[9px] text-slate-400">Edit</span>
+                                            <span class="w-6 h-3.5 rounded-full bg-slate-200 relative inline-block"><span class="w-2.5 h-2.5 rounded-full bg-white absolute left-0.5 top-0.5"></span></span>
+                                        </div>
+                                    </div>
+                                    <button onclick="selectSimMenu('runsettings')" class="w-full flex items-center justify-between text-[10px] text-slate-900 font-semibold cursor-pointer text-left hover:text-blue-700" title="클릭하여 Grounding 비용 안내 확인">
+                                        <span class="truncate pr-1">Grounding with Google Search</span>
+                                        <span class="w-6 h-3.5 rounded-full bg-slate-900 relative inline-block shrink-0"><span class="w-2.5 h-2.5 rounded-full bg-white absolute right-0.5 top-0.5"></span></span>
+                                    </button>
+                                    <div class="flex items-center justify-between text-[10px] text-slate-700">
+                                        <span>URL context</span>
+                                        <span class="w-6 h-3.5 rounded-full bg-slate-200 relative inline-block"><span class="w-2.5 h-2.5 rounded-full bg-white absolute left-0.5 top-0.5"></span></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button onclick="selectSimMenu('runsettings')" class="flex items-center justify-between pt-2 border-t border-slate-100 text-[10px] font-semibold text-slate-600 cursor-pointer hover:text-slate-900">
+                                <span>Advanced settings</span>
+                                <span>⌄</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 우측: 선택한 메뉴에 대한 신뢰로운 교안 설명 패널 (4컬럼) -->
+                <div class="xl:col-span-4 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm sticky top-24" id="sim-guide-panel">
+                    <div id="guide-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold mb-3">
+                        <span>✅ 핵심 메뉴 가이드</span>
+                    </div>
+                    <h3 id="guide-title" class="text-lg sm:text-xl font-bold text-slate-900 mb-2 leading-snug">
+                        왼쪽 화면의 빨간 점(●)을 하나씩 눌러 보세요
+                    </h3>
+                    <p id="guide-summary" class="text-sm text-slate-600 leading-relaxed mb-4">
+                        Google AI Studio에서 요금과 관련해 챙기면 좋은 자리는 네 곳(<strong>Dashboard, My apps, 🔑 API Keys, Run settings</strong>)입니다. 눌러 보면 각 화면에서 무엇을 보면 되는지 차근차근 안내해 드려요.
+                    </p>
+
+                    <div id="guide-steps" class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200/80 text-sm">
+                        <!-- JS로 동적 업데이트 -->
+                    </div>
+
+                    <!-- 빠른 메뉴 전환 버튼 -->
+                    <div class="mt-5 pt-4 border-t border-slate-100">
+                        <div class="text-xs font-semibold text-slate-400 mb-2.5">핵심 메뉴 바로가기:</div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="selectSimMenu('dashboard')" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-xs font-semibold text-slate-700 transition-colors cursor-pointer text-left">
+                                📊 Dashboard<br><span class="text-[10px] font-normal text-slate-500">월간 지출 한도</span>
+                            </button>
+                            <button onclick="selectSimMenu('myapps')" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-xs font-semibold text-slate-700 transition-colors cursor-pointer text-left">
+                                📱 My apps<br><span class="text-[10px] font-normal text-slate-500">외부 배포 종료</span>
+                            </button>
+                            <button onclick="selectSimMenu('apikey')" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-xs font-semibold text-slate-700 transition-colors cursor-pointer text-left">
+                                🔑 API Keys<br><span class="text-[10px] font-normal text-slate-500">무료 티어 확인</span>
+                            </button>
+                            <button onclick="selectSimMenu('runsettings')" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-xs font-semibold text-slate-700 transition-colors cursor-pointer text-left">
+                                ⚙️ Run settings<br><span class="text-[10px] font-normal text-slate-500">가성비 모델 선택</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 섹션 2: 교육자에게 유용한 웹앱 개발 아이디어 6선 -->
+        <!-- ========================================================= -->
+        <section id="section-ideas" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">🏫 수업에 바로 쓰는 앱 아이디어 여섯 가지</h2>
+                    <p class="text-sm text-slate-600 mt-1">
+                        각 카드의 <strong>[프롬프트 복사]</strong> 버튼을 눌러 Google AI Studio의 <code class="bg-slate-200/70 px-1.5 py-0.5 rounded text-xs">New app</code>에 붙여넣기만 하면 됩니다. 요금이 새지 않도록, 안전장치 문구를 미리 넣어 두었어요.
+                    </p>
+                </div>
+
+                <!-- 카테고리 필터 -->
+                <div class="flex flex-wrap gap-1.5" id="idea-filters">
+                    <button onclick="filterIdeas('all', this)" class="filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-blue-600 text-white cursor-pointer">전체 (6)</button>
+                    <button onclick="filterIdeas('class', this)" class="filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer">수업·활동</button>
+                    <button onclick="filterIdeas('eval', this)" class="filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer">평가·피드백</button>
+                    <button onclick="filterIdeas('admin', this)" class="filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer">학급경영·업무</button>
+                </div>
+            </div>
+
+            <!-- 아이디어 카드 그리드 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="ideas-grid">
+                
+                <!-- 아이디어 1 -->
+                <div class="idea-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between" data-category="eval">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-purple-50 text-purple-700">📝 평가·피드백</span>
+                            <span class="text-xs text-emerald-600 font-semibold">💰 API 호출 최소화 설계</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">1. 서술형·논술형 답변 루브릭 자동 채점 & 피드백기</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            교사가 평가 기준(루브릭)과 학생 답안을 붙여넣으면, <strong>점수·잘한 점·보완할 점·학생용 격려 피드백</strong>을 표 형태로 즉시 생성해 줍니다.
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+                        <div class="text-xs font-bold text-slate-700 mb-1.5">복붙용 프롬프트 미리보기:</div>
+                        <p id="prompt-idea-1" class="text-xs text-slate-600 leading-relaxed mb-3">교사용 서술형 평가 피드백 웹앱을 만들어 줘. 입력창은 [평가 기준(루브릭)]과 [학생 답안] 두 개로 구성하고, '피드백 생성' 버튼을 누를 때만 Gemini Flash 모델을 호출해 줘. 결과는 1) 성취수준(상/중/하), 2) 강점, 3) 개선 제안을 깔끔한 카드로 보여주고 복사 버튼을 달아 줘. (안전장치: maxOutputTokens 600 제한, 자동 호출 금지, 대기 중 버튼 비활성화)</p>
+                        <button onclick="copyText('prompt-idea-1', this)" class="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center gap-1.5">
+                            <span>📋</span> <span>프롬프트 복사하기</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 아이디어 2 -->
+                <div class="idea-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between" data-category="class">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-blue-50 text-blue-700">🎯 수업·활동</span>
+                            <span class="text-xs text-emerald-600 font-semibold">💰 1회 호출로 퀴즈 세트 생성</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">2. 교과서 지문 기반 즉석 형성평가 퀴즈 쇼 앱</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            오늘 배운 수업 텍스트나 핵심 개념을 입력하면 <strong>객관식·OX 퀴즈 5문항</strong>을 즉시 만들고, 화면에서 바로 학생들과 퀴즈를 풀 수 있는 인터랙티브 앱입니다.
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+                        <div class="text-xs font-bold text-slate-700 mb-1.5">복붙용 프롬프트 미리보기:</div>
+                        <p id="prompt-idea-2" class="text-xs text-slate-600 leading-relaxed mb-3">수업 지문을 입력하면 4지선다 퀴즈 5개를 생성해 주는 인터랙티브 퀴즈 웹앱을 만들어 줘. API는 '퀴즈 만들기' 버튼 클릭 시 1회만 Gemini Flash 모델로 JSON 형식으로 받아오고, 이후 학생이 문제를 풀고 정답을 확인하는 과정은 API 호출 없이 브라우저에서 동작하게 해 줘. (안전장치: maxOutputTokens 800 제한, 중복 클릭 방지)</p>
+                        <button onclick="copyText('prompt-idea-2', this)" class="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center gap-1.5">
+                            <span>📋</span> <span>프롬프트 복사하기</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 아이디어 3 -->
+                <div class="idea-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between" data-category="admin">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-amber-50 text-amber-700">🏫 학급경영·업무</span>
+                            <span class="text-xs text-emerald-600 font-semibold">💰 단문 생성으로 초저비용</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">3. 가정통신문 & 학부모 알림장 다정·공손 변환기</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            전달해야 할 핵심 메모(예: "내일 현장학습 도시락, 8시 40분까지")만 적으면 <strong>초등·중등 학부모님 눈높이에 맞춘 정중하고 따뜻한 안내문</strong>으로 다듬어 줍니다.
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+                        <div class="text-xs font-bold text-slate-700 mb-1.5">복붙용 프롬프트 미리보기:</div>
+                        <p id="prompt-idea-3" class="text-xs text-slate-600 leading-relaxed mb-3">교사가 핵심 전달 사항만 적으면 정중하고 따뜻한 학부모 알림장/가정통신문 문구로 변환해 주는 웹앱을 만들어 줘. 어조 선택(친근한 버전 / 공식적인 버전) 버튼을 두고, '문구 생성' 클릭 시에만 Gemini Flash-Lite 모델을 호출해 줘. (안전장치: maxOutputTokens 500 제한, 자동 호출 금지)</p>
+                        <button onclick="copyText('prompt-idea-3', this)" class="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center gap-1.5">
+                            <span>📋</span> <span>프롬프트 복사하기</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 아이디어 4 -->
+                <div class="idea-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between" data-category="class">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-blue-50 text-blue-700">🎯 수업·활동</span>
+                            <span class="text-xs text-emerald-600 font-semibold">💰 대화 턴 제한 안전 설계</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">4. 역사·문학 속 인물과의 소크라테스식 인터뷰 챗봇</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            세종대왕, 이순신 장군, 또는 소설 속 주인공 페르소나를 설정해 학생이 질문을 던지면 <strong>시대적 배경과 가치관에 맞춰 답변하고 역질문을 던지는 탐구 챗봇</strong>입니다.
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+                        <div class="text-xs font-bold text-slate-700 mb-1.5">복붙용 프롬프트 미리보기:</div>
+                        <p id="prompt-idea-4" class="text-xs text-slate-600 leading-relaxed mb-3">교사가 인물 이름과 시대 배경을 설정하면 학생과 대화하는 교육용 인터뷰 챗봇 웹앱을 만들어 줘. 비용 절약을 위해 대화 내역은 최근 4개 메시지만 전송하고, 브라우저당 1분에 3회, 총 15회까지만 질문할 수 있도록 횟수 카운터를 화면에 표시해 줘. 모델은 Gemini Flash로 고정해 줘.</p>
+                        <button onclick="copyText('prompt-idea-4', this)" class="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center gap-1.5">
+                            <span>📋</span> <span>프롬프트 복사하기</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 아이디어 5 -->
+                <div class="idea-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between" data-category="eval">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-purple-50 text-purple-700">📝 평가·피드백</span>
+                            <span class="text-xs text-emerald-600 font-semibold">💰 교사 전용 업무경감 도구</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">5. 관찰 기록 기반 생활기록부(세특·행발) 초안 도우미</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            수업 중 관찰한 학생의 활동 키워드(예: "모둠 토의 경청, 자료 정리 주도, 발표 긴장했으나 끝까지 완수")를 입력하면 <strong>교육부 기재 요령에 맞춘 명사형 종결 문장 초안</strong>을 제안합니다.
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+                        <div class="text-xs font-bold text-slate-700 mb-1.5">복붙용 프롬프트 미리보기:</div>
+                        <p id="prompt-idea-5" class="text-xs text-slate-600 leading-relaxed mb-3">학생의 수업 관찰 키워드를 입력하면 학교생활기록부 행동특성 및 세부능력 특기사항 초안을 2가지 버전으로 작성해 주는 교사용 도구를 만들어 줘. 개인정보 보호를 위해 학생 이름 입력란은 만들지 말고, 과장 없는 객관적 관찰 문체(~함, ~임)로 작성해 줘. 모델은 Gemini Flash, maxOutputTokens는 600으로 제한해 줘.</p>
+                        <button onclick="copyText('prompt-idea-5', this)" class="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center gap-1.5">
+                            <span>📋</span> <span>프롬프트 복사하기</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 아이디어 6 -->
+                <div class="idea-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between" data-category="admin">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-50 text-emerald-700">🎉 API 과금 0원 앱</span>
+                            <span class="text-xs text-emerald-700 font-bold">✨ AI 미호출 = 평생 0원!</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">6. 수업 집중 타이머 + 모둠 뽑기 + 소음 신호등 올인원 보드</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            AI API를 전혀 호출하지 않고 순수 웹 기술로 동작하는 학급 경영 보드입니다. 완성 후 코드를 다운받아 GitHub Pages 등에 올리면 <strong>요금 걱정 0원으로 평생 무료 사용</strong>이 가능합니다.
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+                        <div class="text-xs font-bold text-slate-700 mb-1.5">복붙용 프롬프트 미리보기:</div>
+                        <p id="prompt-idea-6" class="text-xs text-slate-600 leading-relaxed mb-3">외부 AI API를 전혀 호출하지 않고 브라우저에서만 동작하는 교실용 올인원 학급 경영 웹앱을 만들어 줘. 1) 시각적 카운트다운 타이머, 2) 학생 명단 붙여넣기 기반 랜덤 발표자·모둠 편성기, 3) 클릭으로 전환하는 교실 소음 신호등(조용/소곤소곤/토의) 탭을 크고 직관적인 UI로 구현해 줘.</p>
+                        <button onclick="copyText('prompt-idea-6', this)" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center gap-1.5">
+                            <span>📋</span> <span>과금 0원 앱 프롬프트 복사하기</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 섹션 3: 실습 전·후 과금 차단 체크리스트 -->
+        <!-- ========================================================= -->
+        <section id="section-checklist" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">🛡️ 실습 전·후, 요금 안심 체크리스트</h2>
+                        <p class="text-sm text-slate-600 mt-1">연수나 수업에서 실습하기 전에 아래 네 가지만 짚어 두면, 요금 걱정 없이 마음 편히 해 보실 수 있어요.</p>
+                    </div>
+                    <span id="checklist-badge" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 self-start sm:self-center">
+                        확인 완료: 0 / 4
+                    </span>
+                </div>
+
+                <div class="space-y-3 mt-6">
+                    <label class="flex items-start gap-3.5 p-4 rounded-xl border border-slate-200 hover:border-blue-400 cursor-pointer transition-colors bg-slate-50/50">
+                        <input type="checkbox" class="guard-check mt-1 w-5 h-5 rounded text-blue-600 focus:ring-blue-500" onchange="updateGuardChecklist()">
+                        <div>
+                            <div class="font-bold text-slate-900 text-sm sm:text-base">1. 결제 카드 미등록(Free Tier) 상태인지 확인하기</div>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                                Google Cloud 결제 계정을 연결하지 않으면 일일 무료 할당량을 초과해도 에러 메시지만 뜨고 <strong>과금되지 않습니다</strong>. 연수 수강생은 반드시 결제 카드 없이 시작하세요.
+                            </p>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start gap-3.5 p-4 rounded-xl border border-slate-200 hover:border-blue-400 cursor-pointer transition-colors bg-slate-50/50">
+                        <input type="checkbox" class="guard-check mt-1 w-5 h-5 rounded text-blue-600 focus:ring-blue-500" onchange="updateGuardChecklist()">
+                        <div>
+                            <div class="font-bold text-slate-900 text-sm sm:text-base">2. 유료 결제를 연결했다면 '월간 지출 한도(Monthly spend cap)' 설정하기</div>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                                <code class="bg-white px-1.5 py-0.5 rounded border text-xs">Dashboard → Spend → Monthly spend cap</code>에서 월 최대 지출액(예: $5)을 설정하세요. (※ Google Cloud의 '예산 알림'은 메일만 보낼 뿐 요금을 차단하지 않습니다.)
+                            </p>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start gap-3.5 p-4 rounded-xl border border-slate-200 hover:border-blue-400 cursor-pointer transition-colors bg-slate-50/50">
+                        <input type="checkbox" class="guard-check mt-1 w-5 h-5 rounded text-blue-600 focus:ring-blue-500" onchange="updateGuardChecklist()">
+                        <div>
+                            <div class="font-bold text-slate-900 text-sm sm:text-base">3. 실습 종료 후 'My apps'에서 테스트 배포 앱 종료(Unpublish)하기</div>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                                외부에 배포된 앱 링크를 통해 불특정 다수가 AI 기능을 호출하면 내 계정 한도가 소진됩니다. 테스트가 끝난 앱은 배포를 해제하거나 코드를 다운로드해 개인 PC에 보관하세요.
+                            </p>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start gap-3.5 p-4 rounded-xl border border-slate-200 hover:border-blue-400 cursor-pointer transition-colors bg-slate-50/50">
+                        <input type="checkbox" class="guard-check mt-1 w-5 h-5 rounded text-blue-600 focus:ring-blue-500" onchange="updateGuardChecklist()">
+                        <div>
+                            <div class="font-bold text-slate-900 text-sm sm:text-base">4. 사소한 수정은 'Code' 탭에서 직접 고쳐 일일 무료 빌드 한도 아끼기</div>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                                제목 글자 수정, 색상 변경 등 간단한 작업은 AI에게 다시 요청하지 말고 코드 탭에서 직접 수정하면 일일 무료 생성 횟수를 아껴 더 많은 앱을 만들 수 있습니다.
+                            </p>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 하단 푸터 -->
+    <footer class="border-t border-slate-200 bg-white py-6 px-4 text-center text-xs text-slate-500 mt-12">
+        <p>🎓 <strong>생각하는 교사의 AI 수업</strong> · Google AI Studio 실습 도우미 | 요금 걱정은 내려놓고, 선생님의 물음을 앱으로 만들어 보세요.</p>
+    </footer>
+
+    <!-- 토스트 알림 -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2 border border-slate-700">
+        <span class="text-emerald-400">✔</span>
+        <span id="toast-msg">복사되었습니다!</span>
+    </div>
+
+    <script>
+        // 1. 상단 메인 탭 전환
+        function switchMainTab(tabName) {
+            const sections = ['simulator', 'ideas', 'checklist'];
+            sections.forEach(sec => {
+                document.getElementById(`section-${sec}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-btn-${sec}`);
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-slate-500');
+            });
+
+            document.getElementById(`section-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+            activeBtn.classList.add('tab-active');
+            activeBtn.classList.remove('text-slate-500');
+        }
+
+        // 2. 시뮬레이터 메뉴 데이터 (실제 Google AI Studio 구조 정밀 반영)
+        const simMenuData = {
+            playground: {
+                url: 'aistudio.google.com/prompts/new_chat',
+                header: 'Playground',
+                badge: '✅ 핵심 메뉴 가이드',
+                title: '왼쪽 화면의 빨간 점(●)을 하나씩 눌러 보세요',
+                summary: 'Google AI Studio에서 요금과 관련해 챙기면 좋은 자리는 네 곳(Dashboard, My apps, 🔑 API Keys, Run settings)입니다. 눌러 보면 각 화면에서 무엇을 보면 되는지 차근차근 안내해 드려요.',
+                centerHtml: `
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center py-2">
+                        <div class="sm:col-span-6 space-y-2.5 text-left">
+                            <h3 class="text-[16px] font-bold text-[#1f1f1f] leading-tight tracking-tight">Build with Gemini</h3>
+                            <p class="text-[10.5px] text-slate-500 leading-relaxed">
+                                Cutting-edge intelligence, with speed and efficiency for everyday coding and agentic workflows.
+                            </p>
+                            <div class="space-y-1.5 pt-1 text-[10px] text-slate-700 font-medium">
+                                <div class="truncate">Review my code before I ship it</div>
+                                <div class="truncate">서술형 평가 루브릭 채점기 만들기</div>
+                                <div class="truncate">교과서 지문 퀴즈 쇼 생성하기</div>
+                                <div class="truncate">가정통신문 다정·공손 변환기 만들기</div>
+                            </div>
+                            <button onclick="selectSimMenu('dashboard')" class="mt-2 inline-flex items-center gap-1 px-3 py-1 rounded-full border border-slate-300 text-[10px] font-medium text-slate-700 hover:bg-slate-50 cursor-pointer transition-colors">
+                                <span>Learn more</span>
+                                <span>↗</span>
+                            </button>
+                        </div>
+
+                        <!-- 우측 무지개빛 글로우 프리뷰 카드 모사 -->
+                        <div class="sm:col-span-6 space-y-2">
+                            <div class="rounded-xl bg-white p-2.5 border border-slate-200/70 studio-rainbow-glow">
+                                <div class="flex items-start justify-between gap-2 mb-2">
+                                    <div class="text-[10px] font-bold text-slate-800 leading-snug">Interactive data visualizations built to remix & share.</div>
+                                    <div class="grid grid-cols-5 gap-0.5 shrink-0 w-12">
+                                        <span class="h-1.5 rounded-xs bg-indigo-500"></span><span class="h-1.5 rounded-xs bg-indigo-400"></span><span class="h-1.5 rounded-xs bg-rose-400"></span><span class="h-1.5 rounded-xs bg-amber-400"></span><span class="h-1.5 rounded-xs bg-emerald-400"></span>
+                                        <span class="h-1.5 rounded-xs bg-indigo-300"></span><span class="h-1.5 rounded-xs bg-rose-300"></span><span class="h-1.5 rounded-xs bg-amber-300"></span><span class="h-1.5 rounded-xs bg-emerald-300"></span><span class="h-1.5 rounded-xs bg-sky-400"></span>
+                                        <span class="h-1.5 rounded-xs bg-purple-400"></span><span class="h-1.5 rounded-xs bg-indigo-400"></span><span class="h-1.5 rounded-xs bg-rose-400"></span><span class="h-1.5 rounded-xs bg-amber-400"></span><span class="h-1.5 rounded-xs bg-teal-400"></span>
+                                    </div>
+                                </div>
+                                <span class="inline-block px-2 py-0.5 rounded-full bg-slate-900 text-white text-[8.5px] font-medium">Interactive Data Dashboard</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <div class="p-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 text-[8.5px] font-semibold">
+                                    <div class="text-[9.5px] font-bold mb-1">Built for altitude.</div>
+                                    <span class="inline-block px-1.5 py-0.5 rounded-full bg-slate-800 text-white text-[7.5px]">E-commerce Page</span>
+                                </div>
+                                <div class="p-2 rounded-xl bg-slate-900 text-white text-[8.5px] font-semibold">
+                                    <div class="text-[9.5px] font-bold text-pink-300 mb-1">Event Landing</div>
+                                    <span class="inline-block px-1.5 py-0.5 rounded-full bg-slate-700 text-white text-[7.5px]">Event Landing Page</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                steps: [
+                    '<strong>Dashboard → Spend:</strong> 유료 결제 연결 시 월간 최대 지출 한도(<code class="bg-white px-1 rounded border">Monthly spend cap</code>) 설정',
+                    '<strong>My apps:</strong> 실습 종료 후 외부 배포된 웹앱 종료(<code class="bg-white px-1 rounded border">Unpublish / Delete</code>)',
+                    '<strong>🔑 API Keys:</strong> 결제 카드 미등록(<code class="bg-white px-1 rounded border">Free Tier</code>) 상태인지 확인',
+                    '<strong>Run settings:</strong> <code class="bg-white px-1 rounded border">Flash</code> 계열 모델 고정 및 검색 도구(Grounding) 관리'
+                ]
+            },
+            dashboard: {
+                url: 'aistudio.google.com/spend',
+                header: 'Dashboard > Spend',
+                badge: '📊 MANAGE > Dashboard (가장 중요!)',
+                title: 'Dashboard & Spend: 월간 지출 한도 설정',
+                summary: '좌측 하단 MANAGE 영역의 Dashboard에서는 프로젝트별 API 호출량과 비용을 실시간으로 확인하고, 유료 결제 연결 시 최대 지출 상한선을 걸 수 있습니다.',
+                centerHtml: `
+                    <div class="space-y-3 text-left">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                            <span class="font-bold text-slate-800 text-sm">📊 Dashboard &gt; Spend (지출 관리)</span>
+                            <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded text-[10px] font-bold">안전 설정됨</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+                            <div class="font-bold text-amber-900 text-xs">🛡️ Monthly spend cap (월간 지출 한도)</div>
+                            <div class="flex items-center justify-between bg-white px-2.5 py-2 rounded-lg border border-amber-300">
+                                <span class="text-slate-600 text-[11px]">월 최대 청구 한도:</span>
+                                <span class="font-mono font-bold text-blue-700 text-xs">$5.00 USD (자동 차단)</span>
+                            </div>
+                            <p class="text-[10.5px] text-amber-800 leading-relaxed">설정한 금액에 도달하면 API 호출이 자동 중단되어 추가 요금이 절대 발생하지 않습니다.</p>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 leading-relaxed">
+                            <strong>💡 참고:</strong> 결제 카드를 연결하지 않은 <strong>Free Tier</strong>는 이 한도 설정조차 필요 없이 0원에서 자동 차단됩니다.
+                        </div>
+                    </div>
+                `,
+                steps: [
+                    '유료 결제 계정을 연결했다면 반드시 <strong>Spend → Monthly spend cap</strong>에서 소액(예: $5)으로 상한을 설정하세요.',
+                    'Google Cloud의 "예산 알림"은 이메일 경고만 줄 뿐 과금을 막지 못하므로, AI Studio 내 <strong>Spend cap</strong>을 사용해야 합니다.',
+                    '선불 크레딧(Prepay) 충전 시에는 <strong>자동 충전(Auto-reload)</strong>을 반드시 꺼두세요.'
+                ]
+            },
+            myapps: {
+                url: 'aistudio.google.com/apps',
+                header: 'BUILD > My apps',
+                badge: '📱 BUILD > My apps (배포 관리)',
+                title: 'My apps: 내가 만든 앱 관리 및 배포 종료',
+                summary: '좌측 BUILD > My apps에서는 지금까지 만든 웹앱 목록을 보고, 외부에 공개(Deploy)된 앱의 링크를 비활성화하여 타인의 무단 API 사용을 막을 수 있습니다.',
+                centerHtml: `
+                    <div class="space-y-2.5 text-left">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                            <span class="font-bold text-slate-800 text-sm">📱 My apps (내 앱 목록)</span>
+                            <span class="text-[10px] text-slate-500">2개 앱 보관 중</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+                            <div>
+                                <div class="font-bold text-slate-800 text-xs">서술형 루브릭 채점기</div>
+                                <div class="text-[10px] text-emerald-600 font-medium">● 비공개 (로컬 테스트 전용)</div>
+                            </div>
+                            <span class="px-2 py-1 rounded bg-white border border-slate-200 text-[10px] font-semibold shrink-0">안전</span>
+                        </div>
+                        <div id="demo-deployed-app" class="p-2.5 rounded-xl border border-red-200 bg-red-50/60 flex items-center justify-between gap-2 transition-all">
+                            <div>
+                                <div class="font-bold text-slate-800 text-xs">수업용 역사 인물 챗봇</div>
+                                <div id="demo-deployed-status" class="text-[10px] text-red-600 font-semibold">⚠️ 외부 링크 배포 중 (타인 접속 시 내 토큰 차감)</div>
+                            </div>
+                            <button onclick="unpublishDemoApp(this)" class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white text-[10px] font-bold cursor-pointer shrink-0 transition-colors">
+                                배포 해제
+                            </button>
+                        </div>
+                    </div>
+                `,
+                steps: [
+                    '웹앱을 <strong>Deploy(배포)</strong>하면 방문자가 사용하는 AI 토큰 비용이 제작자 계정으로 청구됩니다.',
+                    '수업이나 연수 실습이 끝난 앱은 <strong>My apps</strong>에서 반드시 <strong>배포 해제(Unpublish / Delete)</strong> 하세요.',
+                    'Cloud Run으로 배포한 경우 최소 인스턴스(Min instances)가 <strong>0</strong>인지 확인해야 미사용 시 서버 요금이 0원이 됩니다.'
+                ]
+            },
+            apikey: {
+                url: 'aistudio.google.com/apikey',
+                header: 'API Keys & Billing',
+                badge: '🔑 좌측 하단 > API Keys',
+                title: 'API Keys: 무료 티어(Free) 여부 확인하기',
+                summary: '좌측 하단의 열쇠(🔑) 아이콘을 누르면 내 프로젝트가 무료 티어(Free Tier)인지, 유료 결제(Paid Tier)가 연결되어 있는지 즉시 판별할 수 있습니다.',
+                centerHtml: `
+                    <div class="space-y-3 text-left">
+                        <div class="font-bold text-slate-800 text-sm border-b border-slate-200 pb-2">🔑 API Keys & 요금제 상태</div>
+                        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="font-bold text-emerald-900 text-xs">현재 상태: Free Tier (무료 티어)</span>
+                                <span class="px-2 py-0.5 bg-emerald-600 text-white rounded-full text-[10px] font-bold">과금 0원 보장</span>
+                            </div>
+                            <p class="text-[11px] text-emerald-800 leading-relaxed">
+                                결제 카드가 연결되지 않았습니다. 분당/일일 무료 호출 한도를 넘기면 요청이 일시 차단(429 에러)될 뿐 요금이 절대 청구되지 않습니다.
+                            </p>
+                        </div>
+                        <div class="text-[10.5px] text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-200 leading-relaxed">
+                            ※ 교육 연수 시 수강생들에게 <strong>"결제 카드를 등록하지 마세요"</strong>라고 안내하는 것이 가장 확실한 예방책입니다.
+                        </div>
+                    </div>
+                `,
+                steps: [
+                    'Plan 항목에 <strong>Free tier</strong>라고 표시되어 있다면 안심하고 마음껏 개발·테스트하셔도 됩니다.',
+                    '무료 티어에서는 사용자 프롬프트와 응답이 Google 제품 개선에 활용될 수 있으므로, <strong>학생 실명·주민번호 등 민감한 개인정보는 입력하지 마세요.</strong>'
+                ]
+            },
+            runsettings: {
+                url: 'aistudio.google.com/prompts/new_chat',
+                header: 'Run settings (모델 & 도구)',
+                badge: '⚙️ 우측 패널 > Run settings',
+                title: 'Run settings: 가성비 모델 & 도구 과금 관리',
+                summary: '우측 설정 패널에서는 사용할 Gemini 모델의 등급과 Thinking 수준, 그리고 외부 검색 도구(Grounding) 사용 여부를 조절하여 토큰 소모를 크게 줄일 수 있습니다.',
+                centerHtml: `
+                    <div class="space-y-2.5 text-left">
+                        <div class="font-bold text-slate-800 text-sm border-b border-slate-200 pb-2">⚙️ Run settings 비용 절약 세팅</div>
+                        <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-200 text-[11px] leading-relaxed">
+                            <div class="font-bold text-blue-900">1. Model: Gemini Flash / Flash-Lite 권장</div>
+                            <p class="text-blue-800 mt-0.5">Pro급 상위 모델 대비 비용이 수십 배 저렴하면서도 교육용 웹앱에 충분한 속도와 성능을 제공합니다.</p>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] leading-relaxed">
+                            <div class="font-bold text-amber-900">2. Grounding with Google Search 주의</div>
+                            <p class="text-amber-800 mt-0.5">실시간 구글 검색 연동(Grounding)을 켜면 무료 한도가 작고 유료 전환 시 검색당 추가 요금이 붙으므로 꼭 필요할 때만 켜세요.</p>
+                        </div>
+                    </div>
+                `,
+                steps: [
+                    '프롬프트 작성 시 <strong>"Gemini Flash 또는 Flash-Lite 모델로 고정해 줘"</strong>라고 명시하세요.',
+                    '일반적인 교과 퀴즈나 피드백 앱은 최신 웹 검색이 필요 없으므로 <strong>Grounding with Google Search</strong>를 꺼두는 것이 좋습니다.'
+                ]
+            }
+        };
+
+        // 시뮬레이터 메뉴 선택 함수
+        function selectSimMenu(menuKey) {
+            const data = simMenuData[menuKey];
+            if (!data) return;
+
+            // 주소창 및 중앙 헤더 업데이트
+            document.getElementById('sim-url-bar').textContent = data.url;
+            document.getElementById('sim-center-header').textContent = data.header;
+
+            // 중앙 콘텐츠 업데이트
+            document.getElementById('sim-center-view').innerHTML = data.centerHtml;
+
+            // 우측 교안 패널 업데이트
+            document.getElementById('guide-badge').innerHTML = `<span>${data.badge}</span>`;
+            document.getElementById('guide-title').textContent = data.title;
+            document.getElementById('guide-summary').textContent = data.summary;
+            
+            const stepsHtml = data.steps.map(step => `<li class="leading-relaxed">${step}</li>`).join('');
+            document.getElementById('guide-steps').innerHTML = `
+                <div class="font-bold text-slate-800 mb-2">📌 실천 포인트:</div>
+                <ul class="space-y-2 text-xs sm:text-sm text-slate-700 list-disc pl-4">${stepsHtml}</ul>
+            `;
+        }
+
+        // My apps 데모 배포 해제 버튼 동작
+        function unpublishDemoApp(btnEl) {
+            const card = document.getElementById('demo-deployed-app');
+            const status = document.getElementById('demo-deployed-status');
+            card.className = 'p-2.5 rounded-xl border border-emerald-200 bg-emerald-50/60 flex items-center justify-between gap-2 transition-all';
+            status.className = 'text-[10px] text-emerald-700 font-semibold';
+            status.textContent = '● 배포를 해제했어요 · 이제 바깥에서 요금이 나갈 일이 없습니다';
+            btnEl.textContent = '안전함';
+            btnEl.className = 'px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-bold shrink-0';
+            btnEl.disabled = true;
+            showToast('배포를 해제했어요. 이제 바깥에서 요금이 나갈 일이 없습니다.');
+        }
+
+        // 3. 아이디어 카테고리 필터
+        function filterIdeas(category, btnEl) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white', 'font-bold');
+                btn.classList.add('bg-white', 'text-slate-600', 'font-semibold', 'border', 'border-slate-200');
+            });
+            btnEl.classList.add('bg-blue-600', 'text-white', 'font-bold');
+            btnEl.classList.remove('bg-white', 'text-slate-600', 'font-semibold', 'border', 'border-slate-200');
+
+            document.querySelectorAll('.idea-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // 4. 체크리스트 상태 업데이트
+        function updateGuardChecklist() {
+            const checks = document.querySelectorAll('.guard-check');
+            const checked = Array.from(checks).filter(c => c.checked).length;
+            const badge = document.getElementById('checklist-badge');
+            badge.textContent = `확인 완료: ${checked} / ${checks.length}`;
+            
+            if (checked === checks.length) {
+                badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-600 text-white self-start sm:self-center';
+                showToast('🎉 네 가지 모두 확인하셨네요! 이제 마음 편히 실습을 시작하세요.');
+            } else {
+                badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 self-start sm:self-center';
+            }
+        }
+
+        // 5. 클립보드 복사 유틸리티 (iframe 호환)
+        function copyText(elementId, btnEl) {
+            const text = document.getElementById(elementId).innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+                document.execCommand('copy');
+                const originalHtml = btnEl.innerHTML;
+                btnEl.innerHTML = '<span>✅</span> <span>프롬프트 복사 완료!</span>';
+                showToast('복사됐어요. 요금 안전장치 문구가 함께 담겨 있습니다.');
+                setTimeout(() => { btnEl.innerHTML = originalHtml; }, 2000);
+            } catch (e) {
+                showToast('복사에 실패했습니다. 텍스트를 직접 선택해 복사해 주세요.');
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+
+        // 6. 토스트 메시지 표시
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // 페이지 로드 시 기본 Playground 화면 렌더링
+        window.addEventListener('DOMContentLoaded', () => {
+            selectSimMenu('playground');
+        });
+    </script>
+</body>
+</html>
