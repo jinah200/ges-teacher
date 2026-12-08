@@ -133,6 +133,9 @@
                 <button onclick="switchMainTab('checklist')" id="tab-btn-checklist" class="py-3 px-2 sm:px-3 text-xs sm:text-sm text-slate-500 hover:text-slate-800 whitespace-nowrap transition-colors cursor-pointer">
                     ✅ 3. 요금 안심 체크리스트
                 </button>
+                <button onclick="switchMainTab('github')" id="tab-btn-github" class="py-3 px-2 sm:px-3 text-xs sm:text-sm text-slate-500 hover:text-slate-800 whitespace-nowrap transition-colors cursor-pointer">
+                    🚀 4. 깃허브로 올려 링크 받기
+                </button>
             </nav>
         </div>
     </header>
@@ -667,6 +670,168 @@
             </div>
         </section>
 
+        <!-- ========================================================= -->
+        <!-- 섹션 4: AI Studio → 깃허브 → 무료 링크 -->
+        <!-- ========================================================= -->
+        <section id="section-github" class="hidden space-y-6">
+
+            <!-- 왜 깃허브인가 -->
+            <div class="bg-white border border-emerald-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+                <div class="flex items-start gap-3">
+                    <span class="text-2xl shrink-0">🚀</span>
+                    <div class="space-y-2">
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900">Publish 말고, 깃허브로 올리세요</h2>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            AI Studio의 <strong>Publish(배포)</strong>는 구글 클라우드에 올리는 방식이라, 접속이 많아지면 <strong class="text-red-600">요금이 나올 수 있습니다.</strong> 대신 <strong class="text-emerald-700">깃허브에 올리면 무료</strong>이고, <strong>누구나 열 수 있는 링크</strong>까지 받습니다.
+                        </p>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            순서는 간단합니다 — <strong>① 단일 index.html로 바꾸기 → ② 깃허브로 Push → ③ Pages 켜기 → ④ 무료 링크 완성.</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 링크 질문에 대한 답 -->
+            <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-4 flex items-start gap-3">
+                <span class="text-xl shrink-0">🔗</span>
+                <div class="text-xs sm:text-sm text-blue-950 leading-relaxed">
+                    <strong>깃허브에서 링크가 나오나요? — 네, 나옵니다.</strong> 아래처럼 <strong>GitHub Pages</strong>를 켜면 <code class="bg-white px-1.5 py-0.5 rounded border border-blue-200">https://아이디.github.io/저장소이름/</code> 형태의 무료 공개 링크가 생깁니다. 빌드가 필요 없는 단일 <code class="bg-white px-1 rounded border border-blue-200">index.html</code>이면 그대로 바로 열립니다.
+                </div>
+            </div>
+
+            <!-- STEP 0: 단일 파일로 변환 프롬프트 -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm shrink-0">0</span>
+                    <h3 class="font-bold text-slate-900 text-base sm:text-lg">먼저 '단일 index.html'로 바꾸기</h3>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                    AI Studio가 만든 앱은 보통 여러 파일(React 등)이라 '빌드'가 필요합니다. 빌드 없이 깃허브에서 바로 열리게 하려면, <strong>채팅창에 아래 한 줄을 붙여넣어</strong> 단일 파일로 바꿔 달라고 하세요.
+                </p>
+                <div class="rounded-xl border border-blue-200 bg-blue-50/60 p-4">
+                    <p id="prompt-ghconvert" class="text-sm text-slate-800 leading-relaxed font-medium">GitHub Pages에서 별도 빌드 없이 바로 열리도록, Tailwind CDN과 인라인 스크립트를 사용한 단일 index.html 파일 하나로 변환해 줘</p>
+                    <button onclick="copyText('prompt-ghconvert', this)" class="mt-3 w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center gap-1.5">
+                        <span>📋</span> <span>이 프롬프트 복사하기</span>
+                    </button>
+                </div>
+                <p class="text-xs text-slate-500 mt-3 leading-relaxed">💡 변환이 끝나면 왼쪽 파일 목록에 <code class="bg-slate-100 px-1 rounded">index.html</code> 하나만 깔끔하게 남습니다.</p>
+            </div>
+
+            <!-- STEP 1: AI Studio에서 Push to GitHub -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                <div class="flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm shrink-0">1</span>
+                    <h3 class="font-bold text-slate-900 text-base sm:text-lg">AI Studio에서 깃허브로 Push 하기</h3>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    오른쪽 위 <strong>GitHub 탭</strong>을 엽니다. 저장소가 없으면 <strong>Create repository</strong>로 새로 만들고(<strong>Public</strong> 공개 권장), 아래 <strong>Push changes to GitHub</strong>를 누르면 코드가 깃허브로 올라갑니다. <strong class="text-red-600">Publish가 아닙니다.</strong>
+                </p>
+
+                <!-- AI Studio GitHub 패널 모사 -->
+                <div class="rounded-2xl border border-slate-300 bg-white shadow-md overflow-hidden max-w-md mx-auto">
+                    <div class="flex items-center gap-1 px-3 pt-3 pb-2 border-b border-slate-100 text-[11px] overflow-x-auto thin-scroll">
+                        <span class="px-2.5 py-1 rounded-full text-slate-500">Chat</span>
+                        <span class="px-2.5 py-1 rounded-full text-slate-500">Share</span>
+                        <span class="px-2.5 py-1 rounded-full text-slate-500">Publish</span>
+                        <span class="px-2.5 py-1 rounded-full text-slate-500">Versions</span>
+                        <span class="px-2.5 py-1 rounded-full bg-slate-900 text-white font-semibold whitespace-nowrap">● GitHub</span>
+                    </div>
+                    <div class="p-4 space-y-3">
+                        <div class="font-bold text-slate-900 text-sm">GitHub sync</div>
+                        <div>
+                            <div class="text-[11px] text-slate-500 mb-1">GitHub 계정</div>
+                            <div class="flex items-center justify-between border border-slate-300 rounded-lg px-3 py-2">
+                                <span class="flex items-center gap-2 text-sm text-slate-800"><span>🐙</span> jinah200</span>
+                                <span class="text-slate-400">▾</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-[11px] text-slate-500 mb-1">Repository</div>
+                            <div class="flex items-center gap-2 text-sm text-slate-800">
+                                <span class="font-medium">jinah200/<span class="text-blue-700">내-앱-이름</span></span>
+                                <span class="flex items-center gap-1 text-[10px] text-slate-500"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>main</span>
+                            </div>
+                        </div>
+                        <div class="pt-1 border-t border-slate-100">
+                            <div class="text-[11px] text-slate-500 mb-1">Sync status</div>
+                            <div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[12px] text-slate-700">
+                                Changes in Google AI Studio are ready to be pushed ⓘ
+                            </div>
+                        </div>
+                        <div class="text-[11px] text-slate-500">Commit message · <span class="text-slate-700 font-medium">1 changed file</span></div>
+                        <button class="w-full py-2.5 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-800 text-sm font-bold flex items-center justify-center gap-2 hotspot-pulse">
+                            <span>⤴</span> Push changes to GitHub
+                        </button>
+                        <div class="text-center text-[11px] text-emerald-700 font-semibold">👆 여기를 누르세요 · 무료, 과금 없음</div>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-500 leading-relaxed">※ 처음 한 번은 깃허브 로그인·권한 허용 창이 뜹니다. 허용하면 다음부터는 바로 Push됩니다.</p>
+            </div>
+
+            <!-- STEP 2: Pages 켜기 -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                <div class="flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm shrink-0">2</span>
+                    <h3 class="font-bold text-slate-900 text-base sm:text-lg">깃허브에서 'Pages' 켜기</h3>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    깃허브 저장소로 가서 <strong>Settings → Pages</strong>를 엽니다. Branch를 <strong>main</strong>, 폴더를 <strong>/ (root)</strong>로 두고 <strong>Save</strong>를 누르면 됩니다.
+                </p>
+                <div class="rounded-2xl border border-slate-300 bg-white shadow-md overflow-hidden">
+                    <div class="bg-[#f1f3f4] border-b border-slate-200 px-3 py-2 flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
+                        <span class="ml-2 text-[10px] text-slate-500 font-mono bg-white px-2 py-0.5 rounded border border-slate-200 truncate">github.com/jinah200/내-앱-이름/settings/pages</span>
+                    </div>
+                    <div class="p-4 space-y-3 text-left">
+                        <div class="font-bold text-slate-900 text-sm border-b border-slate-100 pb-2">GitHub Pages</div>
+                        <div class="text-[12px] text-slate-500">Build and deployment</div>
+                        <div>
+                            <div class="text-[11px] font-semibold text-slate-700 mb-1">Source</div>
+                            <div class="inline-flex items-center gap-1 border border-slate-300 rounded-lg px-3 py-1.5 text-[12px] text-slate-800">Deploy from a branch <span class="text-slate-400">▾</span></div>
+                        </div>
+                        <div>
+                            <div class="text-[11px] font-semibold text-slate-700 mb-1">Branch</div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="inline-flex items-center gap-1 border border-slate-300 rounded-lg px-3 py-1.5 text-[12px] text-slate-800"><span>🌿</span> main <span class="text-slate-400">▾</span></span>
+                                <span class="inline-flex items-center gap-1 border border-slate-300 rounded-lg px-3 py-1.5 text-[12px] text-slate-800">/ (root) <span class="text-slate-400">▾</span></span>
+                                <button class="px-4 py-1.5 rounded-lg bg-slate-900 text-white text-[12px] font-bold hotspot-pulse">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 3: 링크 완성 -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                <div class="flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0">3</span>
+                    <h3 class="font-bold text-slate-900 text-base sm:text-lg">1~2분 뒤, 무료 링크 완성</h3>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed">같은 Pages 화면을 잠시 뒤 새로고침하면, 맨 위에 공개 주소가 뜹니다. 이 링크를 학생·동료에게 그대로 공유하세요.</p>
+                <div class="rounded-xl border border-emerald-300 bg-emerald-50 p-4 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="text-emerald-600 text-lg shrink-0">✅</span>
+                        <div class="min-w-0">
+                            <div class="text-[11px] text-emerald-800 font-semibold">Your site is live at</div>
+                            <div class="text-[12px] sm:text-sm font-mono text-emerald-900 truncate">https://jinah200.github.io/내-앱-이름/</div>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-bold shrink-0 whitespace-nowrap">Visit site →</span>
+                </div>
+            </div>
+
+            <!-- 유의: 정적 파일 한계 -->
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3">
+                <span class="text-xl shrink-0">💡</span>
+                <div class="text-xs sm:text-sm text-amber-900 leading-relaxed">
+                    <strong>이런 앱이 가장 잘 맞아요.</strong> 깃허브 Pages는 <strong>화면·상호작용 중심</strong> 앱(퀴즈, 변환기, 설명 자료, 계산기 등)에 딱입니다. 반대로 <strong>실시간 Gemini AI 호출</strong>이 필요한 앱은, 링크에 API 키를 넣으면 노출되어 과금·악용 위험이 있으니 그대로 올리지 마세요. AI 호출이 꼭 필요하면 사용자가 <strong>자기 API 키를 직접 넣게</strong> 만들거나, 앞의 '요금 안심 설정'을 따르세요.
+                </div>
+            </div>
+
+        </section>
+
     </main>
 
     <!-- 하단 푸터 -->
@@ -683,7 +848,7 @@
     <script>
         // 1. 상단 메인 탭 전환
         function switchMainTab(tabName) {
-            const sections = ['simulator', 'ideas', 'checklist'];
+            const sections = ['simulator', 'ideas', 'checklist', 'github'];
             sections.forEach(sec => {
                 document.getElementById(`section-${sec}`).classList.add('hidden');
                 const btn = document.getElementById(`tab-btn-${sec}`);
