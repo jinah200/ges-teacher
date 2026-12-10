@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<base target="_top">
+<style>
+  :root{
+    --blue:#2f6b4a; --blue-d:#20503a; --gold:#c99a2e; --red:#b0303a;
+    --bg:#fbf7ef; --card:#fffdf8; --line:#e7ddcf; --navy:#2b2622; --gray:#6d645a;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;padding:16px;background:var(--bg);color:var(--navy);line-height:1.65;
+    font-family:"Pretendard Variable","Pretendard","Noto Sans KR",-apple-system,system-ui,sans-serif;}
+  .hl{background:linear-gradient(180deg,transparent 58%,#ffe4a0 58%);padding:0 .05em;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:18px 20px;margin-bottom:18px;box-shadow:0 1px 3px rgba(60,45,35,.08);}
+  .lead{color:var(--gray);font-size:.95rem;margin:0 0 .9em;}
+  label{display:block;font-weight:700;margin:14px 0 5px;color:var(--navy);font-size:.98rem;}
+  label .opt{font-weight:400;color:var(--gray);font-size:.85rem;}
+  input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;font-family:inherit;font-size:.98rem;background:#fffefb;color:var(--navy);}
+  textarea{min-height:54px;resize:vertical;line-height:1.6;}
+  input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,107,74,.12);}
+  .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px;}
+  .btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 22px;
+    font-weight:800;cursor:pointer;font-family:inherit;font-size:1rem;}
+  .btn:hover{background:var(--blue-d);}
+  .btn:disabled{opacity:.6;cursor:default;}
+  .msg{font-size:.9rem;color:var(--blue-d);}
+  h3{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-size:1.2rem;margin:26px 2px 2px;color:#231f1a;}
+  .sub{color:var(--gray);font-size:.88rem;margin:.3em 2px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .refresh{background:none;border:1px solid var(--line);border-radius:999px;padding:5px 13px;
+    font-size:.82rem;color:var(--gray);cursor:pointer;font-family:inherit;}
+  .refresh:hover{background:#f1eadd;border-color:var(--blue);color:var(--blue-d);}
+  .rlist{display:grid;gap:12px;}
+  .ritem{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+    border-radius:4px 12px 12px 4px;padding:13px 16px;}
+  .ritem .rhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:5px;}
+  .rname{font-weight:800;color:var(--blue-d);}
+  .rtime{font-size:.78rem;color:var(--gray);}
+  .rq{font-family:"Noto Serif KR",serif;color:#231f1a;margin:.15em 0 .4em;line-height:1.55;}
+  .rkv{font-size:.9rem;color:var(--gray);line-height:1.6;}
+  .rkv b{color:var(--navy);font-weight:600;}
+  .empty{color:var(--gray);font-size:.92rem;padding:10px 2px;}
+</style>
+</head>
+<body>
+  <div class="card">
+    <p class="lead">정답은 없습니다. 짧아도 좋으니 지금 떠오르는 대로 적어 보세요. 저장하면 선생님들의 공용 시트에 담기고, 바로 아래에서 서로의 물음을 함께 볼 수 있습니다.</p>
+    <label>이름 또는 별명 <span class="opt">(선택)</span></label>
+    <input type="text" id="f_name" maxlength="40" placeholder="예: 정진아 · 똑지나쌤">
+    <label>1. 나는 AI에게 <span class="hl">무엇을 맡기고</span> 싶은가?</label>
+    <textarea id="f_give" placeholder="예: 반복되는 자료 만들기, 안내문 초안…"></textarea>
+    <label>2. 나는 교사로서 <span class="hl">무엇을 끝까지 지키고</span> 싶은가?</label>
+    <textarea id="f_keep" placeholder="예: 학생과 눈 맞추는 시간, 먼저 질문을 건네는 일…"></textarea>
+    <label>3. 오늘 <span class="hl">꼭 풀고 싶은 나의 물음</span> 하나는?</label>
+    <textarea id="f_ask" placeholder="예: 발표를 어려워하는 아이도 제 생각을 꺼내게 하려면?"></textarea>
+    <div class="row">
+      <button class="btn" id="saveBtn">내 성찰 저장</button>
+      <span class="msg" id="msg"></span>
+    </div>
+  </div>
+
+  <h3>함께 보는 성찰</h3>
+  <p class="sub">같은 시간, 다른 교실에서 선생님들이 붙들고 있는 물음입니다.
+    <button class="refresh" id="refreshBtn">새로고침</button></p>
+  <div class="rlist" id="rlist"><div class="empty">불러오는 중…</div></div>
+
+<script>
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  var DK='reflect_draft';
+
+  // 초안 복원(이 앱 자체 저장소)
+  try{
+    var d=JSON.parse(localStorage.getItem(DK)||'{}');
+    if(d.name)$('f_name').value=d.name; if(d.give)$('f_give').value=d.give;
+    if(d.keep)$('f_keep').value=d.keep; if(d.ask)$('f_ask').value=d.ask;
+  }catch(e){}
+
+  // Apps Script는 사용자 HTML을 샌드박스 iframe에 넣으므로, 임베드한 상위 페이지까지
+  // 메시지가 닿도록 parent 체인과 top에 모두 보냅니다.
+  function postUp(msg){
+    var targets=[];
+    try{ targets.push(window.parent); }catch(e){}
+    try{ targets.push(window.parent.parent); }catch(e){}
+    try{ targets.push(window.top); }catch(e){}
+    for(var i=0;i<targets.length;i++){ try{ if(targets[i]) targets[i].postMessage(msg,'*'); }catch(e){} }
+  }
+  function postHeight(){ postUp({type:'reflect-height', h:document.body.scrollHeight+24}); }
+
+  function render(list){
+    var el=$('rlist');
+    if(!list || !list.length){
+      el.innerHTML='<div class="empty">아직 저장된 성찰이 없습니다. 첫 물음을 남겨 보세요.</div>';
+      postHeight(); return;
+    }
+    el.innerHTML=list.map(function(r){
+      var kv=[];
+      if(r.give) kv.push('<b>맡기고</b> '+esc(r.give));
+      if(r.keep) kv.push('<b>지키고</b> '+esc(r.keep));
+      return '<div class="ritem"><div class="rhead"><span class="rname">'+esc(r.name)+'</span>'+
+        '<span class="rtime">'+esc(r.time)+'</span></div>'+
+        (r.ask?'<div class="rq">“'+esc(r.ask)+'”</div>':'')+
+        (kv.length?'<div class="rkv">'+kv.join(' · ')+'</div>':'')+'</div>';
+    }).join('');
+    postHeight();
+  }
+
+  function loadList(){
+    google.script.run
+      .withSuccessHandler(render)
+      .withFailureHandler(function(){ $('rlist').innerHTML='<div class="empty">목록을 불러오지 못했습니다. 새로고침을 눌러 주세요.</div>'; postHeight(); })
+      .getReflections();
+  }
+
+  $('refreshBtn').addEventListener('click', loadList);
+
+  $('saveBtn').addEventListener('click', function(){
+    var obj={ name:$('f_name').value.trim(), give:$('f_give').value.trim(), keep:$('f_keep').value.trim(), ask:$('f_ask').value.trim() };
+    if(!obj.give && !obj.keep && !obj.ask){ $('msg').textContent='한 칸이라도 적어 주세요.'; return; }
+    var btn=$('saveBtn'); btn.disabled=true; $('msg').textContent='저장 중…';
+    try{ localStorage.setItem(DK, JSON.stringify(obj)); }catch(e){}
+    // 다음 단계(2 · 소크라테스 문답법)로 이어지도록 상위 페이지에 전달
+    postUp({type:'reflect-saved', give:obj.give, keep:obj.keep, ask:obj.ask});
+    google.script.run
+      .withSuccessHandler(function(res){
+        btn.disabled=false;
+        $('msg').textContent = (res && res.ok) ? '저장했습니다. 아래에서 함께 볼 수 있어요.' : (res&&res.message) || '저장하지 못했습니다.';
+        loadList();
+      })
+      .withFailureHandler(function(){ btn.disabled=false; $('msg').textContent='저장 중 오류가 났습니다. 다시 눌러 주세요.'; })
+      .saveReflection(obj);
+  });
+
+  window.addEventListener('load', function(){ loadList(); setTimeout(postHeight, 400); });
+  window.addEventListener('resize', postHeight);
+</script>
+</body>
+</html>
