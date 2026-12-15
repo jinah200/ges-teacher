@@ -67,6 +67,26 @@
   <div class="tip"><b>💡 TIP</b> 한 번에 다 바꾸려 하지 말고 <b>한 가지씩</b> 고쳐 달라고 하세요. 마음에 드는 상태가 되면 그 버전을 공유 링크로 남겨 둡니다.</div>
   <div class="tip"><b>💡 TIP</b> 막히면 화면의 오류 문구를 <b>그대로 복사</b>해 붙여넣고 "이 오류를 고쳐 줘"라고 하세요.</div>
 
+  <h2>③ 시트와 연결하기 — 코드 2개 받기</h2>
+  <p class="lead">만든 앱에 <b>구글 시트</b>를 붙이면 기록이 쌓이고 학생 입력도 받습니다. 아래 프롬프트를 Gemini에 넣으면, 복사해서 바로 쓸 수 있는 <b>두 파일</b>로 나눠서 만들어 줍니다 — <b>Code.gs</b>(시트 쪽)와 <b>index.html</b>(앱 쪽).</p>
+  <div class="prompt">
+    <button class="copy" onclick="copyPrompt(this)">📋 복사</button>
+    <pre>방금 만든 앱을 구글 시트와 연결하고 싶어. 코딩은 잘 모르니, 복사해서 바로 붙여넣을 수 있게 아래 두 파일로 나눠서 만들어 줘.
+
+① Code.gs — 구글 시트의 '확장 프로그램 → Apps Script'에 붙여넣을 코드. 시트를 읽는 doGet과, 앱에서 보낸 값을 시트에 새 줄로 더하는 doPost를 넣고, 주소 뒤에 ?sheet=탭이름 을 붙여 탭을 고를 수 있게 해 줘. 웹 앱으로 배포하는 방법(배포 → 새 배포 → 웹 앱 → 액세스 권한 '모든 사용자')도 한 줄로 알려 줘.
+
+② index.html — Tailwind CDN과 인라인 스크립트를 쓴 단일 파일. 맨 위 상수 한 곳(const API_URL = '...')에 위 Apps Script의 /exec 주소만 넣으면 작동하게 해 줘. 시트 데이터를 불러와 화면에 보여 주고, 입력 폼에서 제출하면 같은 주소로 보내(POST) 시트에 저장하고 새로고침 없이 바로 갱신되게 해 줘.
+
+마지막에 '어디에 /exec 주소를 넣는지'를 두 줄로 정리해 줘.</pre>
+  </div>
+  <div class="card">
+    <div class="step"><div class="n">1</div><div class="b"><h3>Code.gs 붙이기</h3><p>구글 시트 → <b>확장 프로그램 → Apps Script</b>에 ①번 코드를 붙여넣고 저장합니다.</p></div></div>
+    <div class="step"><div class="n">2</div><div class="b"><h3>배포하고 주소 받기</h3><p><b>배포 → 새 배포 → 웹 앱</b>, 액세스 권한 <b>'모든 사용자'</b>로. 나온 <b>…/exec</b> 주소를 복사합니다.</p></div></div>
+    <div class="step"><div class="n">3</div><div class="b"><h3>index.html에 주소 한 줄</h3><p>②번 파일 맨 위 <b>const API_URL</b>에 그 주소를 붙여넣으면 끝. 두 파일이 이어집니다.</p></div></div>
+  </div>
+  <div class="tip"><b>💡 TIP</b> 시트의 <b>탭 이름</b>과 <b>열 이름</b>(예: 날짜·이름·값)을 먼저 정해 프롬프트에 함께 알려 주면 더 정확하게 만들어 줍니다. 연결 예시와 '만능 연결 코드'는 <b>🎨 Canvas 실습</b> 탭에 정리돼 있습니다.</div>
+  <div class="note">시트에 쌓이는 내용은 <b>번호·별명</b> 정도로. 실명·연락처 같은 개인정보는 넣지 않습니다.</div>
+
   <div class="after"><span class="ak">아이들에게 주기 전에 · 첫 버전과 사랑에 빠지지 않기</span>
     <ul>
       <li>내가 먼저 <b>학생처럼</b> 끝까지 써 보았는가?</li>
