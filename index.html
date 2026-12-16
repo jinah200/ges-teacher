@@ -5,113 +5,143 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>코딩 몰라도 만든다, 교실 앱 워크숍 · GES Gemini 워크숍</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@500;600;700;900&display=swap">
 <style>
-  :root{--blue:#1f7a4d;--blue-d:#145a37;--blue-l:#e5f3ea;--navy:#10281d;--gray:#56655c;--line:#e2e8dd;--bg:#faf7ef;--red:#c8283b;--serif:"Noto Serif KR","Nanum Myeongjo",serif;}
+  :root{--g:#1f7a4d;--g-d:#145a37;--g-l:#e3f0e9;--red:#c8283b;--gold:#c99a2e;--ink:#17261f;--gray:#5a6a62;--line:#d9e2de;--bg:#edf2f0;}
   *{box-sizing:border-box;}
   html,body{height:100%;}
-  body{margin:0;display:flex;flex-direction:column;height:100vh;overflow:hidden;
-    font-family:"Pretendard Variable","Pretendard","Noto Sans KR",-apple-system,system-ui,sans-serif;color:var(--navy);background:var(--bg);}
-  .topbar{flex:none;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 18px;border-top:3px solid #15171c;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  body{margin:0;display:flex;flex-direction:column;height:100vh;overflow:hidden;font-family:"Pretendard Variable","Pretendard","Noto Sans KR",-apple-system,system-ui,sans-serif;color:var(--ink);background:var(--bg);}
+  .topbar{flex:none;display:flex;align-items:center;gap:14px;padding:8px 18px;background:rgba(255,255,255,.94);border-top:6px solid transparent;border-image:repeating-linear-gradient(-45deg,#c8283b 0 12px,#fff 12px 24px,#1f7a4d 24px 36px,#fff 36px 48px) 6;border-bottom:1px solid var(--line);}
   .brand{display:flex;flex-direction:column;line-height:1.2;white-space:nowrap;}
-  .brand .bt{font-family:var(--serif);font-weight:700;font-size:1.08rem;color:var(--navy);}
-  .brand .bsub{font-size:.72rem;font-weight:600;color:var(--gray);letter-spacing:.02em;}
-  @media(max-width:900px){.brand .bsub{display:none;}}
-  /* 학교급 토글 */
-  .levels{display:flex;gap:3px;background:#efe8db;border-radius:999px;padding:3px;}
-  .levels button{border:0;background:transparent;font-family:inherit;font-weight:700;font-size:.85rem;
-    padding:6px 14px;border-radius:999px;cursor:pointer;color:var(--gray);transition:.14s;}
-  .levels button.on{background:var(--bg);color:var(--blue-d);box-shadow:0 1px 3px rgba(60,50,40,.18);}
-  .tabs{display:flex;gap:6px;flex-wrap:wrap;}
-  .tab{border:1px solid transparent;background:#fffdf8;color:#4a4238;font-family:inherit;font-weight:600;
-    font-size:.82rem;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:.14s;}
-  .tab .s{display:block;font-size:.68rem;font-weight:600;color:var(--gray);}
-  .tab:hover{border-color:var(--blue);color:var(--blue-d);}
-  .tab.active{background:var(--blue);color:#fff;}
-  .tab.active .s{color:#e8eef1;}
+  .brand .bt{font-weight:800;font-size:1.05rem;letter-spacing:-.03em;}
+  .brand .bsub{font-size:.7rem;font-weight:600;color:var(--gray);}
   .acts{margin-left:auto;display:flex;gap:8px;align-items:center;}
-  .tabs{order:5;flex-basis:100%;justify-content:flex-start;padding-top:2px;}
-  .sv-top{background:var(--red,#b0533b);color:#fff;text-decoration:none;font-weight:800;font-size:.84rem;padding:7px 14px;border-radius:999px;white-space:nowrap;}
-  .sv-top:hover{opacity:.9;}
-  .ges-top{background:var(--blue);color:#fff;text-decoration:none;font-weight:700;
-    font-size:.82rem;padding:7px 14px;border-radius:999px;white-space:nowrap;transition:.14s;}
-  .ges-top:hover{background:var(--blue-d);}
-  .wow-top{background:#fffdf8;color:#7c5d80;border:1.5px solid #7c5d80;text-decoration:none;font-weight:700;font-size:.84rem;padding:6px 12px;border-radius:999px;white-space:nowrap;}
-  .wow-top:hover{background:#f3ecf4;}
+  .acts a{text-decoration:none;font-weight:700;font-size:.82rem;padding:7px 14px;border-radius:999px;white-space:nowrap;}
+  .sv-top{background:var(--red);color:#fff;} .ges-top{background:#10281d;color:#fff;}
+  .wow-top{border:1.5px solid var(--g);color:var(--g);background:#fff;} .wow-top:hover{background:var(--g-l);}
+  @media(max-width:900px){.brand .bsub{display:none;}.acts a{padding:6px 10px;font-size:.76rem;}}
+  /* 여정 바 */
+  .journey{flex:none;background:#fff;border-bottom:1px solid var(--line);padding:10px 18px 8px;}
+  .steps{display:flex;align-items:flex-start;gap:0;padding-top:10px;max-width:1100px;margin:0 auto;position:relative;}
+  .st{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;font-family:inherit;cursor:pointer;position:relative;padding:0 2px;color:var(--gray);}
+  .st::before{content:"";position:absolute;top:15px;left:-50%;width:100%;height:3px;background:#dbe5e0;z-index:0;}
+  .st:first-child::before{display:none;}
+  .st.done::before,.st.cur::before{background:linear-gradient(90deg,#1f7a4d,#1f7a4d);}
+  .dot{position:relative;z-index:1;width:32px;height:32px;border-radius:50%;background:#fff;border:2.5px solid #cdd9d3;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.86rem;transition:.2s;}
+  .st.done .dot{background:var(--g);border-color:var(--g);color:#fff;}
+  .st.cur .dot{background:#fff;border-color:var(--red);color:var(--red);box-shadow:0 0 0 5px rgba(200,40,59,.16);transform:scale(1.12);}
+  .st.pop .dot{animation:pop .6s ease;}
+  @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+  .st .nm{font-size:.76rem;font-weight:700;line-height:1.25;text-align:center;}
+  .st .mn{font-size:.66rem;font-weight:600;color:#8a9a92;}
+  .st.cur .nm{color:var(--red);} .st.done .nm{color:var(--g-d);}
+  .st:hover .dot{border-color:var(--g);}
+  .here{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:.6rem;font-weight:800;border-radius:999px;padding:1px 7px;white-space:nowrap;display:none;z-index:2;}
+  .st.cur .here{display:block;}
+  .info{max-width:1100px;margin:8px auto 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--gray);}
+  .bar{flex:1;min-width:140px;height:8px;border-radius:999px;background:#e1eae5;overflow:hidden;}
+  .bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#1f7a4d,#6cbf8f 60%,#e0b13c);transition:width .5s;}
+  .info b{color:var(--ink);} .nav{display:flex;gap:6px;}
+  .nav button{border:1.5px solid var(--line);background:#fff;border-radius:999px;font:inherit;font-weight:700;font-size:.78rem;padding:4px 12px;cursor:pointer;color:var(--ink);}
+  .nav button:hover{border-color:var(--g);color:var(--g-d);} .nav .nx{background:var(--g);color:#fff;border-color:var(--g);} .nav .nx:hover{background:var(--g-d);color:#fff;}
+  .rs{border:0;background:none;color:#8a9a92;font:inherit;font-size:.72rem;cursor:pointer;text-decoration:underline;}
+  @media(max-width:720px){.st .mn{display:none;}.st .nm{font-size:.66rem;}.dot{width:28px;height:28px;}.st::before{top:13px;}}
   .stage{flex:1;position:relative;background:var(--bg);}
   iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
-  @media(max-width:720px){.tab .s{display:none;}.brand{font-size:.9rem;}}
-  .topbar{border-top:6px solid transparent;border-image:repeating-linear-gradient(-45deg,#c8283b 0 12px,#fff 12px 24px,#1f7a4d 24px 36px,#fff 36px 48px) 6;background:rgba(255,255,255,.92);border-bottom:1px solid #e1e6f0;box-shadow:0 1px 12px rgba(15,22,41,.05);}
-  .brand .bt{font-family:inherit;font-size:1.05rem;font-weight:800;letter-spacing:-.03em;color:#0f1629;}
-  .brand .bsub{text-transform:none;letter-spacing:0;font-size:.68rem;color:#5b6478;}
-  .tab{background:transparent;border:0;border-radius:999px;padding:7px 14px;color:#3a4260;font-weight:600;}
-  .tab:hover{background:#e5f3ea;color:#145a37;}
-  .tab.active{background:#1f7a4d;color:#fff;box-shadow:0 4px 12px rgba(31,122,77,.3);}
-  .tab.active .s{color:#d6f0e0;}
-  .sv-top{background:#c8283b;border-radius:999px;}
-  .ges-top{background:#10281d;border-radius:999px;}
-  .wow-top{border-radius:999px;border:1.5px solid #1f7a4d;color:#1f7a4d;background:#fff;}
-  .wow-top:hover{background:#e5f3ea;}
+  .credit{flex:none;text-align:center;font-size:.78rem;color:var(--gray);padding:6px 10px;background:#fff;border-top:1px solid var(--line);}
+  .credit b{color:var(--g-d);}
+  #fx{position:fixed;inset:0;pointer-events:none;z-index:99;}
+  .toast{position:fixed;left:50%;top:128px;transform:translate(-50%,-14px);background:#10281d;color:#fff;border-radius:999px;padding:10px 20px;font-weight:700;font-size:.92rem;box-shadow:0 10px 30px rgba(10,40,25,.35);opacity:0;transition:.35s;z-index:100;pointer-events:none;}
+  .toast.on{opacity:1;transform:translate(-50%,0);}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><span class="bt">🎄 코딩 몰라도 만든다, 교실 앱 워크숍</span><span class="bsub">GES · Gemini &amp; Gemini Notebook</span></div>
-  <nav class="tabs" id="tabs">
-    <button class="tab active" data-src="home.html">🏠 홈</button>
-    <button class="tab" data-src="intro.html">1 · 여는 성찰<span class="s">나는 무엇을 원하는가</span></button>
-    <button class="tab" data-src="module5.html">2 · 바이브 코딩<span class="s">Gemini Canvas 앱 만들기</span></button>
-    <button class="tab" data-src="aistudio.html">3 · 캔버스 실습<span class="s">시트로 움직이는 웹앱 · 생각나누기</span></button>
-    <button class="tab" data-src="module3.html">4 · Notebook<span class="s">내 자료 기반 AI</span></button>
-    <button class="tab" data-src="badge.html">5 · GES 배지<span class="s">배지 획득·마무리</span></button>
-  </nav>
+  <div class="brand"><span class="bt">🎄 코딩 몰라도 만든다, 교실 앱 워크숍</span><span class="bsub">GES · Gemini &amp; Gemini Notebook · 초·중·고 · 교육연수원·교육지원청</span></div>
   <div class="acts">
   <a class="sv-top" href="https://forms.gle/c3F2HAdHbyHX28X28" target="_blank" rel="noopener" title="연수생 사후설문 ">📝 사후설문</a>
   <a class="ges-top" href="https://educertifications.google/google-ai-educator-series" target="_blank" rel="noopener" title="GES 공식 연수 바로가기">🎓 GES 바로가기</a>
   <a class="wow-top" href="https://jinah200.github.io/maeum/" target="_blank" rel="noopener" title="마음쉼터 — 쉬어가는 숲">🌿 마음쉼터</a>
   </div>
 </header>
-<div class="stage"><iframe id="frame" src="home.html?v=20261216e" title="연수 교안"></iframe></div>
-
+<div class="journey">
+  <div class="steps" id="steps">
+    <button class="st" data-src="home.html" data-m="0"><span class="here">지금 여기</span><span class="dot">🏠</span><span class="nm">홈</span><span class="mn">시작</span></button>
+    <button class="st" data-src="intro.html" data-m="25"><span class="here">지금 여기</span><span class="dot">1</span><span class="nm">여는 성찰</span><span class="mn">약 25분</span></button>
+    <button class="st" data-src="module5.html" data-m="60"><span class="here">지금 여기</span><span class="dot">2</span><span class="nm">바이브 코딩</span><span class="mn">약 60분 · 중심</span></button>
+    <button class="st" data-src="aistudio.html" data-m="40"><span class="here">지금 여기</span><span class="dot">3</span><span class="nm">캔버스 실습</span><span class="mn">약 40분</span></button>
+    <button class="st" data-src="module3.html" data-m="35"><span class="here">지금 여기</span><span class="dot">4</span><span class="nm">Notebook</span><span class="mn">약 35분</span></button>
+    <button class="st" data-src="badge.html" data-m="25"><span class="here">지금 여기</span><span class="dot">5</span><span class="nm">GES 배지</span><span class="mn">약 25분</span></button>
+  </div>
+  <div class="info">
+    <span id="pos"></span>
+    <div class="bar"><i id="fill"></i></div>
+    <span id="left"></span>
+    <div class="nav"><button id="prev">◀ 이전</button><button id="next" class="nx">다음 ▶</button></div>
+    <button class="rs" id="reset">스탬프 초기화</button>
+  </div>
+</div>
+<div class="stage"><iframe id="frame" src="home.html?v=20261216g" title="연수 교안"></iframe></div>
+<div class="credit">🎄 제작: <b>by.똑지나쌤(정진아)</b></div>
+<canvas id="fx"></canvas><div class="toast" id="toast"></div>
 <script>
 (function(){
-  var frame=document.getElementById('frame'); var VER='20261216e'; function U(s){ return s+'?v='+VER; }
-  var tabs=[].slice.call(document.querySelectorAll('.tab'));
-  var levelBtns=[].slice.call(document.querySelectorAll('#levels button'));
-
-  // 탭 전환
-  function activate(src){
-    tabs.forEach(function(t){ t.classList.toggle('active',t.dataset.src===src); });
-    if(frame.getAttribute('src')!==U(src)) frame.setAttribute('src',U(src));
+  var VER="20261216g", frame=document.getElementById('frame');
+  var nodes=[].slice.call(document.querySelectorAll('.st')), cur=0, KEY='ges_journey_v1';
+  var NAMES=['홈','여는 성찰','바이브 코딩','캔버스 실습','Notebook','GES 배지'];
+  var CHEER=['','첫 걸음! 오늘의 질문을 적어 볼까요 ✏️','앱이 열립니다. 고르고 복사하면 끝! 🚀','진짜로 움직이는 앱까지 왔어요 🎉','내 자료로 똑똑하게 채워 봐요 📚','마지막 단계! 배지를 받으러 가요 🏅'];
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }
+  function save(o){ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
+  var seen=load();
+  function idxOf(src){ for(var i=0;i<nodes.length;i++) if(nodes[i].dataset.src===src) return i; return 0; }
+  function render(pop){
+    nodes.forEach(function(n,i){
+      n.classList.toggle('cur',i===cur);
+      var done=!!seen[n.dataset.src] && i!==cur && i>0;
+      n.classList.toggle('done',done);
+      var d=n.querySelector('.dot'); if(i>0) d.textContent=done?'✓':i; else d.textContent='🏠';
+      if(pop===i){ n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop'); }
+    });
+    var total=nodes.reduce(function(a,n){return a+ +n.dataset.m;},0), after=0;
+    for(var i=cur+1;i<nodes.length;i++) after+= +nodes[i].dataset.m;
+    var steps=nodes.length-1, at=Math.max(cur,0);
+    document.getElementById('fill').style.width=(at/steps*100)+'%';
+    document.getElementById('pos').innerHTML=cur===0?'<b>시작 전</b> · 전체 5단계, 약 3시간':'지금 <b>'+cur+'/'+steps+'</b> · '+NAMES[cur];
+    document.getElementById('left').innerHTML=cur===steps?'마지막 단계예요':'남은 예정 <b>약 '+after+'분</b>';
+    document.getElementById('prev').style.visibility=cur===0?'hidden':'visible';
+    var nx=document.getElementById('next'); nx.textContent=cur===steps?'🎉 마치기':'다음 ▶';
   }
-  tabs.forEach(function(t){ t.addEventListener('click',function(){ activate(t.dataset.src); }); });
-
-  // 학교급 토글
-  try{ localStorage.setItem('ges_level','elem'); }catch(e){}
-  function curLevel(){ return 'elem'; }
-  function setLevel(lv){
-    localStorage.setItem('ges_level',lv);
-    levelBtns.forEach(function(b){ b.classList.toggle('on',b.dataset.lv===lv); });
-    try{ frame.contentWindow.postMessage({type:'set-level',level:lv},'*'); }catch(e){}
+  function go(i,viaFrame){
+    if(i<0||i>=nodes.length) return;
+    var first=!seen[nodes[i].dataset.src];
+    cur=i; seen[nodes[i].dataset.src]=1; save(seen);
+    var src=nodes[i].dataset.src;
+    if(!viaFrame && frame.getAttribute('src')!==src+'?v='+VER) frame.setAttribute('src',src+'?v='+VER);
+    render(first&&i>0?i:-1);
+    if(first&&i>0){ toast(CHEER[i]); burst(18); }
+    var all=nodes.slice(1).every(function(n){return seen[n.dataset.src];});
+    if(all && i===nodes.length-1 && first){ setTimeout(function(){ toast('🎄 오늘의 여정 완주! 수고하셨습니다 🎁'); burst(90); },900); }
   }
-  levelBtns.forEach(function(b){ b.addEventListener('click',function(){ setLevel(b.dataset.lv); }); });
-  // 초기 토글 상태 반영
-  (function(){ var lv=curLevel(); levelBtns.forEach(function(b){ b.classList.toggle('on',b.dataset.lv===lv); }); })();
-
-  // iframe 로드되면 현재 레벨 전달
-  frame.addEventListener('load',function(){
-    try{ frame.contentWindow.postMessage({type:'set-level',level:curLevel()},'*'); }catch(e){}
-  });
-
-  // 자식 → 부모 메시지 (홈 카드 클릭 이동, 레벨 변경 동기화)
-  window.addEventListener('message',function(ev){
-    var d=ev.data||{};
-    if(d.type==='goto'&&d.src){ activate(d.src); }
-    if(d.type==='level-changed'){
-      levelBtns.forEach(function(b){ b.classList.toggle('on',b.dataset.lv===d.level); });
-    }
-  });
-
+  nodes.forEach(function(n,i){ n.addEventListener('click',function(){ go(i); }); });
+  document.getElementById('prev').addEventListener('click',function(){ go(cur-1); });
+  document.getElementById('next').addEventListener('click',function(){ if(cur===nodes.length-1){ toast('🎄 오늘의 여정 완주! 수고하셨습니다 🎁'); burst(90); } else go(cur+1); });
+  document.getElementById('reset').addEventListener('click',function(){ seen={}; save(seen); go(0); });
+  window.addEventListener('message',function(ev){ var d=ev.data||{}; if(d.type==='goto'&&d.src){ var k=-1; nodes.forEach(function(n,i){ if(n.dataset.src===d.src) k=i; }); if(k>=0) go(k); else frame.setAttribute('src',d.src+'?v='+VER); } });
+  /* 효과 */
+  var tt; function toast(t){ var e=document.getElementById('toast'); e.textContent=t; e.classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){ e.classList.remove('on'); },2600); }
+  var cv=document.getElementById('fx'), cx=cv.getContext('2d'), P=[], run=false;
+  function size(){ cv.width=innerWidth; cv.height=innerHeight; } size(); addEventListener('resize',size);
+  var EM=['❄','🎄','⭐','🎁','✨','🔔'];
+  function burst(n){
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    for(var i=0;i<n;i++) P.push({x:innerWidth/2+(Math.random()-.5)*innerWidth*.5,y:150,vx:(Math.random()-.5)*7,vy:Math.random()*-4-1,r:Math.random()*14+14,e:EM[(Math.random()*EM.length)|0],l:0});
+    if(!run){ run=true; requestAnimationFrame(tick); }
+  }
+  function tick(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    P=P.filter(function(p){ p.l++; p.vy+=.14; p.x+=p.vx; p.y+=p.vy; cx.globalAlpha=Math.max(0,1-p.l/110); cx.font=p.r+'px serif'; cx.fillText(p.e,p.x,p.y); return p.l<110; });
+    if(P.length) requestAnimationFrame(tick); else { run=false; cx.clearRect(0,0,cv.width,cv.height); }
+  }
+  go(0,true);
 })();
 </script>
 </body>

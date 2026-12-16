@@ -10,7 +10,32 @@
 */
 (function(){
   var REG={}, INST=[];
-  window.GESB={register:function(id,cfg){REG[id]=cfg;}};
+  var EDU={
+  me:[['교육연수원 연수 담당','교육연수원에서 교원 연수를 기획·운영하는 담당자',true],['교육지원청 장학사','교육지원청 장학사(교원 지원·학교 컨설팅 담당)'],['교육지원청 주무관','교육지원청 주무관(행정·업무 지원 담당)'],['연수 강사','교육연수원·교육지원청 연수를 맡은 강사']],
+  kids:[['연수 대상 교원','연수에 참여하는 초·중·고 교원',true],['신규·저경력 교원','신규·저경력 교원'],['학교 관리자·부장교사','학교 관리자와 부장교사'],['교육청 직원','교육지원청·교육청 직원']],
+  mk:[['연수 계획서','연수 계획서',true],['연수 안내 공문·안내문','연수 안내 공문·안내문'],['연수 만족도 설문','연수 만족도 설문'],['강의안·슬라이드','강의안·슬라이드'],['컨설팅 보고서','학교 컨설팅 보고서']],
+  aud:[['연수 참여 교원','연수에 참여하는 초·중·고 교원',true],['교육지원청 직원','교육지원청 직원']]
+};
+var EDU_ME=['me','role'], EDU_KIDS=['kids'], EDU_MK=['mk'], EDU_AUD=['aud','who','readers','r','reader'];
+function deriveEdu(base){
+  var groups=base.groups.map(function(g){
+    var n={}; for(var k in g) n[k]=g[k];
+    if(EDU_ME.indexOf(g.key)>=0){ n.opts=EDU.me; }
+    else if(EDU_KIDS.indexOf(g.key)>=0){ n.label='연수 대상'; n.opts=EDU.kids; }
+    else if(EDU_MK.indexOf(g.key)>=0){ n.label='자주 만드는 자료'; n.opts=EDU.mk; }
+    else if(EDU_AUD.indexOf(g.key)>=0 && g.opts && !g.text){
+      var add=EDU.aud.map(function(o){ return [o[0],o[1]]; });
+      n.opts=add.concat(g.opts.map(function(o){ return typeof o==='string'?o:[o[0],o[1],false]; }));
+      n.opts[0]=[add[0][0],add[0][1],true];
+    }
+    return n;
+  });
+  return {tpl:base.tpl,groups:groups};
+}
+window.GESB={register:function(id,cfg){
+  if(cfg.levels && !cfg.levels.edu && cfg.levels.elem) cfg.levels.edu=deriveEdu(cfg.levels.elem);
+  REG[id]=cfg;
+}};
 
   function curLevel(){ try{ return localStorage.getItem('ges_level')||'elem'; }catch(e){ return 'elem'; } }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
@@ -84,13 +109,16 @@
       if(g.adv) adv+=html; else left+=html;
     });
     var advBtn = adv ? '<button type="button" class="advbtn">'+(this.advOpen?'− 세부 설정 접기':'+ 더 바꾸기 · 세부 설정')+'</button><div class="advbox" style="display:'+(this.advOpen?'block':'none')+'">'+adv+'</div>' : '';
-    this.root.innerHTML='<div class="bsteps"><span><b>1</b> 왼쪽에서 고르기</span><i>→</i><span><b>2</b> 필요하면 직접 고치기</span><i>→</i><span><b>3</b> 복사해서 붙여넣기</span></div>'+
+    var who='';
+    if(this.cfg.levels){ var LV=[['elem','초등 교사'],['mid','중등 교사'],['high','고등 교사'],['edu','교육연수원·교육지원청']]; who='<div class="whoami"><b>나는</b>'+LV.map(function(x){ return '<button type="button" data-lv="'+x[0]+'" class="'+(self.level===x[0]?'on':'')+'">'+x[1]+'</button>'; }).join('')+'</div>'; }
+    this.root.innerHTML=who+'<div class="bsteps"><span><b>1</b> 왼쪽에서 고르기</span><i>→</i><span><b>2</b> 필요하면 직접 고치기</span><i>→</i><span><b>3</b> 복사해서 붙여넣기</span></div>'+
       '<div class="bl"><div class="bltitle">① 선택하기</div>'+left+advBtn+'</div>'+
       '<div class="br"><div class="bhint">'+esc(this.cfg.hint||'💡 왼쪽에서 고르면 오른쪽 프롬프트에 바로 반영돼요.')+'</div>'+
       '<div class="bbar"><div class="bnote">주황색 표시가 내가 고른 부분이에요.<br>누르면 왼쪽 선택 창으로 이동합니다.<br>✓ 고르고 적은 내용은 이 기기에 자동 저장돼요.</div><div class="bbtns"><button type="button" class="breset">↺ 처음으로</button><button type="button" class="bedit">✏️ 직접 고치기</button><button type="button" class="bcopy">📋 복사</button><button type="button" class="bopen">💬 복사 후 Gemini 열기</button></div></div>'+
       '<div class="beditnote">✏️ 오른쪽 프롬프트를 눌러 글자를 직접 고칠 수 있어요. 고친 내용 그대로 복사됩니다. (왼쪽 선택을 바꾸면 선택한 내용으로 다시 만들어집니다)</div>'+
       '<div class="minewarn" id="mw"></div>'+
       '<pre class="bout'+(this.cfg.code?' code':'')+'"></pre></div>';
+    this.root.querySelectorAll('.whoami button').forEach(function(b){ b.addEventListener('click',function(){ var lv=b.dataset.lv; try{ localStorage.setItem('ges_level',lv); }catch(x){} if(window.__setLevel) window.__setLevel(lv); else INST.forEach(function(i){ i.level=lv; i.draw(); }); }); });
     this.bind(); this.renderOut(null);
   };
   Builder.prototype.lines=function(){

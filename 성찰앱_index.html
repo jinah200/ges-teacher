@@ -46,14 +46,14 @@
 </head>
 <body>
   <div class="card">
-    <p class="lead">정답은 없습니다. 짧아도 좋으니 지금 떠오르는 대로 적어 보세요. 저장하면 선생님들의 공용 시트에 담기고, 바로 아래에서 서로의 물음을 함께 볼 수 있습니다.</p>
+    <p class="lead">정답은 없습니다. 짧아도 좋으니 지금 떠오르는 대로 적어 보세요. 저장하면 선생님들의 공용 시트에 담기고, 바로 아래에서 서로의 성찰을 함께 볼 수 있습니다.</p>
     <label>이름 또는 별명 <span class="opt">(선택)</span></label>
-    <input type="text" id="f_name" maxlength="40" placeholder="예: 정진아 · 똑지나쌤">
+    <input type="text" id="f_name" maxlength="40" placeholder="예: 햇살 가득 선생님">
     <label>1. 나는 AI에게 <span class="hl">무엇을 맡기고</span> 싶은가?</label>
     <textarea id="f_give" placeholder="예: 반복되는 자료 만들기, 안내문 초안…"></textarea>
     <label>2. 나는 교사로서 <span class="hl">무엇을 끝까지 지키고</span> 싶은가?</label>
     <textarea id="f_keep" placeholder="예: 학생과 눈 맞추는 시간, 먼저 질문을 건네는 일…"></textarea>
-    <label>3. 오늘 <span class="hl">꼭 풀고 싶은 나의 물음</span> 하나는?</label>
+    <label>3. 오늘 <span class="hl">꼭 풀고 싶은 나의 질문</span> 하나는?</label>
     <textarea id="f_ask" placeholder="예: 발표를 어려워하는 아이도 제 생각을 꺼내게 하려면?"></textarea>
     <div class="row">
       <button class="btn" id="saveBtn">내 성찰 저장</button>
@@ -62,7 +62,7 @@
   </div>
 
   <h3>함께 보는 성찰</h3>
-  <p class="sub">같은 시간, 다른 교실에서 선생님들이 붙들고 있는 물음입니다.
+  <p class="sub">생성형 AI 시대 이후 많은 교육자, 선생님들의 고민입니다.
     <button class="refresh" id="refreshBtn">새로고침</button></p>
   <div class="rlist" id="rlist"><div class="empty">불러오는 중…</div></div>
 
@@ -92,7 +92,7 @@
   function render(list){
     var el=$('rlist');
     if(!list || !list.length){
-      el.innerHTML='<div class="empty">아직 저장된 성찰이 없습니다. 첫 물음을 남겨 보세요.</div>';
+      el.innerHTML='<div class="empty">아직 저장된 성찰이 없습니다. 첫 성찰을 남겨 보세요.</div>';
       postHeight(); return;
     }
     el.innerHTML=list.map(function(r){

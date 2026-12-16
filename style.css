@@ -661,3 +661,36 @@ th{background:#e5f3ea;color:#145a37;}
 .muse,.after,.reflect,.prompt{border-left-color:#1f7a4d;}
 .reflect{border-left-color:#c8283b;} .after{border-left-color:#c99a2e;}
 .foot::before{content:"🎄 ❄ 🎁 ❄ 🎄";display:block;letter-spacing:.4em;margin-bottom:8px;opacity:.9;}
+
+/* 교육연수원·교육지원청(edu)은 정적 문구를 초등과 같은 기본 구성으로 */
+body.lv-edu [data-level~="elem"]{display:block;}
+body.lv-edu tr[data-level~="elem"]{display:table-row;} body.lv-edu li[data-level~="elem"]{display:list-item;} body.lv-edu span[data-level~="elem"]{display:inline;}
+/* 조립판 맨 위 '나는' 선택 */
+.builder .whoami{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:#fff;border:1px solid var(--line-l);border-radius:16px;padding:10px 16px;box-shadow:var(--shadow);}
+.builder .whoami b{font-size:.88rem;color:var(--blue-d);margin-right:4px;}
+.builder .whoami button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:.9rem;cursor:pointer;color:#2a3350;}
+.builder .whoami button.on{background:var(--blue-l);border-color:var(--blue);color:var(--blue-d);font-weight:700;}
+
+/* ═══ 눈이 편한 안개 톤 (크림 → 차분한 세이지 미스트) ═══ */
+:root{--bg:#edf2f0;--bg-soft:#e3ebe8;--line:#d9e2de;--line-l:#e2e9e6;--gray:#5a6a62;--ink:#17261f;}
+body{background:radial-gradient(1100px 460px at 50% -140px,#d9eae2 0,rgba(217,234,226,0) 70%),#edf2f0;}
+.hero{background:radial-gradient(240px 120px at 92% 8%,rgba(201,154,46,.16),transparent 70%),linear-gradient(135deg,#e3f0e9 0%,#f1f5f3 55%,#f6eaec 100%);border-color:#d3e1da;}
+.card,.mcard,.sc-card,.track,.thinker,.showcase,.builder .bl,.toolcard,.loop,.prompt,.muse,.after,.reflect,.maxim,.journal{background:#fff;border-color:#e0e8e4;}
+.tip{background:#f8f1dd;} .note{background:#e3f0e9;}
+.builder .chip{border-color:#d3ddd8;}
+.builder .btext{border-color:#d3ddd8;}
+.builder .bg.mine{background:#fbeff0;border-color:#efcdd1;}
+th{background:#e3f0e9;}
+.thinker{border-top:3px solid #1f7a4d;}
+.fun-wiggle:hover{animation:wig .5s;}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.mcard:hover .num{color:#c8283b;}
+.mcard .num{transition:.2s;}
+.mcard::after{content:"🎁";position:absolute;right:14px;top:12px;font-size:1.1rem;opacity:0;transition:.25s;transform:translateY(6px);}
+.mcard{position:relative;} .mcard:hover::after{opacity:1;transform:none;}
+/* 셸의 캔디케인 띠가 있으므로 페이지 안 띠는 끔 */
+body::before{content:none !important;}
+.recall{background:#f1f7f4 !important;border:1px solid #d5e5dc !important;border-left:4px solid #1f7a4d !important;border-radius:14px;}
+.recall .rc-k{font-family:var(--font);color:#145a37;}
+.recall .rc-btn{background:#1f7a4d;} .recall .rc-btn:hover{background:#145a37;}
+.recall .rc-msg{color:#1f7a4d;}

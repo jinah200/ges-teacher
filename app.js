@@ -8,12 +8,12 @@
   // ---- 레인(학교급) ----
   function getLevel(){ return localStorage.getItem(LS_LEVEL) || 'elem'; }
   function applyLevel(lv){
-    document.body.classList.remove('lv-elem','lv-mid','lv-high');
+    document.body.classList.remove('lv-elem','lv-mid','lv-high','lv-edu');
     document.body.classList.add('lv-'+lv);
     (window.__lvCbs||[]).forEach(function(f){ try{ f(lv); }catch(e){} });
   }
   window.__setLevel=function(lv){
-    if(['elem','mid','high'].indexOf(lv)<0) return;
+    if(['elem','mid','high','edu'].indexOf(lv)<0) return;
     localStorage.setItem(LS_LEVEL,lv); applyLevel(lv);
     try{ window.parent.postMessage({type:'level-changed',level:lv},'*'); }catch(e){}
   };
@@ -27,6 +27,7 @@
   // ---- 학교급 안내 배너 ----
   var LVNAME={elem:'초등',mid:'중등',high:'고등'};
   function levelNotice(lv){
+    return; /* 상단 학교급 단추를 없애고, 각 조립판 안의 '나는' 선택으로 대체 */
     var wrap=document.querySelector('.wrap'); if(!wrap) return;
     var hasLane=document.querySelector('[data-level]')||document.body.classList.contains('lv-aware');
     if(!hasLane) return;
