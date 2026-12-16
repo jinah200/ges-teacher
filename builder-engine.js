@@ -234,7 +234,7 @@ window.GESB={register:function(id,cfg){
       var miss=self.conf().groups.filter(function(g){ return g.mine && !self.val(g); });
       if(mw){
         if(miss.length){
-          mw.textContent='이 프롬프트에는 아직 선생님의 문장이 없습니다. 아래 \u2018'+(miss[0].label||'내 문장')+'\u2019에 한 줄만 적어 보세요 — 그 한 줄이 이것을 선생님의 수업으로 만듭니다.';
+          mw.textContent='이 프롬프트에는 아직 선생님의 씨앗이 없습니다. 아래 \u2018'+(miss[0].label||'씨앗')+'\u2019에 한 줄만 적어 보세요 — 그 한 줄이 이것을 선생님의 수업으로 만듭니다.';
           mw.classList.add('on');
           var grp=self.root.querySelector('.bg.mine');
           if(grp){ grp.classList.remove('pulse'); void grp.offsetWidth; grp.classList.add('pulse'); }

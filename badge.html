@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>5 · GES 배지 획득</title>
-<link rel="stylesheet" href="style.css?v=20261216g">
+<link rel="stylesheet" href="style.css?v=20261216i">
 </head>
 <body>
 <div class="wrap">
@@ -73,7 +73,7 @@
   </div>
 
   <h2>오늘 우리가 한 일 — 처음의 질문으로</h2>
-  <p class="lead">아침에 적은 세 질문을 다시 확인합니다. 그 질문이 어떤 앱이 되었는지, 지금 생각은 어떻게 달라졌는지 돌아보세요.</p>
+  <p class="lead">아침에 적은 질문을 다시 확인합니다. 그 질문이 어떤 앱이 되었는지, 지금 생각은 어떻게 달라졌는지 돌아보세요.</p>
   <div class="journal" id="closing">
     <div id="recap"></div>
     <label>오늘을 지나며 <b>달라진 생각</b>을 한 줄로 적는다면?</label>
@@ -106,20 +106,21 @@
 
   <div class="foot">코딩 몰라도 만든다, 교실 앱 워크숍 · 5 · GES 배지</div>
 </div>
-<script src="app.js?v=20261216g"></script>
+<script src="app.js?v=20261216i"></script>
 <script>
 (function(){
   var K='reflect_journal', j={};
   try{ j=JSON.parse(localStorage.getItem(K)||'{}'); }catch(e){}
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-  var give=(j.give||'').trim(), keep=(j.keep||'').trim(), ask=(j.ask||'').trim();
+  var give=(j.give||'').trim(), keep=(j.keep||'').trim(), ask=(j.ask||'').trim(), appn=(j.appname||'').trim();
   var el=document.getElementById('recap');
-  if(give||keep||ask){
+  if(give||keep||ask||appn){
     el.className='recall'; el.style.margin='0 0 14px';
-    el.innerHTML='<div class="rc-k">아침에 적은 세 질문</div>'+
+    el.innerHTML='<div class="rc-k">아침에 적은 질문</div>'+
+      (appn?'<p><span>앱 이름</span>'+esc(appn)+'</p>':'')+
       (give?'<p><span>맡기고 싶은 것</span>'+esc(give)+'</p>':'')+
       (keep?'<p><span>지키고 싶은 것</span>'+esc(keep)+'</p>':'')+
-      (ask?'<p><span>오늘의 질문</span>'+esc(ask)+'</p>':'');
+      (ask?'<p><span>앱의 씨앗</span>'+esc(ask)+'</p>':'');
   } else {
     el.innerHTML='<p class="hint">〈1 · 여는 성찰〉에 적어 두셨다면 여기에 다시 나타납니다.</p>';
   }

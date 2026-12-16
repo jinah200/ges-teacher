@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>1 · 여는 성찰 — 나는 무엇을 원하는가</title>
-<link rel="stylesheet" href="style.css?v=20261216h">
+<link rel="stylesheet" href="style.css?v=20261216i">
 <style>
   .hl{background:linear-gradient(180deg,transparent 58%,#ffe4a0 58%);padding:0 .05em;}
   .hl-g{background:linear-gradient(180deg,transparent 58%,#d2e7d8 58%);padding:0 .05em;color:var(--blue-d);font-weight:700;}
@@ -18,8 +18,8 @@
   <h1>나는, 무엇을 원하는가</h1>
   <p class="lead">우리는 오늘 코딩을 잘 몰라도 <span class="hl-g">'나만의 앱'</span>을 만들어 보겠습니다. 그 앱은 기술이 아니라 <span class="hl">내가 교실에서 오래 고민해 온 질문</span>에서 시작합니다. 지금 적는 한 문장이 오늘 만들 앱의 출발점이 됩니다.</p>
 
-  <h2>세 질문에 답하기</h2>
-  <p class="lead">정답은 없습니다. 짧아도 좋으니 지금 떠오르는 대로 적으세요. 저장하면 선생님들의 <span class="hl">공용 시트</span>에 담기고, 아래 단계에서 서로의 '성찰'을 함께 살펴볼 수 있습니다. <b>'여는 성찰'은 모든 단계와 연결됩니다.</b></p>
+  <h2>네 질문에 답하기</h2>
+  <p class="lead">정답은 없습니다. 짧아도 좋으니 지금 떠오르는 대로 적으세요. 저장하면 선생님들의 <span class="hl">공용 시트</span>에 담기고, 아래 단계에서 서로의 '성찰'을 함께 살펴볼 수 있습니다. <b>2번(앱의 씨앗)과 3번(앱 이름)</b>은 다음 단계 〈바이브 코딩〉에서 그대로 불러 쓰니, 여기서 마무리해 두세요.</p>
   <div id="reflect-embed"></div>
 
   <h2>그래도 교실에 희망을 거는 이유</h2>
@@ -92,7 +92,7 @@
   <div class="builder" data-b="thinker"></div>
 
   <div class="nextstep">
-    <span class="ns-t"><b>위에 저장한 세 질문</b>은 〈2 · 바이브 코딩〉에서 버튼 한 번으로 불러올 수 있습니다. 그 질문을 <span class="hl-g">작동하는 앱</span>으로 만들어 봅니다.</span>
+    <span class="ns-t"><b>위에서 적은 ‘앱의 씨앗’과 ‘앱 이름’</b>은 〈2 · 바이브 코딩〉의 빈칸에 자동으로 채워집니다. 그 씨앗을 <span class="hl-g">작동하는 앱</span>으로 키워 봅니다.</span>
   </div>
   <div class="foot">코딩 몰라도 만든다, 교실 앱 워크숍 · 1 · 여는 성찰</div>
 </div>
@@ -145,10 +145,10 @@
   document.addEventListener('DOMContentLoaded',paint); paint();
 })();
 </script>
-<script src="app.js?v=20261216h"></script>
-<script src="builder-engine.js?v=20261216h"></script>
-<script src="builders.js?v=20261129d"></script>
-<script src="builders-v2.js?v=20261216h"></script>
+<script src="app.js?v=20261216i"></script>
+<script src="builder-engine.js?v=20261216i"></script>
+<script src="builders.js?v=20261216i"></script>
+<script src="builders-v2.js?v=20261216i"></script>
 <script>
 (function(){
   // ▼ 구글 Apps Script 웹앱을 배포한 뒤 발급되는 /exec 주소를 여기에 붙여넣으세요.
@@ -159,7 +159,7 @@
   var mount = document.getElementById('reflect-embed');
 
   function syncDown(o){
-    try{ localStorage.setItem(K, JSON.stringify({give:o.give||'', keep:o.keep||'', ask:o.ask||''})); }catch(e){}
+    try{ localStorage.setItem(K, JSON.stringify({give:o.give||'', keep:o.keep||'', ask:o.ask||'', appname:o.appname||''})); }catch(e){}
   }
 
   if (REFLECT_APP_URL) {
@@ -181,10 +181,12 @@
       '<div class="journal" id="journal">' +
       '<label>1. 나는 AI에게 <span class="hl">무엇을 맡기고</span> 싶은가?</label>' +
       '<textarea data-j="give" placeholder="예: 반복되는 자료 만들기, 안내문 초안…"></textarea>' +
-      '<label>2. 나는 교사로서 <span class="hl">무엇을 끝까지 지키고</span> 싶은가?</label>' +
+      '<label>2. 🌱 내 교실의 <span class="hl">가장 풀고 싶은 고민</span>, 앱이 대신 도와준다면 무엇을 돕게 할까? <span class="hint">← 앱의 씨앗이 됩니다</span></label>' +
+      '<textarea data-j="ask" placeholder="예: 발표를 어려워하는 아이도 자기 생각을 먼저 꺼내 보게 돕고 싶다"></textarea>' +
+      '<label>3. 🏷️ 그 앱에 <span class="hl">이름표</span>를 붙인다면? <span class="hint">← 앱 이름이 됩니다</span></label>' +
+      '<textarea data-j="appname" rows="1" placeholder="예: 우리 반 질문 마당"></textarea>' +
+      '<label>4. 앱이 아무리 똑똑해져도, 나는 교사로서 <span class="hl">무엇을 끝까지 지키고</span> 싶은가?</label>' +
       '<textarea data-j="keep" placeholder="예: 학생과 눈 맞추는 시간, 먼저 질문을 건네는 일…"></textarea>' +
-      '<label>3. 오늘 <span class="hl">꼭 풀고 싶은 나의 질문</span> 하나는? <span class="hint">← 이것이 앱의 출발점이 됩니다</span></label>' +
-      '<textarea data-j="ask" placeholder="예: 발표를 어려워하는 아이도 제 생각을 꺼내게 하려면?"></textarea>' +
       '<button class="save" id="jsave">내 성찰 저장</button><span class="hint" id="jhint"></span>' +
       '</div>' +
       '<div class="reflect-wait">※ 서로의 성찰을 함께 보는 화면은 구글시트 연결(웹앱 배포) 후에 열립니다.</div>';

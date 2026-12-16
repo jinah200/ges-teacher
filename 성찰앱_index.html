@@ -28,6 +28,7 @@
   .btn:disabled{opacity:.6;cursor:default;}
   .msg{font-size:.9rem;color:var(--blue-d);}
   h3{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-size:1.2rem;margin:26px 2px 2px;color:#231f1a;}
+  .note{font-size:.84rem;color:var(--gray);margin:-.2em 2px .5em;line-height:1.55;}
   .sub{color:var(--gray);font-size:.88rem;margin:.3em 2px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
   .refresh{background:none;border:1px solid var(--line);border-radius:999px;padding:5px 13px;
     font-size:.82rem;color:var(--gray);cursor:pointer;font-family:inherit;}
@@ -51,10 +52,14 @@
     <input type="text" id="f_name" maxlength="40" placeholder="예: 햇살 가득 선생님">
     <label>1. 나는 AI에게 <span class="hl">무엇을 맡기고</span> 싶은가?</label>
     <textarea id="f_give" placeholder="예: 반복되는 자료 만들기, 안내문 초안…"></textarea>
-    <label>2. 나는 교사로서 <span class="hl">무엇을 끝까지 지키고</span> 싶은가?</label>
+    <label>2. 🌱 내 교실의 <span class="hl">가장 풀고 싶은 고민</span>, 앱이 대신 도와준다면 무엇을 돕게 할까?</label>
+    <div class="note">오늘 만들 앱의 <b>씨앗</b>이 됩니다. 〈2 · 바이브 코딩〉의 ‘씨앗’ 칸에 그대로 옮겨 집니다.</div>
+    <textarea id="f_ask" placeholder="예: 발표를 어려워하는 아이도 자기 생각을 먼저 꺼내 보게 돕고 싶다"></textarea>
+    <label>3. 🏷️ 그 앱에 <span class="hl">이름표</span>를 붙인다면?</label>
+    <div class="note">짧고 부르기 쉬운 이름이 좋아요. 〈2 · 바이브 코딩〉의 ‘앱 이름’ 칸에 그대로 옮겨 집니다.</div>
+    <input type="text" id="f_app" maxlength="40" placeholder="예: 우리 반 질문 마당">
+    <label>4. 앱이 아무리 똑똑해져도, 나는 교사로서 <span class="hl">무엇을 끝까지 지키고</span> 싶은가?</label>
     <textarea id="f_keep" placeholder="예: 학생과 눈 맞추는 시간, 먼저 질문을 건네는 일…"></textarea>
-    <label>3. 오늘 <span class="hl">꼭 풀고 싶은 나의 질문</span> 하나는?</label>
-    <textarea id="f_ask" placeholder="예: 발표를 어려워하는 아이도 제 생각을 꺼내게 하려면?"></textarea>
     <div class="row">
       <button class="btn" id="saveBtn">내 성찰 저장</button>
       <span class="msg" id="msg"></span>
@@ -75,7 +80,7 @@
   try{
     var d=JSON.parse(localStorage.getItem(DK)||'{}');
     if(d.name)$('f_name').value=d.name; if(d.give)$('f_give').value=d.give;
-    if(d.keep)$('f_keep').value=d.keep; if(d.ask)$('f_ask').value=d.ask;
+    if(d.keep)$('f_keep').value=d.keep; if(d.ask)$('f_ask').value=d.ask; if(d.appname)$('f_app').value=d.appname;
   }catch(e){}
 
   // Apps Script는 사용자 HTML을 샌드박스 iframe에 넣으므로, 임베드한 상위 페이지까지
@@ -99,6 +104,7 @@
       var kv=[];
       if(r.give) kv.push('<b>맡기고</b> '+esc(r.give));
       if(r.keep) kv.push('<b>지키고</b> '+esc(r.keep));
+      if(r.appname) kv.unshift('<b>앱 이름</b> '+esc(r.appname));
       return '<div class="ritem"><div class="rhead"><span class="rname">'+esc(r.name)+'</span>'+
         '<span class="rtime">'+esc(r.time)+'</span></div>'+
         (r.ask?'<div class="rq">“'+esc(r.ask)+'”</div>':'')+
@@ -117,12 +123,12 @@
   $('refreshBtn').addEventListener('click', loadList);
 
   $('saveBtn').addEventListener('click', function(){
-    var obj={ name:$('f_name').value.trim(), give:$('f_give').value.trim(), keep:$('f_keep').value.trim(), ask:$('f_ask').value.trim() };
-    if(!obj.give && !obj.keep && !obj.ask){ $('msg').textContent='한 칸이라도 적어 주세요.'; return; }
+    var obj={ name:$('f_name').value.trim(), give:$('f_give').value.trim(), keep:$('f_keep').value.trim(), ask:$('f_ask').value.trim(), appname:$('f_app').value.trim() };
+    if(!obj.give && !obj.keep && !obj.ask && !obj.appname){ $('msg').textContent='한 칸이라도 적어 주세요.'; return; }
     var btn=$('saveBtn'); btn.disabled=true; $('msg').textContent='저장 중…';
     try{ localStorage.setItem(DK, JSON.stringify(obj)); }catch(e){}
-    // 다음 단계(2 · 소크라테스 문답법)로 이어지도록 상위 페이지에 전달
-    postUp({type:'reflect-saved', give:obj.give, keep:obj.keep, ask:obj.ask});
+    // 다음 단계(2 · 바이브 코딩)로 이어지도록 상위 페이지에 전달
+    postUp({type:'reflect-saved', give:obj.give, keep:obj.keep, ask:obj.ask, appname:obj.appname});
     google.script.run
       .withSuccessHandler(function(res){
         btn.disabled=false;
