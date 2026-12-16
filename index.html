@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@500;600;700;900&display=swap">
 <style>
-  :root{--blue:#3556e8;--blue-d:#2540c0;--blue-l:#eaf0ff;--navy:#0f1629;--gray:#5b6478;--line:#e1e6f0;--bg:#f5f7fb;--red:#ff6b4a;--serif:"Noto Serif KR","Nanum Myeongjo",serif;}
+  :root{--blue:#1f7a4d;--blue-d:#145a37;--blue-l:#e5f3ea;--navy:#10281d;--gray:#56655c;--line:#e2e8dd;--bg:#faf7ef;--red:#c8283b;--serif:"Noto Serif KR","Nanum Myeongjo",serif;}
   *{box-sizing:border-box;}
   html,body{height:100%;}
   body{margin:0;display:flex;flex-direction:column;height:100vh;overflow:hidden;
@@ -41,22 +41,22 @@
   .stage{flex:1;position:relative;background:var(--bg);}
   iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
   @media(max-width:720px){.tab .s{display:none;}.brand{font-size:.9rem;}}
-  .topbar{border-top:0;background:rgba(255,255,255,.92);border-bottom:1px solid #e1e6f0;box-shadow:0 1px 12px rgba(15,22,41,.05);}
+  .topbar{border-top:6px solid transparent;border-image:repeating-linear-gradient(-45deg,#c8283b 0 12px,#fff 12px 24px,#1f7a4d 24px 36px,#fff 36px 48px) 6;background:rgba(255,255,255,.92);border-bottom:1px solid #e1e6f0;box-shadow:0 1px 12px rgba(15,22,41,.05);}
   .brand .bt{font-family:inherit;font-size:1.05rem;font-weight:800;letter-spacing:-.03em;color:#0f1629;}
   .brand .bsub{text-transform:none;letter-spacing:0;font-size:.68rem;color:#5b6478;}
   .tab{background:transparent;border:0;border-radius:999px;padding:7px 14px;color:#3a4260;font-weight:600;}
-  .tab:hover{background:#eef2ff;color:#2540c0;}
-  .tab.active{background:#3556e8;color:#fff;box-shadow:0 4px 12px rgba(53,86,232,.3);}
-  .tab.active .s{color:#dfe6ff;}
-  .sv-top{background:#ff6b4a;border-radius:999px;}
-  .ges-top{background:#0f1629;border-radius:999px;}
-  .wow-top{border-radius:999px;border:1.5px solid #3556e8;color:#3556e8;background:#fff;}
-  .wow-top:hover{background:#eaf0ff;}
+  .tab:hover{background:#e5f3ea;color:#145a37;}
+  .tab.active{background:#1f7a4d;color:#fff;box-shadow:0 4px 12px rgba(31,122,77,.3);}
+  .tab.active .s{color:#d6f0e0;}
+  .sv-top{background:#c8283b;border-radius:999px;}
+  .ges-top{background:#10281d;border-radius:999px;}
+  .wow-top{border-radius:999px;border:1.5px solid #1f7a4d;color:#1f7a4d;background:#fff;}
+  .wow-top:hover{background:#e5f3ea;}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><span class="bt">코딩 몰라도 만든다, 교실 앱 워크숍</span><span class="bsub">GES · Gemini &amp; Gemini Notebook</span></div>
+  <div class="brand"><span class="bt">🎄 코딩 몰라도 만든다, 교실 앱 워크숍</span><span class="bsub">GES · Gemini &amp; Gemini Notebook</span></div>
   <nav class="tabs" id="tabs">
     <button class="tab active" data-src="home.html">🏠 홈</button>
     <button class="tab" data-src="intro.html">1 · 여는 성찰<span class="s">나는 무엇을 원하는가</span></button>
@@ -71,11 +71,11 @@
   <a class="wow-top" href="https://jinah200.github.io/maeum/" target="_blank" rel="noopener" title="마음쉼터 — 쉬어가는 숲">🌿 마음쉼터</a>
   </div>
 </header>
-<div class="stage"><iframe id="frame" src="home.html?v=20261216d" title="연수 교안"></iframe></div>
+<div class="stage"><iframe id="frame" src="home.html?v=20261216e" title="연수 교안"></iframe></div>
 
 <script>
 (function(){
-  var frame=document.getElementById('frame'); var VER='20261216d'; function U(s){ return s+'?v='+VER; }
+  var frame=document.getElementById('frame'); var VER='20261216e'; function U(s){ return s+'?v='+VER; }
   var tabs=[].slice.call(document.querySelectorAll('.tab'));
   var levelBtns=[].slice.call(document.querySelectorAll('#levels button'));
 

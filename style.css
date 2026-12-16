@@ -601,3 +601,63 @@ td{border:0;border-bottom:1px solid var(--line-l);padding:12px 14px;} tr:last-ch
 .builder .bout .ln{border-radius:6px;}
 .builder .bout[contenteditable="true"]{background:#16203a;outline:3px solid var(--accent);}
 .builder .advbtn{border-radius:12px;}
+
+/* ═══ 크리스마스 테마 (초록·빨강·금색) ═══ */
+:root{
+  --ink:#1b2a22; --accent:#c8283b; --accent-l:#fdecee;
+  --blue:#1f7a4d; --blue-d:#145a37; --blue-l:#e5f3ea;
+  --purple:#c99a2e; --navy:#10281d; --gray:#56655c;
+  --line:#e2e8dd; --line-l:#ebefe5; --bg:#faf7ef; --bg-soft:#f3f0e4;
+  --green:#1f7a4d; --green-l:#e5f3ea; --yellow:#c99a2e; --yellow-l:#fff6df;
+  --shadow:0 1px 2px rgba(20,60,40,.05),0 6px 20px rgba(20,60,40,.08);
+  --shadow-h:0 10px 30px rgba(31,122,77,.2);
+}
+body{background:radial-gradient(1100px 480px at 50% -140px,#e3f2e8 0,rgba(227,242,232,0) 70%),var(--bg);}
+/* 맨 위 캔디케인 띠 */
+body::before{content:"" !important;position:fixed;left:0;right:0;top:0;height:6px;z-index:50;
+  background:repeating-linear-gradient(-45deg,#c8283b 0 12px,#fff 12px 24px,#1f7a4d 24px 36px,#fff 36px 48px);}
+/* 떨어지는 눈 */
+html::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.8;
+  background-image:
+   radial-gradient(3px 3px at 20px 30px,#bcd9cb,transparent 62%),radial-gradient(2.5px 2.5px at 90px 120px,#bcd9cb,transparent 62%),
+   radial-gradient(3.5px 3.5px at 160px 60px,#bcd9cb,transparent 62%),radial-gradient(2px 2px at 230px 170px,#bcd9cb,transparent 62%),
+   radial-gradient(3px 3px at 300px 20px,#bcd9cb,transparent 62%),radial-gradient(2.5px 2.5px at 60px 220px,#bcd9cb,transparent 62%);
+  background-size:320px 260px;filter:drop-shadow(0 0 2px rgba(120,160,140,.55));animation:snowfall 14s linear infinite;}
+@keyframes snowfall{from{background-position:0 0}to{background-position:-60px 260px}}
+@media (prefers-reduced-motion:reduce){html::after{animation:none}}
+h2::before,.wrap > h2::before{background:linear-gradient(180deg,#c8283b,#1f7a4d);}
+h1{color:#12372a;}
+.hero{background:
+   radial-gradient(240px 120px at 92% 8%,rgba(201,154,46,.22),transparent 70%),
+   linear-gradient(135deg,#eaf6ee 0%,#fffaf0 55%,#fdeceb 100%);
+  border:1px solid #dbe8d9;position:relative;overflow:hidden;}
+.hero::after{content:"🎄";position:absolute;right:30px;bottom:14px;font-size:5.2rem;line-height:1;filter:drop-shadow(0 6px 10px rgba(20,60,40,.22));}
+.hero::before{content:"❄ ✦ ❄";position:absolute;right:34px;top:18px;color:#c99a2e;letter-spacing:.35em;font-size:.95rem;opacity:.85;}
+.hero-kicker::before{content:"🎁 ";}
+.hero-title .bugw,.hero .bugw{background:linear-gradient(120deg,#c8283b,#d9462f 45%,#1f7a4d);-webkit-background-clip:text;background-clip:text;}
+.pill{background:#e5f3ea;color:#145a37;}
+.step .n{background:linear-gradient(135deg,#c8283b,#a31d2e);}
+.loop i.back{color:#c8283b;}
+.btn,.builder .bcopy{background:linear-gradient(135deg,#c8283b,#a31d2e);box-shadow:0 6px 16px rgba(200,40,59,.3);}
+.btn:hover{background:#a31d2e;}
+.ges-banner{background:linear-gradient(135deg,#14633f,#1f7a4d 60%,#2f8f5c);}
+.survey{background:linear-gradient(135deg,#c8283b,#e0523f);box-shadow:0 10px 30px rgba(200,40,59,.28);}
+.survey-btn{color:#a31d2e;} .ges-banner .btn{color:#145a37;}
+th{background:#e5f3ea;color:#145a37;}
+.builder .bout{background:#0f2a1f;box-shadow:0 12px 32px rgba(10,40,25,.35);}
+.builder .bout .lb{color:#9fe0b5;}
+.builder .bout .tok{color:#ffe3c2;background:rgba(214,60,70,.3);border-bottom:2px solid #ff6b6b;}
+.builder .bout .tok.ph{color:#c8d8cc;background:rgba(255,255,255,.08);border-bottom-color:#7ca08a;}
+.builder .bout .tok.ph.mine{color:#ffe08a;background:rgba(224,177,60,.18);border-bottom-color:#e0b13c;}
+.builder .bout[contenteditable="true"]{background:#173626;outline-color:#c8283b;}
+.builder .bg.mine{background:#fff3f4;border-color:#f3c3c8;}
+.builder .bg.mine h4 .gn{background:#c8283b;}
+.builder .bsteps b{background:#1f7a4d;}
+.builder .chip:hover{border-color:#1f7a4d;} .builder .chip.on{border-color:#1f7a4d;}
+.builder .bhint{background:#e5f3ea;color:#145a37;}
+.builder .btext:focus{box-shadow:0 0 0 4px rgba(31,122,77,.15);}
+.card,.mcard,.sc-card{border-top:3px solid transparent;border-image:none;}
+.mcard:hover,.sc-card:hover{border-color:#a8d5b8;}
+.muse,.after,.reflect,.prompt{border-left-color:#1f7a4d;}
+.reflect{border-left-color:#c8283b;} .after{border-left-color:#c99a2e;}
+.foot::before{content:"🎄 ❄ 🎁 ❄ 🎄";display:block;letter-spacing:.4em;margin-bottom:8px;opacity:.9;}
