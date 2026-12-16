@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>1 · 여는 성찰 — 나는 무엇을 원하는가</title>
-<link rel="stylesheet" href="style.css?v=20261216g">
+<link rel="stylesheet" href="style.css?v=20261216h">
 <style>
   .hl{background:linear-gradient(180deg,transparent 58%,#ffe4a0 58%);padding:0 .05em;}
   .hl-g{background:linear-gradient(180deg,transparent 58%,#d2e7d8 58%);padding:0 .05em;color:var(--blue-d);font-weight:700;}
@@ -24,51 +24,70 @@
 
   <h2>그래도 교실에 희망을 거는 이유</h2>
   <p class="lead">힘든 시대에도 교실 문을 여는 이유를, <span class="hl">아이들 곁을 지켜 온 선생님들</span>에게 물어봅니다.</p>
-  <div class="thinkers">
-    <div class="thinker">
-      <div class="nm">권정생<span class="yr">1937–2007</span></div>
-      <div class="bk">『강아지똥』</div>
+  <div class="comp-bar">
+    <button type="button" id="pickBtn" class="pick">🎲 오늘의 동반자 뽑기</button>
+    <div class="meter"><span class="mt">만난 동반자</span><span id="dots" class="dots"></span><span id="mcount" class="mc">0/7</span></div>
+  </div>
+  <div class="thinkers comp-grid">
+    <div class="thinker comp" data-name="권정생">
+      <div class="comp-top"><div class="av" style="--c1:#f6d77a;--c2:#f1a65b" aria-hidden="true">🌼</div><div><div class="nm">권정생<span class="yr">1937–2007</span></div><div class="bk">『강아지똥』 · 『몽실 언니』</div></div><span class="met" title="대화해 본 동반자">✔ 만남</span></div>
       <div class="ans">길가의 강아지똥조차 민들레 한 송이를 피우는 <b>거름</b>이 됩니다. 하찮아 보이는 것은 없습니다. 한 아이도, 오늘 하루의 작은 수업도.</div>
+      <div class="qs"><div class="qt">이분께 이렇게 물어볼까요?</div><button type="button" class="qchip" data-who="권정생" data-q="AI가 척척 해 주는 시대에, 느리고 서툰 아이도 쓸모 있다고 어떻게 말해 줄 수 있을까요?">💬 AI가 척척 해 주는 시대에, 느리고 서툰 아이도 쓸모 있다고 어떻게 말해 줄 수 있을까요?</button><button type="button" class="qchip" data-who="권정생" data-q="빨리 결과를 내라는 압박 속에서, 천천히 가는 수업을 지킬 수 있을까요?">💬 빨리 결과를 내라는 압박 속에서, 천천히 가는 수업을 지킬 수 있을까요?</button></div>
+      <div class="lks"><div class="qt">원문 확인하기</div><a href="https://encykorea.aks.ac.kr/Article/E0071410" target="_blank" rel="noopener">📖 인물 소개 · 한국민족문화대백과</a><a href="https://encykorea.aks.ac.kr/Article/E0071412" target="_blank" rel="noopener">📖 『강아지똥』 해설</a></div>
+      <button type="button" class="talk" data-who="권정생">💬 이분과 대화 시작하기</button>
     </div>
-    <div class="thinker">
-      <div class="nm">이오덕<span class="yr">1925–2003</span></div>
-      <div class="bk">『아이들에게 배워야 한다』</div>
+    <div class="thinker comp" data-name="이오덕">
+      <div class="comp-top"><div class="av" style="--c1:#bfe3c9;--c2:#7cc39a" aria-hidden="true">✏️</div><div><div class="nm">이오덕<span class="yr">1925–2003</span></div><div class="bk">『아이들에게 배워야 한다』</div></div><span class="met" title="대화해 본 동반자">✔ 만남</span></div>
       <div class="ans">교육은 지식을 넣는 일이 아니라 <b>아이들의 삶을 가꾸는</b> 일입니다. 아이의 말과 글, 그 삶을 지켜 주는 자리에 교사가 있습니다.</div>
+      <div class="qs"><div class="qt">이분께 이렇게 물어볼까요?</div><button type="button" class="qchip" data-who="이오덕" data-q="AI가 매끄러운 글을 대신 써 주는 때에, 아이 자신의 삶이 담긴 글쓰기를 어떻게 지킬까요?">💬 AI가 매끄러운 글을 대신 써 주는 때에, 아이 자신의 삶이 담긴 글쓰기를 어떻게 지킬까요?</button><button type="button" class="qchip" data-who="이오덕" data-q="AI 시대에도 교사가 아이들에게 배워야 할 것은 무엇일까요?">💬 AI 시대에도 교사가 아이들에게 배워야 할 것은 무엇일까요?</button></div>
+      <div class="lks"><div class="qt">원문 확인하기</div><a href="https://encykorea.aks.ac.kr/Article/E0071408" target="_blank" rel="noopener">📖 인물 소개 · 한국민족문화대백과</a></div>
+      <button type="button" class="talk" data-who="이오덕">💬 이분과 대화 시작하기</button>
     </div>
-    <div class="thinker">
-      <div class="nm">김용택<span class="yr">1948–</span></div>
-      <div class="bk">섬진강 시인 · 38년간 초등 교사</div>
+    <div class="thinker comp" data-name="김용택">
+      <div class="comp-top"><div class="av" style="--c1:#bcd9ee;--c2:#7fb0d6" aria-hidden="true">🌊</div><div><div class="nm">김용택<span class="yr">1948–</span></div><div class="bk">섬진강 시인 · 38년간 초등 교사</div></div><span class="met" title="대화해 본 동반자">✔ 만남</span></div>
       <div class="ans">산골 작은 학교에서 평생 아이들과 살며 시를 썼습니다. 특별한 교육이 따로 있지 않았습니다. <b>아이들과 함께 보낸 하루하루</b>가 곧 수업이었습니다.</div>
+      <div class="qs"><div class="qt">이분께 이렇게 물어볼까요?</div><button type="button" class="qchip" data-who="김용택" data-q="AI 없이도 좋은 수업의 하루는 어떤 모습일까요?">💬 AI 없이도 좋은 수업의 하루는 어떤 모습일까요?</button><button type="button" class="qchip" data-who="김용택" data-q="기술이 아무리 발전해도 교실에서 끝까지 남는 것은 무엇일까요?">💬 기술이 아무리 발전해도 교실에서 끝까지 남는 것은 무엇일까요?</button></div>
+      <div class="lks"><div class="qt">원문 확인하기</div><a href="https://encykorea.aks.ac.kr/Article/E0071122" target="_blank" rel="noopener">📖 시집 『섬진강』 해설 · 한국민족문화대백과</a></div>
+      <button type="button" class="talk" data-who="김용택">💬 이분과 대화 시작하기</button>
     </div>
   </div>
 
   <h2>AI의 최전선에 선 사람들은</h2>
-  <p class="lead">생성형 AI를 만든 쪽에서도 같은 질문을 합니다. <span class="hl">공개된 견해의 요지</span>이며, 직접 인용이 아닙니다.</p>
-  <div class="thinkers">
-    <div class="thinker">
-      <div class="nm">페이페이 리<span class="yr">스탠퍼드대 교수</span></div>
-      <div class="bk">인간 중심 AI</div>
+  <p class="lead">생성형 AI를 만든 쪽에서도 같은 질문을 합니다. 카드는 <span class="hl">공개된 견해의 요지</span>이며 직접 인용이 아닙니다. <b>아래 링크에서 원문을 먼저 확인</b>해 보세요.</p>
+  <div class="thinkers comp-grid">
+    <div class="thinker comp" data-name="페이페이 리">
+      <div class="comp-top"><div class="av" style="--c1:#e3d4f1;--c2:#b69ad6" aria-hidden="true">🔍</div><div><div class="nm">페이페이 리<span class="yr">스탠퍼드대 교수</span></div><div class="bk">인간 중심 AI</div></div><span class="met" title="대화해 본 동반자">✔ 만남</span></div>
       <div class="ans">AI는 사람을 위해 만들어져야 한다고 말해 왔습니다. 기술의 중심에 <b>사람의 존엄과 쓰임</b>을 두자는 입장입니다.</div>
+      <div class="qs"><div class="qt">이분께 이렇게 물어볼까요?</div><button type="button" class="qchip" data-who="페이페이 리" data-q="AI를 사람 중심으로 쓴다는 것은 교실에서 구체적으로 어떤 모습일까요?">💬 AI를 사람 중심으로 쓴다는 것은 교실에서 구체적으로 어떤 모습일까요?</button><button type="button" class="qchip" data-who="페이페이 리" data-q="아이들이 AI를 통해 세상을 보게 될 때, 교사는 무엇을 지켜야 할까요?">💬 아이들이 AI를 통해 세상을 보게 될 때, 교사는 무엇을 지켜야 할까요?</button></div>
+      <div class="lks"><div class="qt">원문 확인하기</div><a href="https://www.ted.com/talks/fei_fei_li_how_we_re_teaching_computers_to_understand_pictures" target="_blank" rel="noopener">🎤 TED 강연 · 컴퓨터가 그림을 이해하게 가르치기</a></div>
+      <button type="button" class="talk" data-who="페이페이 리">💬 이분과 대화 시작하기</button>
     </div>
-    <div class="thinker">
-      <div class="nm">제프리 힌턴<span class="yr">딥러닝 선구자</span></div>
-      <div class="bk">2024 노벨 물리학상</div>
+    <div class="thinker comp" data-name="제프리 힌턴">
+      <div class="comp-top"><div class="av" style="--c1:#f6c9c4;--c2:#e58f86" aria-hidden="true">🧠</div><div><div class="nm">제프리 힌턴<span class="yr">딥러닝 선구자</span></div><div class="bk">2024 노벨 물리학상</div></div><span class="met" title="대화해 본 동반자">✔ 만남</span></div>
       <div class="ans">딥러닝을 일군 연구자이면서, AI의 위험을 알리고 <b>안전에 대한 대비</b>를 강조해 왔습니다.</div>
+      <div class="qs"><div class="qt">이분께 이렇게 물어볼까요?</div><button type="button" class="qchip" data-who="제프리 힌턴" data-q="AI가 똑똑해질수록 아이들에게 꼭 길러 줘야 할 습관은 무엇일까요?">💬 AI가 똑똑해질수록 아이들에게 꼭 길러 줘야 할 습관은 무엇일까요?</button><button type="button" class="qchip" data-who="제프리 힌턴" data-q="AI의 위험을 알면서도, 교실에서는 어디까지 써 볼 수 있을까요?">💬 AI의 위험을 알면서도, 교실에서는 어디까지 써 볼 수 있을까요?</button></div>
+      <div class="lks"><div class="qt">원문 확인하기</div><a href="https://www.nobelprize.org/prizes/physics/2024/hinton/lecture/" target="_blank" rel="noopener">🎤 노벨상 강연 · 노벨상 공식 사이트</a><a href="https://www.nature.com/articles/nature14539" target="_blank" rel="noopener">📄 논문 · Deep learning (Nature, 2015)</a></div>
+      <button type="button" class="talk" data-who="제프리 힌턴">💬 이분과 대화 시작하기</button>
     </div>
-    <div class="thinker">
-      <div class="nm">앤드루 응<span class="yr">AI 연구자 · 교육자</span></div>
-      <div class="bk">누구나 배우는 AI</div>
+    <div class="thinker comp" data-name="앤드루 응">
+      <div class="comp-top"><div class="av" style="--c1:#f7e1b5;--c2:#eebd6a" aria-hidden="true">🎓</div><div><div class="nm">앤드루 응<span class="yr">AI 연구자 · 교육자</span></div><div class="bk">누구나 배우는 AI</div></div><span class="met" title="대화해 본 동반자">✔ 만남</span></div>
       <div class="ans">AI 쓰는 법을 <b>누구나 배울 수 있어야 한다</b>고 보고, 온라인 강의로 그 길을 넓혀 왔습니다.</div>
+      <div class="qs"><div class="qt">이분께 이렇게 물어볼까요?</div><button type="button" class="qchip" data-who="앤드루 응" data-q="코딩을 모르는 교사도 AI로 수업 도구를 만들 수 있을까요?">💬 코딩을 모르는 교사도 AI로 수업 도구를 만들 수 있을까요?</button><button type="button" class="qchip" data-who="앤드루 응" data-q="교사가 AI를 처음 배울 때, 가장 먼저 해 볼 일은 무엇일까요?">💬 교사가 AI를 처음 배울 때, 가장 먼저 해 볼 일은 무엇일까요?</button></div>
+      <div class="lks"><div class="qt">원문 확인하기</div><a href="https://www.deeplearning.ai/courses/ai-for-everyone" target="_blank" rel="noopener">🎓 강의 · AI for Everyone (DeepLearning.AI)</a></div>
+      <button type="button" class="talk" data-who="앤드루 응">💬 이분과 대화 시작하기</button>
     </div>
-    <div class="thinker">
-      <div class="nm">살 칸<span class="yr">칸 아카데미 설립자</span></div>
-      <div class="bk">AI 튜터</div>
+    <div class="thinker comp" data-name="살 칸">
+      <div class="comp-top"><div class="av" style="--c1:#cfe8d6;--c2:#8fcaa3" aria-hidden="true">🍎</div><div><div class="nm">살 칸<span class="yr">칸 아카데미 설립자</span></div><div class="bk">AI 튜터</div></div><span class="met" title="대화해 본 동반자">✔ 만남</span></div>
       <div class="ans">AI는 교사를 대신하는 것이 아니라 <b>교사와 학생을 돕는 튜터</b>가 되어야 한다고 제안합니다.</div>
+      <div class="qs"><div class="qt">이분께 이렇게 물어볼까요?</div><button type="button" class="qchip" data-who="살 칸" data-q="AI 튜터가 있어도 교사가 끝까지 해야 하는 일은 무엇일까요?">💬 AI 튜터가 있어도 교사가 끝까지 해야 하는 일은 무엇일까요?</button><button type="button" class="qchip" data-who="살 칸" data-q="AI가 교사의 시간을 아껴 준다면, 그 시간을 어디에 쓰고 싶으세요?">💬 AI가 교사의 시간을 아껴 준다면, 그 시간을 어디에 쓰고 싶으세요?</button></div>
+      <div class="lks"><div class="qt">원문 확인하기</div><a href="https://www.ted.com/talks/sal_khan_how_ai_could_save_not_destroy_education" target="_blank" rel="noopener">🎤 TED 2023 강연 · AI가 교육을 살릴 수 있는 이유</a></div>
+      <button type="button" class="talk" data-who="살 칸">💬 이분과 대화 시작하기</button>
     </div>
   </div>
+  <p class="comp-note">초상 사진은 저작권·초상권을 고려해 쓰지 않고, 상징 일러스트로 대신했습니다. 링크는 새 창으로 열리며, TED는 한국어 자막을 고를 수 있습니다.</p>
 
   <h2>한 걸음 더 · 동반자와 대화하기 <span class="opt">선택</span></h2>
-  <p class="lead">조금 더 깊이 들어가고 싶다면, 위 인물 중 한 분과 대화해 보세요. 답을 구하기보다 <span class="hl">더 나은 질문</span>을 얻기 위한 것입니다. 어렵게 느껴지면 지나쳐도 괜찮습니다. 오늘의 핵심은 위에 적은 세 질문이니까요.</p>
+  <p class="lead">조금 더 깊이 들어가고 싶다면, 위 카드에서 한 분을 골라 대화해 보세요. 카드의 <b>질문 단추</b>를 누르면 아래 조립판이 자동으로 채워집니다. 답을 구하기보다 <span class="hl">더 나은 질문</span>을 얻기 위한 것입니다. 어렵게 느껴지면 지나쳐도 괜찮습니다. 오늘의 핵심은 위에 적은 세 질문이니까요.</p>
   <p class="lead" style="margin-top:-.3em;color:var(--gray);font-size:.95rem;">아래에서 고른 뒤 <b>💬 복사 후 Gemini 열기</b>를 누르면, 프롬프트가 복사되고 Gemini가 새 창으로 열립니다. 입력창에 붙여넣기(Ctrl+V)만 하면 대화가 시작됩니다.</p>
   <div class="builder" data-b="thinker"></div>
 
@@ -77,10 +96,59 @@
   </div>
   <div class="foot">코딩 몰라도 만든다, 교실 앱 워크숍 · 1 · 여는 성찰</div>
 </div>
-<script src="app.js?v=20261129d"></script>
-<script src="builder-engine.js?v=20261216g"></script>
+<script>
+(function(){
+  var KEY='ges_companions_v1', NAMES=['권정생', '이오덕', '김용택', '페이페이 리', '제프리 힌턴', '앤드루 응', '살 칸'];
+  function get(){ try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ return []; } }
+  function put(a){ try{ localStorage.setItem(KEY,JSON.stringify(a)); }catch(e){} }
+  function paint(){
+    var met=get(), d=document.getElementById('dots'), c=document.getElementById('mcount');
+    if(d){ d.innerHTML=NAMES.map(function(n){ return '<i class="'+(met.indexOf(n)>=0?'on':'')+'" title="'+n+'"></i>'; }).join(''); }
+    if(c) c.textContent=met.length+'/'+NAMES.length+(met.length===NAMES.length?' 🎉':'');
+    document.querySelectorAll('.comp').forEach(function(el){ el.classList.toggle('done',met.indexOf(el.getAttribute('data-name'))>=0); });
+  }
+  function stamp(n){
+    var met=get(); if(met.indexOf(n)<0){ met.push(n); put(met); }
+    paint();
+  }
+  function chooseWho(n){
+    var root=document.querySelector('.builder[data-b="thinker"]'); if(!root) return false;
+    var chip=[].slice.call(root.querySelectorAll('.chip[data-k="who"]')).filter(function(c){ return c.textContent.trim()===n; })[0];
+    if(chip && !chip.classList.contains('on')) chip.click();
+    return true;
+  }
+  function setMine(q){
+    var root=document.querySelector('.builder[data-b="thinker"]'); if(!root) return;
+    var inp=root.querySelector('input.btext[data-k="mine"]'); if(!inp) return;
+    inp.value=q; inp.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  function goBuilder(){
+    var root=document.querySelector('.builder[data-b="thinker"]'); if(!root) return;
+    root.scrollIntoView({behavior:'smooth',block:'start'});
+    root.classList.add('flash'); setTimeout(function(){ root.classList.remove('flash'); },1600);
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest&&e.target.closest('.talk,.qchip,#pickBtn'); if(!t) return;
+    if(t.id==='pickBtn'){
+      var met=get(), left=NAMES.filter(function(n){ return met.indexOf(n)<0; }); if(!left.length) left=NAMES;
+      var n=left[Math.floor(Math.random()*left.length)];
+      var el=document.querySelector('.comp[data-name="'+n+'"]'); if(!el) return;
+      el.scrollIntoView({behavior:'smooth',block:'center'});
+      document.querySelectorAll('.comp.pop').forEach(function(x){ x.classList.remove('pop'); });
+      el.classList.add('pop'); setTimeout(function(){ el.classList.remove('pop'); },2400);
+      return;
+    }
+    var who=t.getAttribute('data-who'); chooseWho(who);
+    if(t.classList.contains('qchip')) setMine(t.getAttribute('data-q'));
+    stamp(who); goBuilder();
+  });
+  document.addEventListener('DOMContentLoaded',paint); paint();
+})();
+</script>
+<script src="app.js?v=20261216h"></script>
+<script src="builder-engine.js?v=20261216h"></script>
 <script src="builders.js?v=20261129d"></script>
-<script src="builders-v2.js?v=20261129d"></script>
+<script src="builders-v2.js?v=20261216h"></script>
 <script>
 (function(){
   // ▼ 구글 Apps Script 웹앱을 배포한 뒤 발급되는 /exec 주소를 여기에 붙여넣으세요.
