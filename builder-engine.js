@@ -65,7 +65,7 @@
   Builder.prototype.draw=function(){
     var self=this, c=this.conf(); this.initState();
     var left='', adv='', num=0;
-    c.groups.forEach(function(g){
+    c.groups.filter(function(g){return !g.adv;}).concat(c.groups.filter(function(g){return g.adv;})).forEach(function(g){
       if(g.calc) return;
       num++;
       var html='<div class="bg'+(g.mine?' mine':'')+'" data-k="'+g.key+'"><h4><span class="gn">'+num+'</span><span class="gt">'+esc(g.label)+'</span>'+(g.text?'<small>직접 입력</small>':'<small>'+((g.max||1)>1?('여러 개 · 최대 '+g.max+'개'):'하나 고르기')+'</small>')+'</h4>';
@@ -87,7 +87,7 @@
     this.root.innerHTML='<div class="bsteps"><span><b>1</b> 왼쪽에서 고르기</span><i>→</i><span><b>2</b> 필요하면 직접 고치기</span><i>→</i><span><b>3</b> 복사해서 붙여넣기</span></div>'+
       '<div class="bl"><div class="bltitle">① 선택하기</div>'+left+advBtn+'</div>'+
       '<div class="br"><div class="bhint">'+esc(this.cfg.hint||'💡 왼쪽에서 고르면 오른쪽 프롬프트에 바로 반영돼요.')+'</div>'+
-      '<div class="bbar"><div class="bnote">핑크색 글자가 내가 고른 부분이에요.<br>누르면 왼쪽 선택 창으로 이동합니다.<br>✓ 고르고 적은 내용은 이 기기에 자동 저장돼요.</div><div class="bbtns"><button type="button" class="breset">↺ 처음으로</button><button type="button" class="bedit">✏️ 직접 고치기</button><button type="button" class="bcopy">📋 복사</button><button type="button" class="bopen">💬 복사 후 Gemini 열기</button></div></div>'+
+      '<div class="bbar"><div class="bnote">주황색 표시가 내가 고른 부분이에요.<br>누르면 왼쪽 선택 창으로 이동합니다.<br>✓ 고르고 적은 내용은 이 기기에 자동 저장돼요.</div><div class="bbtns"><button type="button" class="breset">↺ 처음으로</button><button type="button" class="bedit">✏️ 직접 고치기</button><button type="button" class="bcopy">📋 복사</button><button type="button" class="bopen">💬 복사 후 Gemini 열기</button></div></div>'+
       '<div class="beditnote">✏️ 오른쪽 프롬프트를 눌러 글자를 직접 고칠 수 있어요. 고친 내용 그대로 복사됩니다. (왼쪽 선택을 바꾸면 선택한 내용으로 다시 만들어집니다)</div>'+
       '<div class="minewarn" id="mw"></div>'+
       '<pre class="bout'+(this.cfg.code?' code':'')+'"></pre></div>';
