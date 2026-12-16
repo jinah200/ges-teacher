@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>2 · 바이브 코딩 — 완성형 웹앱 만들기</title>
-<link rel="stylesheet" href="style.css?v=20261216c">
+<link rel="stylesheet" href="style.css?v=20261216d">
 </head>
 <body>
 <div class="wrap">
@@ -57,20 +57,56 @@
   <div class="builder" data-b="introcopy"></div>
   <div class="tip"><b>확인</b> 아이들 말투로 소리 내어 읽어 보세요. 어색한 문장은 말투만 바꿔 다시 받으세요.</div>
 
-  <h2>④ 파일 세 개와 설정표</h2>
-  <div class="grid c3">
-    <div class="card"><h3>Code.gs · 주방</h3><p style="margin:.2em 0;color:var(--gray);font-size:.95rem;">시트에 적고 읽는 일.</p></div>
-    <div class="card"><h3>index.html · 홀</h3><p style="margin:.2em 0;color:var(--gray);font-size:.95rem;">학생이 보고 누르는 화면.</p></div>
-    <div class="card"><h3>appsscript.json · 신고서</h3><p style="margin:.2em 0;color:var(--gray);font-size:.95rem;">시간, 열쇠(권한), 문을 열 대상을 적은 <b>설정표</b>.</p></div>
+  <h2>④ 파일 세 개는 이렇게 일합니다</h2>
+  <p class="lead">우리 반 <b>알림장 게시판</b>을 떠올려 보세요. 학생이 글을 붙이면, 선생님이 공책에 옮겨 적고, 다시 게시판에 걸어 줍니다.</p>
+  <style>
+    .fl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 8px;}
+    .fl .f{background:#fff;border:1.5px solid var(--line-l);border-radius:18px;padding:18px 18px 16px;box-shadow:var(--shadow);transition:.25s;position:relative;}
+    .fl .f .em{font-size:2rem;line-height:1;} .fl .f h3{margin:.45em 0 .1em;font-size:1.02rem;} .fl .f code{font-size:.8rem;color:var(--blue-d);background:var(--blue-l);padding:2px 8px;border-radius:999px;}
+    .fl .f p{margin:.55em 0 0;color:var(--gray);font-size:.93rem;line-height:1.6;}
+    .fl .f .miss{margin-top:.7em;padding-top:.6em;border-top:1px dashed var(--line);font-size:.85rem;color:#b3452b;}
+    .fl .f.on{border-color:var(--blue);box-shadow:0 0 0 4px rgba(53,86,232,.15),var(--shadow-h);transform:translateY(-4px);}
+    .fl .f.on::after{content:"지금 일하는 중";position:absolute;top:-11px;right:14px;background:var(--blue);color:#fff;font-size:.72rem;font-weight:800;border-radius:999px;padding:3px 10px;}
+    .stp{background:#fff;border:1px solid var(--line-l);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);margin:10px 0 6px;}
+    .stp .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+    .stp .bar button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:.9rem;cursor:pointer;color:#2a3350;}
+    .stp .bar button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700;}
+    .stp .say{font-size:1.02rem;line-height:1.7;min-height:3.2em;}
+    .stp .say b{color:var(--blue-d);}
+    @media(max-width:720px){.fl{grid-template-columns:1fr;}}
+  </style>
+  <div class="fl" id="fl">
+    <div class="f" data-i="html"><div class="em">📋</div><h3>게시판 앞면</h3><code>index.html</code><p>학생이 <b>보고, 쓰고, 누르는</b> 화면.</p><div class="miss">없으면 → 보여 줄 화면이 없어요.</div></div>
+    <div class="f" data-i="gs"><div class="em">🧑‍🏫</div><h3>게시판 담당 선생님</h3><code>Code.gs</code><p>글을 <b>공책(시트)에 옮겨 적고</b> 다시 읽어 와요.</p><div class="miss">없으면 → 눌러도 저장이 안 돼요.</div></div>
+    <div class="f" data-i="json"><div class="em">📜</div><h3>교실 이용 약속</h3><code>appsscript.json</code><p><b>몇 시 기준인지, 공책을 펼쳐도 되는지, 누가 들어오는지</b> 적은 종이.</p><div class="miss">없으면 → 공책을 못 열거나 학생이 못 들어와요.</div></div>
   </div>
-  <p class="lead" style="margin-top:18px;">설정표는 외울 필요가 없습니다. <b>옵션을 바꿔 보며</b> 오른쪽 JSON이 어떻게 달라지는지만 보세요.</p>
+  <div class="stp" id="stp">
+    <div class="bar"><button class="on" data-s="0">① 학생이 [저장]을 누름</button><button data-s="1">② 선생님이 공책에 적음</button><button data-s="2">③ 새 글이 게시판에 보임</button><button data-s="3">④ 약속 종이는?</button></div>
+    <div class="say" id="say"></div>
+  </div>
+  <script>
+  (function(){
+    var T=[
+      ['html','<b>게시판 앞면</b>에서 학생이 글을 쓰고 [저장]을 누릅니다. 앞면은 <b>보여 주고 받기만</b> 해요.'],
+      ['gs','<b>담당 선생님(Code.gs)</b>이 받은 글을 <b>공책(시트)</b>에 줄을 바꿔 적습니다.'],
+      ['html','선생님이 공책에서 읽어 온 글이 <b>게시판 앞면</b>에 걸립니다. 친구들 화면에도 몇 초 안에 보여요.'],
+      ['json','<b>이용 약속(appsscript.json)</b>은 일하지 않고 <b>처음에 한 번 확인</b>됩니다. "한국 시간으로, 공책을 펼쳐도 되고, 주소를 아는 사람은 들어와도 돼요."']
+    ];
+    var say=document.getElementById('say'),cards=[].slice.call(document.querySelectorAll('#fl .f')),btns=[].slice.call(document.querySelectorAll('#stp .bar button'));
+    function go(n){btns.forEach(function(b,i){b.classList.toggle('on',i===n);});cards.forEach(function(c){c.classList.toggle('on',c.dataset.i===T[n][0]);});say.innerHTML=T[n][1];}
+    btns.forEach(function(b,i){b.addEventListener('click',function(){go(i);});}); go(0);
+  })();
+  </script>
+
+  <h3 style="margin-top:2em;">약속 종이(설정표) 직접 만들어 보기</h3>
+  <p class="lead" style="margin-top:6px;">외울 필요 없어요. <b>옵션을 바꿔 보며</b> 오른쪽 글이 어떻게 달라지는지만 보세요.</p>
   <div class="builder" data-b="manifest"></div>
   <table>
     <tr><th style="width:26%;">칸</th><th>쉬운 말</th></tr>
-    <tr><td><b>timeZone</b></td><td>앱의 <b>시계</b>. 한국 시간이면 시트 기록도 한국 시간.</td></tr>
+    <tr><td><b>timeZone</b></td><td>교실 <b>시계</b>. 한국으로 맞추면 공책의 시각도 한국 시간.</td></tr>
     <tr><td><b>exceptionLogging</b></td><td>막혔을 때 <b>이유를 남길지</b>.</td></tr>
-    <tr><td><b>oauthScopes</b></td><td>앱이 쓸 <b>열쇠 목록</b>. 시트만 쓰면 시트 열쇠 하나면 충분합니다.</td></tr>
-    <tr><td><b>executeAs</b></td><td>시트를 <b>누구 이름으로</b> 열지. 보통 배포한 나.</td></tr>
+    <tr><td><b>oauthScopes</b></td><td><b>공책·서랍을 열어도 된다는 허락</b> 목록. 시트만 쓰면 시트 허락 하나면 충분합니다.</td></tr>
+    <tr><td><b>executeAs</b></td><td>공책을 <b>누구 이름으로</b> 펼칠지. 보통 배포한 나.</td></tr>
     <tr><td><b>access</b></td><td><b>누가 열 수 있는지</b>. 학생 모두면 '주소를 아는 누구나'.</td></tr>
   </table>
   <div class="tip"><b>자주 하는 실수</b> 파일을 ＋로 새로 만들면 <code>appsscript.json.gs</code>가 되어 '구문 오류'가 납니다. <b>⚙ 프로젝트 설정 → "appsscript.json" 매니페스트 파일을 편집기에 표시</b>를 켜고, 나타난 파일에 붙여넣으세요.</div>
@@ -117,9 +153,9 @@
   </div>
   <div class="foot">코딩 몰라도 만든다, 교실 앱 워크숍 · 2 · 바이브 코딩</div>
 </div>
-<script src="app.js?v=20261216c"></script>
-<script src="builder-engine.js?v=20261216c"></script>
-<script src="builders-v3.js?v=20261216c"></script>
-<script src="reflect-link.js?v=20261216c"></script>
+<script src="app.js?v=20261216d"></script>
+<script src="builder-engine.js?v=20261216d"></script>
+<script src="builders-v3.js?v=20261216d"></script>
+<script src="reflect-link.js?v=20261216d"></script>
 </body>
 </html>
