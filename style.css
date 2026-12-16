@@ -506,3 +506,6 @@ h1::after{content:" ✦";color:var(--yellow);font-size:.6em;vertical-align:super
 /* 경고 카드 */
 .warn-card{border-color:var(--red);}
 .warn-card b{color:var(--red);}
+
+.builder .breset{background:#fff;color:var(--gray);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.88rem;}
+.builder .breset:hover{background:#f4eee0;}

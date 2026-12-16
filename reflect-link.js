@@ -30,7 +30,7 @@
       (ask?'<p><span>오늘의 물음</span>'+esc(ask)+'</p>':'')+
       '<button type="button" class="rc-btn">이 문장을 아래 ‘내 문장’ 칸에 넣기</button>'+
       '<span class="rc-msg"></span>';
-    host.querySelector('.rc-btn').addEventListener('click',function(){
+    function fill(auto){
       var j2=get();
       var text=(j2.ask||'').trim()||(j2.keep||'').trim()||(j2.give||'').trim();
       var n=0;
@@ -43,8 +43,15 @@
         }
       });
       var m=host.querySelector('.rc-msg');
-      m.textContent = n ? (n+'곳에 넣었어요. 내 말로 다듬어 주세요.') : '빈 ‘내 문장’ 칸이 없어요.';
-    });
+      if(auto) m.textContent = n ? '여는 성찰의 물음을 ‘내 문장’ 칸에 먼저 넣어 두었어요. 내 말로 다듬어 주세요.' : '';
+      else m.textContent = n ? (n+'곳에 넣었어요. 내 말로 다듬어 주세요.') : '빈 ‘내 문장’ 칸이 없어요.';
+    }
+    host.querySelector('.rc-btn').addEventListener('click',function(){ fill(false); });
+    // 처음 한 번은 자동으로 이어 줍니다. (지웠다가 다시 들어와도 같은 물음이면 다시 채우지 않음)
+    try{
+      var sig=give+'|'+keep+'|'+ask, KF='reflect_autofilled';
+      if(localStorage.getItem(KF)!==sig){ fill(true); localStorage.setItem(KF,sig); }
+    }catch(e){}
   }
   document.addEventListener('DOMContentLoaded',function(){ setTimeout(render,10); });
 })();

@@ -16,16 +16,32 @@
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   function norm(o){ return typeof o==='string' ? {l:o,v:o,d:false} : {l:o[0],v:(o[1]!=null?o[1]:o[0]),d:!!o[2]}; }
 
+  /* 고른 내용·적은 내용을 이 기기(브라우저)에 자동 저장 — 다른 단계로 옮겼다 돌아와도 남습니다 */
+  function skey(id){ return 'gesb_state_v1:'+id; }
   function Builder(root,cfg){
     this.root=root; this.cfg=cfg; this.state={}; this.advOpen=false; this.editing=false; this.dirty=false; this.level=curLevel();
+    this.id=root.getAttribute('data-b')||'';
+    this.loadState();
     this.draw();
   }
+  Builder.prototype.loadState=function(){
+    try{
+      var raw=localStorage.getItem(skey(this.id)); if(!raw) return;
+      var o=JSON.parse(raw);
+      if(o && o.st && typeof o.st==='object') this.state=o.st;
+    }catch(e){ this.state={}; }
+  };
+  Builder.prototype.saveState=function(){
+    try{ localStorage.setItem(skey(this.id), JSON.stringify({st:this.state,t:Date.now()})); }catch(e){}
+  };
   Builder.prototype.conf=function(){ return this.cfg.levels ? (this.cfg.levels[this.level]||this.cfg.levels.elem) : this.cfg; };
   Builder.prototype.initState=function(){
     var self=this, st=this.state;
     this.conf().groups.forEach(function(g){
       var s=st[g.key];
       if(g.calc) return;
+      // 저장된 값의 모양이 지금 설정과 맞지 않으면 버리고 기본값으로
+      if(s && (g.text ? typeof s.t!=='string' : !Array.isArray(s.sel))){ delete st[g.key]; s=undefined; }
       if(g.text){ if(s==null) st[g.key]={t:g.def||''}; return; }
       var opts=(g.opts||[]).map(norm);
       if(!s){ s=st[g.key]={sel:[],cus:false,ct:''};
@@ -71,7 +87,7 @@
     this.root.innerHTML='<div class="bsteps"><span><b>1</b> 왼쪽에서 고르기</span><i>→</i><span><b>2</b> 필요하면 직접 고치기</span><i>→</i><span><b>3</b> 복사해서 붙여넣기</span></div>'+
       '<div class="bl"><div class="bltitle">① 선택하기</div>'+left+advBtn+'</div>'+
       '<div class="br"><div class="bhint">'+esc(this.cfg.hint||'💡 왼쪽에서 고르면 오른쪽 프롬프트에 바로 반영돼요.')+'</div>'+
-      '<div class="bbar"><div class="bnote">핑크색 글자가 내가 고른 부분이에요.<br>누르면 왼쪽 선택 창으로 이동합니다.</div><div class="bbtns"><button type="button" class="bedit">✏️ 직접 고치기</button><button type="button" class="bcopy">📋 복사</button><button type="button" class="bopen">💬 복사 후 Gemini 열기</button></div></div>'+
+      '<div class="bbar"><div class="bnote">핑크색 글자가 내가 고른 부분이에요.<br>누르면 왼쪽 선택 창으로 이동합니다.<br>✓ 고르고 적은 내용은 이 기기에 자동 저장돼요.</div><div class="bbtns"><button type="button" class="breset">↺ 처음으로</button><button type="button" class="bedit">✏️ 직접 고치기</button><button type="button" class="bcopy">📋 복사</button><button type="button" class="bopen">💬 복사 후 Gemini 열기</button></div></div>'+
       '<div class="beditnote">✏️ 오른쪽 프롬프트를 눌러 글자를 직접 고칠 수 있어요. 고친 내용 그대로 복사됩니다. (왼쪽 선택을 바꾸면 선택한 내용으로 다시 만들어집니다)</div>'+
       '<div class="minewarn" id="mw"></div>'+
       '<pre class="bout'+(this.cfg.code?' code':'')+'"></pre></div>';
@@ -115,6 +131,7 @@
     }).join('');
     this.plain=plain.join('\n').replace(/\n{3,}/g,'\n\n');
     this.dirty=false; if(this.editing) pre.setAttribute('contenteditable','true');
+    if(changed) this.saveState();   // 사용자가 고르거나 적었을 때만 저장
   };
   Builder.prototype.bind=function(){
     var self=this, root=this.root;
@@ -155,6 +172,18 @@
       else{ outEl.removeAttribute('contenteditable'); eb.textContent='✏️ 직접 고치기'; }
     }
     eb.addEventListener('click',function(){ setEdit(!self.editing); });
+    // 처음으로: 두 번 눌러야 지워짐(실수 방지)
+    var rb=root.querySelector('.breset'), rbTimer=null;
+    if(rb) rb.addEventListener('click',function(){
+      if(rb.dataset.arm!=='1'){
+        rb.dataset.arm='1'; rb.textContent='정말 지울까요? 한 번 더';
+        rbTimer=setTimeout(function(){ rb.dataset.arm=''; rb.textContent='↺ 처음으로'; },3000);
+        return;
+      }
+      clearTimeout(rbTimer);
+      try{ localStorage.removeItem(skey(self.id)); }catch(e){}
+      self.state={}; self.editing=false; root.classList.remove('editing'); self.draw();
+    });
     outEl.addEventListener('input',function(){ self.dirty=true; });
     outEl.addEventListener('click',function(ev){
       if(self.editing) return;
