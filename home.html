@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>홈 · 코딩 몰라도 만든다, 교실 앱 워크숍</title>
-<link rel="stylesheet" href="style.css?v=20261216i">
+<link rel="stylesheet" href="style.css?v=20261217a">
 <style>
   .hl{background:linear-gradient(180deg,transparent 58%,#ffe4a0 58%);padding:0 .05em;}
   .hl-g{background:linear-gradient(180deg,transparent 58%,#d2e7d8 58%);padding:0 .05em;color:var(--blue-d);font-weight:700;}
@@ -88,7 +88,7 @@
   <p class="lead">세 시간 동안 내 질문을 앱으로 만들어 봅니다. 카드를 누르면 해당 단계로 이동합니다.</p>
   <div class="grid c2">
     <div class="mcard" data-go="intro.html"><div class="num">1 · 약 25분</div><h3>여는 성찰</h3><p>나는 무엇을 원하는가 — 오늘 만들 앱의 이름과 씨앗(풀고 싶은 고민)을 정합니다</p></div>
-    <div class="mcard" data-go="module5.html"><div class="num">2 · 약 60분 · 중심</div><h3>바이브 코딩</h3><p>Gemini Canvas로 내 질문을 작동하는 앱으로 만듭니다</p></div>
+    <div class="mcard" data-go="module5.html"><div class="num">2 · 약 60분 · 중심</div><h3>바이브 코딩</h3><p>혼자 쓰는 앱과 시트로 함께 쓰는 앱, 두 갈래 길을 알고 내 질문을 작동하는 앱으로 만듭니다</p></div>
     <div class="mcard" data-go="aistudio.html"><div class="num">3 · 약 40분</div><h3>캔버스 실습 및 생각나누기</h3><p>구글 시트와 연결해 '진짜로 움직이는' 앱을 만들고, 서로의 작품을 나눕니다</p></div>
     <div class="mcard" data-go="module3.html"><div class="num">4 · 약 35분</div><h3>Gemini Notebook</h3><p>앱과 수업에 담을 내용을 내 자료에 근거해 채웁니다</p></div>
     <div class="mcard" data-go="badge.html"><div class="num">5 · 약 25분</div><h3>GES 배지 획득</h3><p>배운 것을 공식 배지로 남기고, 처음의 질문으로 돌아옵니다</p></div>
@@ -135,7 +135,7 @@
   <div class="foot">코딩 몰라도 만든다, 교실 앱 워크숍 · 초·중·고 교사 연수 (GES 연계)</div>
 </div>
 
-<script src="app.js?v=20261216i"></script>
+<script src="app.js?v=20261217a"></script>
 <script>
   document.querySelectorAll('.mcard').forEach(function(c){
     c.addEventListener('click',function(){ try{ window.parent.postMessage({type:'goto',src:c.dataset.go},'*'); }catch(e){} });

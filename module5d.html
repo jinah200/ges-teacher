@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2-4 · 시트 연결 · 파일 2개</title>
+<link rel="stylesheet" href="style.css?v=20261217a">
+</head>
+<body>
+<div class="wrap">
+  <div class="mod-head"><span class="pill">2 · 바이브 코딩</span><span class="pill">약 60분</span></div>
+  <nav class="sub" aria-label="바이브 코딩 단계"><a href="module5.html?v=20261217a"><b>2-1</b> 길 이해</a><a href="module5b.html?v=20261217a"><b>2-2</b> 앱 만들기</a><a href="module5c.html?v=20261217a"><b>2-3</b> 다듬기</a><a href="module5d.html?v=20261217a" class="on"><b>2-4</b> 시트 연결 · 파일 2개</a><a href="module5e.html?v=20261217a"><b>2-5</b> 도전 · 파일 3개 ★</a></nav>
+  <h1>시트 연결 ㉠ — 파일 2개면 충분해요</h1>
+  <p class="lead">대부분의 주제는 <b>Code.gs</b>와 <b>index.html</b> 두 파일이면 됩니다. 설정표(appsscript.json)는 <b>건드리지 않아요.</b> 아래에서 주제를 고르면 두 파일을 한 번에 요청하는 프롬프트가 완성됩니다.</p>
+  <h2>① 두 파일은 이렇게 일합니다</h2>
+  <p class="lead">우리 반 <b>알림장 게시판</b>을 떠올려 보세요. 학생이 글을 붙이면, 선생님이 공책에 옮겨 적고, 다시 게시판에 걸어 줍니다.</p>
+  <style>
+    .fl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 8px;}
+    .fl .f{background:#fff;border:1.5px solid var(--line-l);border-radius:18px;padding:18px 18px 16px;box-shadow:var(--shadow);transition:.25s;position:relative;}
+    .fl .f .em{font-size:2rem;line-height:1;} .fl .f h3{margin:.45em 0 .1em;font-size:1.02rem;} .fl .f code{font-size:.8rem;color:var(--blue-d);background:var(--blue-l);padding:2px 8px;border-radius:999px;}
+    .fl .f p{margin:.55em 0 0;color:var(--gray);font-size:.93rem;line-height:1.6;}
+    .fl .f .miss{margin-top:.7em;padding-top:.6em;border-top:1px dashed var(--line);font-size:.85rem;color:#b3452b;}
+    .fl .f.on{border-color:var(--blue);box-shadow:0 0 0 4px rgba(53,86,232,.15),var(--shadow-h);transform:translateY(-4px);}
+    .fl .f.on::after{content:"지금 일하는 중";position:absolute;top:-11px;right:14px;background:var(--blue);color:#fff;font-size:.72rem;font-weight:800;border-radius:999px;padding:3px 10px;}
+    .stp{background:#fff;border:1px solid var(--line-l);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);margin:10px 0 6px;}
+    .stp .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+    .stp .bar button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:.9rem;cursor:pointer;color:#2a3350;}
+    .stp .bar button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700;}
+    .stp .say{font-size:1.02rem;line-height:1.7;min-height:3.2em;} .stp .say b{color:var(--blue-d);}
+    @media(max-width:720px){.fl{grid-template-columns:1fr;}}
+  </style>
+  <div class="fl" id="fl">
+    <div class="f" data-i="html"><div class="em">📋</div><h3>게시판 앞면</h3><code>index.html</code><p>학생이 <b>보고, 쓰고, 누르는</b> 화면.</p><div class="miss">없으면 → 보여 줄 화면이 없어요.</div></div>
+    <div class="f" data-i="gs"><div class="em">🧑‍🏫</div><h3>게시판 담당 선생님</h3><code>Code.gs</code><p>받은 내용을 <b>공책에 적고</b> 다시 읽어 와요.</p><div class="miss">없으면 → 눌러도 저장이 안 돼요.</div></div>
+    <div class="f" data-i="sheet"><div class="em">📒</div><h3>공용 공책</h3><code>구글 시트</code><p>모두의 기록이 <b>한 줄씩 쌓이는</b> 곳. 선생님이 직접 고쳐도 돼요.</p><div class="miss">없으면 → 기록을 둘 곳이 없어요.</div></div>
+  </div>
+  <div class="stp" id="stp">
+    <div class="bar"><button class="on" data-s="0">① 학생이 [저장]을 누름</button><button data-s="1">② 선생님이 공책에 적음</button><button data-s="2">③ 결과가 게시판에 보임</button></div>
+    <div class="say" id="say"></div>
+  </div>
+  <script>
+  (function(){
+    var T=[['html','<b>게시판 앞면</b>에서 학생이 색을 고르고 [저장]을 누릅니다. 앞면은 <b>보여 주고 받기만</b> 해요.'],['gs sheet','<b>담당 선생님(Code.gs)</b>이 받은 내용을 <b>공책(구글 시트)</b>에 한 줄로 적습니다.'],['html sheet','선생님이 공책에서 읽어 온 결과가 <b>게시판 앞면</b>에 걸려요. 친구들 화면에도 몇 초 안에 보입니다.']];
+    var say=document.getElementById('say'),cards=[].slice.call(document.querySelectorAll('#fl .f')),btns=[].slice.call(document.querySelectorAll('#stp .bar button'));
+    function go(n){btns.forEach(function(b,i){b.classList.toggle('on',i===n);});cards.forEach(function(c){c.classList.toggle('on',T[n][0].indexOf(c.dataset.i)>=0);});say.innerHTML=T[n][1];}
+    btns.forEach(function(b,i){b.addEventListener('click',function(){go(i);});}); go(0);
+  })();
+  </script>
+
+  <h2>② 시트 연결 프롬프트</h2>
+  <p class="lead">2-2에서 앱을 만든 <b>같은 Gemini 대화</b>에 이어 붙입니다. 앞에서 고른 주제와 같은 것을 고르세요. 주제마다 시트 탭·열·특별한 동작이 이미 설계되어 있어요.</p>
+  <div class="builder" data-b="sheet2"></div>
+
+  <h2>③ 따라 하기</h2>
+  <div class="card">
+    <div class="step"><div class="n">1</div><div class="b"><h3>새 시트 만들기</h3><p>구글 시트를 새로 만들고, <b>확장 프로그램 → Apps Script</b>를 엽니다. (시트 안에서 열어야 연결이 쉬워요.)</p></div></div>
+    <div class="step"><div class="n">2</div><div class="b"><h3>Code.gs</h3><p>기본 Code.gs의 내용을 지우고 붙여넣기.</p></div></div>
+    <div class="step"><div class="n">3</div><div class="b"><h3>index</h3><p><b>＋ → HTML</b>, 이름은 <b>index</b>. 붙여넣기. <b>저장</b>.</p></div></div>
+    <div class="step"><div class="n">4</div><div class="b"><h3>한 번 실행</h3><p>위쪽에서 함수를 골라 <b>실행</b>. 권한 요청이 나오면 선생님이 직접 읽고 허용합니다. 시트에 탭이 생기면 연결 완료예요.</p></div></div>
+    <div class="step"><div class="n">5</div><div class="b"><h3>배포</h3><p><b>배포 → 새 배포 → 웹 앱</b>. 실행 주체는 <b>나</b>, 접근은 아래에서 고르세요. <b>/exec</b> 주소를 복사합니다.</p></div></div>
+    <div class="step"><div class="n">6</div><div class="b"><h3>열어 보기</h3><p>새 탭에서 열어 <b>소개 화면 → 시작하기 → 입력</b>을 확인합니다. 시트에 줄이 쌓이면 성공이에요.</p></div></div>
+  </div>
+  <table>
+    <tr><th style="width:30%;">배포의 ‘접근’ 선택</th><th>이런 주제에 어울려요</th></tr>
+    <tr><td><b>모든 사용자(익명 포함)</b></td><td>학생이 로그인 없이 쓰는 앱: 신호등, 말풍선, 질문 마당, 투표판, 모둠 현황판</td></tr>
+    <tr><td><b>나만</b></td><td>교사 혼자 쓰는 앱: 관찰 기록장</td></tr>
+  </table>
+  <div class="tip"><b>고친 뒤에는</b> 배포 → 배포 관리 → ✏ → 새 버전. 주소는 그대로입니다. <b>시트에서 값을 직접 고치면</b> 몇 초 뒤 앱 화면도 바뀌어요. 이것이 시트 연결의 힘입니다.</div>
+  <div class="after"><span class="ak">아이들에게 주기 전에</span>
+    <ul><li>내가 먼저 <b>학생처럼</b> 끝까지 써 보았는가?</li><li>누가 <b>막힌 곳</b>을 찾아 주었고, 반영했는가?</li><li>엉뚱한 입력과 개인정보 입력은 어떻게 되는가?</li></ul>
+  </div>
+  <div class="pager"><a class="btn ghost" href="module5c.html?v=20261217a">◀ 2-3 다듬기</a><a class="btn" href="module5e.html?v=20261217a">도전 ▶ 2-5 열쇠를 더하는 앱 ★</a></div>
+  <div class="foot">코딩 몰라도 만든다, 교실 앱 워크숍 · 2 · 바이브 코딩</div>
+</div>
+<script src="app.js?v=20261217a"></script>
+<script src="builder-engine.js?v=20261217a"></script>
+<script src="builders-v3.js?v=20261217a"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2-5 · 시트 연결 · 파일 3개</title>
+<link rel="stylesheet" href="style.css?v=20261217a">
+</head>
+<body>
+<div class="wrap">
+  <div class="mod-head"><span class="pill">2 · 바이브 코딩</span><span class="pill">약 60분</span></div>
+  <nav class="sub" aria-label="바이브 코딩 단계"><a href="module5.html?v=20261217a"><b>2-1</b> 길 이해</a><a href="module5b.html?v=20261217a"><b>2-2</b> 앱 만들기</a><a href="module5c.html?v=20261217a"><b>2-3</b> 다듬기</a><a href="module5d.html?v=20261217a"><b>2-4</b> 시트 연결 · 파일 2개</a><a href="module5e.html?v=20261217a" class="on"><b>2-5</b> 도전 · 파일 3개 ★</a></nav>
+  <h1>시트 연결 ㉡ — 열쇠를 더하는 앱 ★</h1>
+  <p class="lead">드라이브·캘린더·메일·문서·AI처럼 <b>시트 밖의 서비스</b>를 움직이는 앱입니다. 파일 두 개에 <b>약속 종이(appsscript.json)</b>가 하나 더 필요해요. 2-4를 해 본 뒤 도전하세요.</p>
+  <h2>① 왜 약속 종이를 고칠까요?</h2>
+  <p class="lead">Code.gs는 <b>열쇠 목록에 있는 서랍만</b> 열 수 있습니다. 수업 설정표에는 시트 열쇠 하나만 있으니, 서랍을 더 열려면 열쇠를 적어 줘야 해요.</p>
+  <table>
+    <tr><th style="width:30%;">주제</th><th style="width:22%;">더하는 열쇠</th><th>Code.gs가 쓰는 도구</th></tr>
+    <tr><td>📂 과제·사진 제출함</td><td>드라이브</td><td>DriveApp</td></tr>
+    <tr><td>📅 상담 예약 + 캘린더</td><td>캘린더</td><td>CalendarApp</td></tr>
+    <tr><td>✉️ 신청 접수 + 마감 메일</td><td>메일 보내기 · 내 이메일</td><td>MailApp, Session</td></tr>
+    <tr><td>📄 활동 모음 문서</td><td>구글 문서 · 드라이브</td><td>DocumentApp, DriveApp</td></tr>
+    <tr><td>🤖 AI 격려 피드백</td><td>외부 호출</td><td>UrlFetchApp</td></tr>
+  </table>
+  <style>
+    .fl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 8px;}
+    .fl .f{background:#fff;border:1.5px solid var(--line-l);border-radius:18px;padding:18px 18px 16px;box-shadow:var(--shadow);transition:.25s;position:relative;}
+    .fl .f .em{font-size:2rem;line-height:1;} .fl .f h3{margin:.45em 0 .1em;font-size:1.02rem;} .fl .f code{font-size:.8rem;color:var(--blue-d);background:var(--blue-l);padding:2px 8px;border-radius:999px;}
+    .fl .f p{margin:.55em 0 0;color:var(--gray);font-size:.93rem;line-height:1.6;}
+    .fl .f .miss{margin-top:.7em;padding-top:.6em;border-top:1px dashed var(--line);font-size:.85rem;color:#b3452b;}
+    .fl .f.on{border-color:var(--blue);box-shadow:0 0 0 4px rgba(53,86,232,.15),var(--shadow-h);transform:translateY(-4px);}
+    .fl .f.on::after{content:"지금 일하는 중";position:absolute;top:-11px;right:14px;background:var(--blue);color:#fff;font-size:.72rem;font-weight:800;border-radius:999px;padding:3px 10px;}
+    .stp{background:#fff;border:1px solid var(--line-l);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);margin:10px 0 6px;}
+    .stp .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+    .stp .bar button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:.9rem;cursor:pointer;color:#2a3350;}
+    .stp .bar button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700;}
+    .stp .say{font-size:1.02rem;line-height:1.7;min-height:3.2em;} .stp .say b{color:var(--blue-d);}
+    @media(max-width:720px){.fl{grid-template-columns:1fr;}}
+  </style>
+  <div class="fl" id="fl">
+    <div class="f" data-i="html"><div class="em">📋</div><h3>게시판 앞면</h3><code>index.html</code><p>학생이 <b>보고, 쓰고, 누르는</b> 화면.</p><div class="miss">없으면 → 보여 줄 화면이 없어요.</div></div>
+    <div class="f" data-i="gs"><div class="em">🧑‍🏫</div><h3>게시판 담당 선생님</h3><code>Code.gs</code><p>파일·일정·메일을 <b>대신 움직여요.</b></p><div class="miss">없으면 → 눌러도 아무 일도 안 일어나요.</div></div>
+    <div class="f" data-i="json"><div class="em">📜</div><h3>교실 이용 약속</h3><code>appsscript.json</code><p><b>시간 기준, 열쇠 목록, 누가 들어오는지</b> 적은 종이.</p><div class="miss">열쇠가 없으면 → “권한이 없습니다” 오류.</div></div>
+  </div>
+  <div class="stp" id="stp">
+    <div class="bar"><button class="on" data-s="0">① 학생이 [제출]을 누름</button><button data-s="1">② 선생님이 서랍에 넣음</button><button data-s="2">③ 열쇠 확인</button><button data-s="3">④ 결과가 보임</button></div>
+    <div class="say" id="say"></div>
+  </div>
+  <script>
+  (function(){
+    var T=[['html','<b>게시판 앞면</b>에서 학생이 파일을 골라 [제출]을 누릅니다.'],['gs','<b>담당 선생님(Code.gs)</b>이 파일을 받아 <b>내 드라이브 서랍</b>에 넣고, 공책(시트)에 기록을 남깁니다.'],['json','잠깐! 서랍을 열려면 <b>열쇠</b>가 있어야 해요. 열쇠 목록이 <b>약속 종이(appsscript.json)</b>에 적혀 있습니다. 시트 열쇠만 있으면 서랍은 못 열어요.'],['html','결과가 게시판에 보입니다. 학생에게는 <b>제출 완료</b>만 보여 줘요.']];
+    var say=document.getElementById('say'),cards=[].slice.call(document.querySelectorAll('#fl .f')),btns=[].slice.call(document.querySelectorAll('#stp .bar button'));
+    function go(n){btns.forEach(function(b,i){b.classList.toggle('on',i===n);});cards.forEach(function(c){c.classList.toggle('on',T[n][0].indexOf(c.dataset.i)>=0);});say.innerHTML=T[n][1];}
+    btns.forEach(function(b,i){b.addEventListener('click',function(){go(i);});}); go(0);
+  })();
+  </script>
+
+  <h2>② 세 파일 프롬프트</h2>
+  <p class="lead">2-2에서 만든 앱과 <b>같은 대화</b>에 이어 붙입니다. 주제를 고르면 <b>필요한 열쇠가 appsscript.json에 자동으로</b> 들어가요.</p>
+  <div class="builder" data-b="sheet3"></div>
+
+  <h2>③ 설정표 직접 만져 보기</h2>
+  <p class="lead" style="margin-top:6px;">외울 필요 없어요. <b>열쇠를 더해 보며</b> 오른쪽 글이 어떻게 달라지는지만 보세요.</p>
+  <div class="builder" data-b="manifest"></div>
+  <table>
+    <tr><th style="width:26%;">칸</th><th>쉬운 말</th></tr>
+    <tr><td><b>timeZone</b></td><td>교실 <b>시계</b>. 한국으로 맞추면 시트의 시각도 한국 시간.</td></tr>
+    <tr><td><b>exceptionLogging</b></td><td>막혔을 때 <b>이유를 남길지</b>.</td></tr>
+    <tr><td><b>oauthScopes</b></td><td><b>어떤 서랍을 열어도 되는지</b> 적은 열쇠 목록.</td></tr>
+    <tr><td><b>executeAs</b></td><td>서랍을 <b>누구 이름으로</b> 열지. 드라이브·캘린더·메일은 <b>배포한 나</b>여야 해요.</td></tr>
+    <tr><td><b>access</b></td><td><b>누가 열 수 있는지</b>. 학생 모두면 ‘주소를 아는 누구나’.</td></tr>
+  </table>
+  <div class="tip"><b>자주 하는 실수</b> 파일을 ＋로 새로 만들면 <code>appsscript.json.gs</code>가 되어 ‘구문 오류’가 납니다. <b>⚙ 프로젝트 설정 → “appsscript.json” 매니페스트 파일을 편집기에 표시</b>를 켜고, 나타난 파일에 붙여넣으세요.</div>
+
+  <h2>④ 따라 하기</h2>
+  <div class="card">
+    <div class="step"><div class="n">1</div><div class="b"><h3>Code.gs · index</h3><p>2-4와 같습니다. 새 시트 → <b>확장 프로그램 → Apps Script</b>에 두 파일을 붙여넣기.</p></div></div>
+    <div class="step"><div class="n">2</div><div class="b"><h3>appsscript.json</h3><p>⚙에서 표시를 켜고, 나타난 파일에 통째로 붙여넣기. <b>저장</b>.</p></div></div>
+    <div class="step"><div class="n">3</div><div class="b"><h3>한 번 실행</h3><p>함수를 골라 <b>실행</b>. 이번에는 권한 목록에 <b>드라이브·캘린더 등</b>이 함께 보입니다. 선생님이 직접 읽고 허용하세요.</p></div></div>
+    <div class="step"><div class="n">4</div><div class="b"><h3>배포</h3><p><b>배포 → 새 배포 → 웹 앱</b>. 실행 주체 <b>나</b>. <b>/exec</b> 주소 복사.</p></div></div>
+    <div class="step"><div class="n">5</div><div class="b"><h3>열어 보기</h3><p>학생처럼 끝까지 눌러 보고, 드라이브 폴더·캘린더·메일함에 <b>결과가 생겼는지</b> 확인합니다.</p></div></div>
+  </div>
+  <div class="tip"><b>열쇠를 바꾼 뒤에는</b> 한 번 더 <b>실행해서 권한을 새로 허용</b>하고, 배포를 <b>새 버전</b>으로 올려야 반영됩니다. 이 단계를 빼먹으면 같은 오류가 계속 나요.</div>
+  <div class="note"><b>꼭 지켜 주세요.</b> 제출 파일은 내 드라이브에만 두고 공유 설정을 바꾸지 않습니다. 얼굴 사진·이름·연락처는 받지 않아요. 🤖 AI 주제는 API 키를 <b>⚙ 프로젝트 설정 → 스크립트 속성</b>에 <code>GEMINI_API_KEY</code>로 넣고(코드에는 쓰지 않기), 학생 글을 외부 AI로 보내도 되는지 <b>학교 정책을 먼저 확인</b>하세요.</div>
+  <div class="after"><span class="ak">아이들에게 주기 전에</span>
+    <ul><li>학생 화면에 <b>다른 학생의 파일·글</b>이 보이지는 않는가?</li><li>잘못된 파일, 큰 파일, 빈 입력은 어떻게 되는가?</li><li>결과가 <b>내 드라이브·캘린더·메일</b>에만 쌓이는가?</li></ul>
+  </div>
+
+  <div class="reflect"><span class="rk">되돌아보기</span><p class="q">내가 만든 앱이, 내가 지키고 싶다고 적은 일을 돕고 있나요?</p></div>
+  <div class="wow">
+    <h2>🌿 마음쉼터에서 한 호흡</h2>
+    <p>막혔다면 잠깐 멈춤.</p>
+    <a class="btn" href="https://jinah200.github.io/maeum/" target="_blank" rel="noopener">마음쉼터 열기</a>
+  </div>
+  <div class="nextstep">
+    <span class="ns-t">앱에 담을 <b>내용</b>은 믿을 수 있어야 합니다. <b>〈4 · Gemini Notebook〉</b>으로 이어집니다.</span>
+  </div>
+  <div class="pager"><a class="btn ghost" href="module5d.html?v=20261217a">◀ 2-4 시트 연결 · 파일 2개</a></div>
+  <div class="foot">코딩 몰라도 만든다, 교실 앱 워크숍 · 2 · 바이브 코딩</div>
+</div>
+<script src="app.js?v=20261217a"></script>
+<script src="builder-engine.js?v=20261217a"></script>
+<script src="builders-v3.js?v=20261217a"></script>
+</body>
+</html>
