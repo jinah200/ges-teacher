@@ -61,7 +61,7 @@
     function upd(){var n=ls.filter(function(l){return l.querySelector('input').checked;}).length;pg.textContent=n+' / '+ls.length+' 확인했어요';}
     ls.forEach(function(l,i){var c=l.querySelector('input');c.checked=!!st[i];l.classList.toggle('ok',c.checked);c.addEventListener('change',function(){st[i]=c.checked;l.classList.toggle('ok',c.checked);try{localStorage.setItem(K,JSON.stringify(st));}catch(e){}upd();});});
     upd();
-    var box=document.getElementById('share-embed'),URL_='https://script.google.com/macros/s/AKfycbw9SrLYtD1rCIG6S3gXBoPOVhGh5sns14P8nFfuHnWgunuLk-kM6_TNKsf8pjSsWGQ6/exec';
+    var box=document.getElementById('share-embed'),URL_='https://script.google.com/macros/s/AKfycbzfGgZ2eZ1sKFXdY5XIDVlPkDNA4JExEfuuedIwrN8IUcvRU8qzOUDbHWeakuCq0iXY/exec';
     var f=document.createElement('iframe');f.src=URL_;f.title='웹앱 나눔터';f.setAttribute('loading','lazy');box.appendChild(f);
     window.addEventListener('message',function(ev){var d=ev.data||{};if(d&&d.h&&/height/.test(d.type||'')){f.style.height=Math.max(600,d.h)+'px';}});
   })();

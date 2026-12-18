@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<base target="_top">
+<style>
+  :root{--blue:#2f6b4a;--blue-d:#20503a;--gold:#c99a2e;--bg:#fbf7ef;--card:#fffdf8;--line:#e7ddcf;--navy:#2b2622;--gray:#6d645a;}
+  *{box-sizing:border-box;}
+  body{margin:0;padding:12px;background:transparent;color:var(--navy);line-height:1.65;font-family:"Pretendard Variable","Pretendard","Noto Sans KR",-apple-system,system-ui,sans-serif;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px;}
+  textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:.98rem;background:#fffefb;color:var(--navy);}
+  textarea{min-height:76px;resize:vertical;}
+  input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,107,74,.12);}
+  label{display:block;font-weight:700;margin:10px 0 5px;font-size:.95rem;}
+  .opt{font-weight:400;color:var(--gray);font-size:.84rem;}
+  .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px;}
+  .btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:10px 20px;font-weight:800;cursor:pointer;font-family:inherit;font-size:1rem;}
+  .btn:disabled{opacity:.6;}
+  .msg{font-size:.9rem;color:var(--blue-d);}
+  .sub{color:var(--gray);font-size:.88rem;margin:6px 2px 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .refresh{background:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.82rem;color:var(--gray);cursor:pointer;font-family:inherit;}
+  .list{display:grid;gap:10px;}
+  .it{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px 12px 12px 4px;padding:11px 15px;}
+  .it .h{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;color:var(--gray);margin-bottom:3px;}
+  .it .n{font-weight:800;color:var(--blue-d);}
+  .it .t{white-space:pre-wrap;word-break:break-word;}
+  .empty{color:var(--gray);font-size:.92rem;padding:8px 2px;}
+</style>
+</head>
+<body>
+  <div class="card">
+    <label>내 생각 <span class="opt">(300자 이내 · 짧아도 좋아요)</span></label>
+    <textarea id="f_text" maxlength="300" placeholder="예: AI의 답을 그대로 쓰지 않고, 왜 그런지 되물어 보는 사람"></textarea>
+    <label>별명 <span class="opt">(선택 · 실명은 쓰지 않아요)</span></label>
+    <input type="text" id="f_name" maxlength="20" placeholder="예: 햇살 가득">
+    <div class="row"><button class="btn" id="saveBtn">내 생각 올리기</button><span class="msg" id="msg"></span></div>
+  </div>
+  <div class="sub">함께 모인 생각 <span id="cnt"></span> <button class="refresh" id="rf">새로고침</button></div>
+  <div class="list" id="list"><div class="empty">불러오는 중…</div></div>
+<script>
+  function $(i){return document.getElementById(i);}
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function postUp(m){[function(){return window.parent;},function(){return window.parent.parent;},function(){return window.top;}].forEach(function(f){try{var w=f();if(w)w.postMessage(m,'*');}catch(e){}});}
+  function height(){postUp({type:'gosu-height',h:document.body.scrollHeight+20});}
+  function render(a){
+    $('cnt').textContent=a&&a.length?('· '+a.length+'개'):'';
+    $('list').innerHTML=(!a||!a.length)?'<div class="empty">아직 올라온 생각이 없어요. 첫 생각을 남겨 보세요.</div>':
+      a.map(function(r){return '<div class="it"><div class="h"><span class="n">'+esc(r.name)+'</span><span>'+esc(r.time)+'</span></div><div class="t">'+esc(r.text)+'</div></div>';}).join('');
+    height();
+  }
+  function load(){
+    google.script.run.withSuccessHandler(render)
+      .withFailureHandler(function(){$('list').innerHTML='<div class="empty">불러오지 못했어요. 새로고침을 눌러 주세요.</div>';height();})
+      .getAnswers();
+  }
+  $('rf').addEventListener('click',load);
+  $('saveBtn').addEventListener('click',function(){
+    var o={name:$('f_name').value.trim(),text:$('f_text').value.trim()};
+    if(!o.text){$('msg').textContent='생각을 한 줄 적어 주세요.';return;}
+    var b=this;b.disabled=true;$('msg').textContent='올리는 중…';
+    google.script.run.withSuccessHandler(function(r){
+      b.disabled=false;
+      if(r&&r.ok){$('msg').textContent='올렸어요. 아래에서 함께 볼 수 있어요.';$('f_text').value='';}
+      else $('msg').textContent=(r&&r.message)||'올리지 못했어요.';
+      load();
+    }).withFailureHandler(function(){b.disabled=false;$('msg').textContent='오류가 났어요. 다시 눌러 주세요.';}).saveAnswer(o);
+  });
+  window.addEventListener('load',function(){load();setTimeout(height,400);});
+  window.addEventListener('resize',height);
+</script>
+</body>
+</html>
