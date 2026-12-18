@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>2-5 · 시트 연결 · 파일 3개</title>
-<link rel="stylesheet" href="style.css?v=20261217a">
+<link rel="stylesheet" href="style.css?v=20261218a">
 </head>
 <body>
 <div class="wrap">
   <div class="mod-head"><span class="pill">2 · 바이브 코딩</span><span class="pill">약 60분</span></div>
-  <nav class="sub" aria-label="바이브 코딩 단계"><a href="module5.html?v=20261217a"><b>2-1</b> 길 이해</a><a href="module5b.html?v=20261217a"><b>2-2</b> 앱 만들기</a><a href="module5c.html?v=20261217a"><b>2-3</b> 다듬기</a><a href="module5d.html?v=20261217a"><b>2-4</b> 시트 연결 · 파일 2개</a><a href="module5e.html?v=20261217a" class="on"><b>2-5</b> 도전 · 파일 3개 ★</a></nav>
+  <nav class="sub" aria-label="바이브 코딩 단계"><a href="module5.html?v=20261218a"><b>2-1</b> 길 이해</a><a href="module5b.html?v=20261218a"><b>2-2</b> 앱 만들기</a><a href="module5c.html?v=20261218a"><b>2-3</b> 다듬기</a><a href="module5d.html?v=20261218a"><b>2-4</b> 시트 연결 · 파일 2개</a><a href="module5e.html?v=20261218a" class="on"><b>2-5</b> 도전 · 파일 3개 ★</a></nav>
   <h1>시트 연결 ㉡ — 열쇠를 더하는 앱 ★</h1>
-  <p class="lead">드라이브·캘린더·메일·문서·AI처럼 <b>시트 밖의 서비스</b>를 움직이는 앱입니다. 파일 두 개에 <b>약속 종이(appsscript.json)</b>가 하나 더 필요해요. 2-4를 해 본 뒤 도전하세요.</p>
-  <h2>① 왜 약속 종이를 고칠까요?</h2>
-  <p class="lead">Code.gs는 <b>열쇠 목록에 있는 서랍만</b> 열 수 있습니다. 수업 설정표에는 시트 열쇠 하나만 있으니, 서랍을 더 열려면 열쇠를 적어 줘야 해요.</p>
+  <p class="lead">드라이브·캘린더·메일·문서·AI처럼 <b>시트 밖의 서비스</b>를 움직이는 앱입니다. 파일 두 개에 <b>출입증(appsscript.json)</b>이 하나 더 필요해요. 2-4를 해 본 뒤 도전하세요.</p>
+  <h2>① 왜 출입증을 고칠까요?</h2>
+  <p class="lead">접수 담당자(Code.gs)는 <b>출입증에 적힌 열쇠의 서랍만</b> 열 수 있습니다. 기본 출입증에는 <b>시트(장부) 열쇠 하나</b>뿐이에요. 드라이브·캘린더 서랍을 열려면 열쇠를 더 적어 줘야 합니다.</p>
   <table>
     <tr><th style="width:30%;">주제</th><th style="width:22%;">더하는 열쇠</th><th>Code.gs가 쓰는 도구</th></tr>
     <tr><td>📂 과제·사진 제출함</td><td>드라이브</td><td>DriveApp</td></tr>
@@ -23,7 +23,7 @@
     <tr><td>🤖 AI 격려 피드백</td><td>외부 호출</td><td>UrlFetchApp</td></tr>
   </table>
   <style>
-    .fl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 8px;}
+    .fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin:18px 0 8px;}
     .fl .f{background:#fff;border:1.5px solid var(--line-l);border-radius:18px;padding:18px 18px 16px;box-shadow:var(--shadow);transition:.25s;position:relative;}
     .fl .f .em{font-size:2rem;line-height:1;} .fl .f h3{margin:.45em 0 .1em;font-size:1.02rem;} .fl .f code{font-size:.8rem;color:var(--blue-d);background:var(--blue-l);padding:2px 8px;border-radius:999px;}
     .fl .f p{margin:.55em 0 0;color:var(--gray);font-size:.93rem;line-height:1.6;}
@@ -35,20 +35,28 @@
     .stp .bar button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:.9rem;cursor:pointer;color:#2a3350;}
     .stp .bar button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700;}
     .stp .say{font-size:1.02rem;line-height:1.7;min-height:3.2em;} .stp .say b{color:var(--blue-d);}
-    @media(max-width:720px){.fl{grid-template-columns:1fr;}}
+    .fl .f .where{margin-top:.6em;font-size:.84rem;color:#3d3830;background:#f6f2e8;border-radius:10px;padding:6px 10px;line-height:1.5;}
+    .fl .f .mini{margin:.6em 0 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.74rem;line-height:1.5;background:#2b2622;color:#f3ead8;border-radius:10px;padding:8px 10px;white-space:pre-wrap;word-break:break-all;}
+    .fl .f .tagB{display:inline-block;margin-top:.5em;font-size:.74rem;font-weight:700;color:#8a5a00;background:#fff1cc;border-radius:999px;padding:2px 9px;}
+    .fl.fl4{grid-template-columns:repeat(2,1fr);} @media(max-width:600px){.fl.fl4{grid-template-columns:1fr;}}
+    .one3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 4px;}
+    .one3 div{background:var(--blue-l);border-radius:12px;padding:10px 12px;font-size:.92rem;line-height:1.55;text-align:center;}
+    .one3 b{display:block;color:var(--blue-d);font-size:1rem;}
+    @media(max-width:720px){.one3{grid-template-columns:1fr;}}
   </style>
-  <div class="fl" id="fl">
-    <div class="f" data-i="html"><div class="em">📋</div><h3>게시판 앞면</h3><code>index.html</code><p>학생이 <b>보고, 쓰고, 누르는</b> 화면.</p><div class="miss">없으면 → 보여 줄 화면이 없어요.</div></div>
-    <div class="f" data-i="gs"><div class="em">🧑‍🏫</div><h3>게시판 담당 선생님</h3><code>Code.gs</code><p>파일·일정·메일을 <b>대신 움직여요.</b></p><div class="miss">없으면 → 눌러도 아무 일도 안 일어나요.</div></div>
-    <div class="f" data-i="json"><div class="em">📜</div><h3>교실 이용 약속</h3><code>appsscript.json</code><p><b>시간 기준, 열쇠 목록, 누가 들어오는지</b> 적은 종이.</p><div class="miss">열쇠가 없으면 → “권한이 없습니다” 오류.</div></div>
+  <div class="fl fl4" id="fl">
+    <div class="f" data-i="html"><div class="em">🪟</div><h3>접수 창구 화면</h3><code>index.html</code><p>학생이 <b>보고, 쓰고, 누르는</b> 화면.</p><div class="where">📍 <b>＋ → HTML</b>, 이름 <b>index</b></div><div class="miss">없으면 → 보여 줄 화면이 없어요.</div></div>
+    <div class="f" data-i="gs"><div class="em">🧑‍💼</div><h3>접수 담당자</h3><code>Code.gs</code><p>파일·일정·메일을 <b>대신 움직여요.</b></p><div class="where">📍 기본 <b>Code.gs</b> 칸에 붙여넣기</div><div class="miss">없으면 → 눌러도 아무 일도 안 일어나요.</div></div>
+    <div class="f" data-i="json"><div class="em">🪪</div><h3>담당자 출입증</h3><code>appsscript.json</code><p>담당자가 <b>어느 서랍까지 열어도 되는지</b>(열쇠 목록), 시계, 누가 들어오는지를 적은 증.</p><div class="where">📍 <b>⚙ 프로젝트 설정 → 매니페스트 표시</b>를 켜면 나타나요</div><div class="miss">열쇠가 모자라면 → “권한이 없습니다” 오류.</div></div>
+    <div class="f" data-i="sheet"><div class="em">📒</div><h3>공용 장부</h3><code>구글 시트</code><p>제출 기록이 <b>한 줄씩 쌓여요.</b></p><div class="where">📍 시트에서 Apps Script로 열면 자동 연결</div></div>
   </div>
   <div class="stp" id="stp">
-    <div class="bar"><button class="on" data-s="0">① 학생이 [제출]을 누름</button><button data-s="1">② 선생님이 서랍에 넣음</button><button data-s="2">③ 열쇠 확인</button><button data-s="3">④ 결과가 보임</button></div>
+    <div class="bar"><button class="on" data-s="0">① 학생이 [제출]을 누름</button><button data-s="1">② 출입증 열쇠 확인</button><button data-s="2">③ 서랍에 넣고 장부에 기록</button><button data-s="3">④ 결과가 보임</button></div>
     <div class="say" id="say"></div>
   </div>
   <script>
   (function(){
-    var T=[['html','<b>게시판 앞면</b>에서 학생이 파일을 골라 [제출]을 누릅니다.'],['gs','<b>담당 선생님(Code.gs)</b>이 파일을 받아 <b>내 드라이브 서랍</b>에 넣고, 공책(시트)에 기록을 남깁니다.'],['json','잠깐! 서랍을 열려면 <b>열쇠</b>가 있어야 해요. 열쇠 목록이 <b>약속 종이(appsscript.json)</b>에 적혀 있습니다. 시트 열쇠만 있으면 서랍은 못 열어요.'],['html','결과가 게시판에 보입니다. 학생에게는 <b>제출 완료</b>만 보여 줘요.']];
+    var T=[['html','<b>접수 창구 화면(index.html)</b>에서 학생이 파일을 골라 [제출]을 누릅니다.'],['gs json','담당자(Code.gs)가 <b>내 드라이브 서랍</b>을 열려고 합니다. 그 전에 <b>출입증(appsscript.json)</b>의 열쇠 목록부터 확인해요. 시트 열쇠만 있으면 서랍은 못 열어요.'],['gs sheet','출입증에 드라이브 열쇠가 있으면 담당자가 파일을 <b>서랍에 넣고</b>, <b>공용 장부(시트)</b>에 기록을 남깁니다.'],['html','결과가 창구 화면에 보입니다. 학생에게는 <b>제출 완료</b>만 보여 줘요.']];
     var say=document.getElementById('say'),cards=[].slice.call(document.querySelectorAll('#fl .f')),btns=[].slice.call(document.querySelectorAll('#stp .bar button'));
     function go(n){btns.forEach(function(b,i){b.classList.toggle('on',i===n);});cards.forEach(function(c){c.classList.toggle('on',T[n][0].indexOf(c.dataset.i)>=0);});say.innerHTML=T[n][1];}
     btns.forEach(function(b,i){b.addEventListener('click',function(){go(i);});}); go(0);
@@ -59,12 +67,12 @@
   <p class="lead">2-2에서 만든 앱과 <b>같은 대화</b>에 이어 붙입니다. 주제를 고르면 <b>필요한 열쇠가 appsscript.json에 자동으로</b> 들어가요.</p>
   <div class="builder" data-b="sheet3"></div>
 
-  <h2>③ 설정표 직접 만져 보기</h2>
+  <h2>③ 출입증 직접 만져 보기</h2>
   <p class="lead" style="margin-top:6px;">외울 필요 없어요. <b>열쇠를 더해 보며</b> 오른쪽 글이 어떻게 달라지는지만 보세요.</p>
   <div class="builder" data-b="manifest"></div>
   <table>
     <tr><th style="width:26%;">칸</th><th>쉬운 말</th></tr>
-    <tr><td><b>timeZone</b></td><td>교실 <b>시계</b>. 한국으로 맞추면 시트의 시각도 한국 시간.</td></tr>
+    <tr><td><b>timeZone</b></td><td>출입증 앞면의 <b>시계</b>. 한국으로 맞추면 시트의 시각도 한국 시간.</td></tr>
     <tr><td><b>exceptionLogging</b></td><td>막혔을 때 <b>이유를 남길지</b>.</td></tr>
     <tr><td><b>oauthScopes</b></td><td><b>어떤 서랍을 열어도 되는지</b> 적은 열쇠 목록.</td></tr>
     <tr><td><b>executeAs</b></td><td>서랍을 <b>누구 이름으로</b> 열지. 드라이브·캘린더·메일은 <b>배포한 나</b>여야 해요.</td></tr>
@@ -95,11 +103,11 @@
   <div class="nextstep">
     <span class="ns-t">앱에 담을 <b>내용</b>은 믿을 수 있어야 합니다. <b>〈4 · Gemini Notebook〉</b>으로 이어집니다.</span>
   </div>
-  <div class="pager"><a class="btn ghost" href="module5d.html?v=20261217a">◀ 2-4 시트 연결 · 파일 2개</a></div>
+  <div class="pager"><a class="btn ghost" href="module5d.html?v=20261218a">◀ 2-4 시트 연결 · 파일 2개</a></div>
   <div class="foot">코딩 몰라도 만든다, 교실 앱 워크숍 · 2 · 바이브 코딩</div>
 </div>
-<script src="app.js?v=20261217a"></script>
-<script src="builder-engine.js?v=20261217a"></script>
-<script src="builders-v3.js?v=20261217a"></script>
+<script src="app.js?v=20261218a"></script>
+<script src="builder-engine.js?v=20261218a"></script>
+<script src="builders-v3.js?v=20261218a"></script>
 </body>
 </html>

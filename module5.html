@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>2-1 · 바이브 코딩 — 두 갈래 길</title>
-<link rel="stylesheet" href="style.css?v=20261217a">
+<link rel="stylesheet" href="style.css?v=20261218a">
 </head>
 <body>
 <div class="wrap">
   <div class="mod-head"><span class="pill">2 · 바이브 코딩</span><span class="pill">약 60분</span></div>
-  <nav class="sub" aria-label="바이브 코딩 단계"><a href="module5.html?v=20261217a" class="on"><b>2-1</b> 길 이해</a><a href="module5b.html?v=20261217a"><b>2-2</b> 앱 만들기</a><a href="module5c.html?v=20261217a"><b>2-3</b> 다듬기</a><a href="module5d.html?v=20261217a"><b>2-4</b> 시트 연결 · 파일 2개</a><a href="module5e.html?v=20261217a"><b>2-5</b> 도전 · 파일 3개 ★</a></nav>
+  <nav class="sub" aria-label="바이브 코딩 단계"><a href="module5.html?v=20261218a" class="on"><b>2-1</b> 길 이해</a><a href="module5b.html?v=20261218a"><b>2-2</b> 앱 만들기</a><a href="module5c.html?v=20261218a"><b>2-3</b> 다듬기</a><a href="module5d.html?v=20261218a"><b>2-4</b> 시트 연결 · 파일 2개</a><a href="module5e.html?v=20261218a"><b>2-5</b> 도전 · 파일 3개 ★</a></nav>
   <h1>같은 바이브 코딩, 두 갈래 길</h1>
   <p class="lead">말로 시키면 AI가 앱을 만들어 줍니다. 그런데 앱에는 <b>혼자 쓰는 앱</b>과 <b>함께 쓰는 앱</b>이 있어요. 이 차이를 알면 오늘 무엇을 만들지 바로 정할 수 있습니다.</p>
 
@@ -35,6 +35,13 @@
     .empty{color:#b3452b;font-size:.92rem;line-height:1.6;padding:10px 0;}
     .sh{margin-top:10px;font-size:.82rem;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
     .sh table{width:100%;border-collapse:collapse;margin:0;} .sh td,.sh th{padding:3px 8px;border-bottom:1px solid var(--line-l);text-align:left;font-size:.82rem;}
+    .ph2{display:grid;grid-template-columns:1fr 1fr;gap:10px;} .ph2 .bx{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;background:#fbfbfd;}
+    .ph2 .h,.tv .h{font-weight:800;font-size:.9rem;color:#2a3350;margin-bottom:8px;}
+    .slots{display:grid;grid-template-columns:1fr 1fr;gap:7px;} .slots button{font:inherit;font-size:.95rem;font-weight:700;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 4px;cursor:pointer;color:#2a3350;line-height:1.25;}
+    .slots button small{display:block;font-size:.7rem;font-weight:600;color:var(--gray);} .slots button:disabled{background:#eee9e0;color:#a39a8c;cursor:not-allowed;} .slots button.mine{background:var(--blue);border-color:var(--blue);color:#fff;} .slots button.mine small{color:#e5efe7;}
+    .tv.bx{margin-top:10px;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;background:#fffdf8;}
+    .tv .ev{margin-top:8px;padding:8px 10px;border-radius:10px;background:#e5efe7;font-size:.9rem;} .tv .err{margin-top:8px;padding:8px 10px;border-radius:10px;background:#fdeceb;color:#9c2f22;font-size:.88rem;line-height:1.55;}
+    .kb{margin-top:10px;padding:10px 12px;border:1.5px dashed #d9a21b;background:#fffaf0;border-radius:12px;font-size:.9rem;line-height:1.9;} .kb .kk{display:inline-block;background:#fff1cc;border-radius:999px;padding:1px 10px;font-weight:700;font-size:.82rem;margin:0 4px;color:#8a5a00;} .kb .kk2{display:inline-block;background:#fff;border:1px solid #e6c27a;border-radius:999px;padding:1px 10px;cursor:pointer;font-size:.85rem;}
     .say2{margin-top:10px;font-size:1rem;line-height:1.7;min-height:3em;} .say2 b{color:var(--blue-d);}
     .find{background:#fff;border:1px solid var(--line-l);border-radius:18px;padding:16px 18px;margin:12px 0;box-shadow:var(--shadow);}
     .find .q{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed var(--line);}
@@ -48,69 +55,145 @@
     .tp.b{border-color:#e6c27a;background:#fffaf0;} .tp .te{font-size:1.6rem;line-height:1.2;}
     .tp p{margin:.1em 0 0;color:var(--gray);font-size:.88rem;line-height:1.55;}
     .key{display:inline-block;margin-top:4px;font-size:.76rem;font-weight:700;color:#8a5a00;background:#fff1cc;border-radius:999px;padding:2px 9px;}
+    @media(max-width:560px){.ph2{grid-template-columns:1fr;}}
     @media(max-width:720px){.cmp,.tg{grid-template-columns:1fr;}.dg{grid-template-columns:1fr;}.dg .ar{transform:rotate(90deg);height:30px;}}
+  </style>
+
+    <style>
+    .fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin:18px 0 8px;}
+    .fl .f{background:#fff;border:1.5px solid var(--line-l);border-radius:18px;padding:18px 18px 16px;box-shadow:var(--shadow);transition:.25s;position:relative;}
+    .fl .f .em{font-size:2rem;line-height:1;} .fl .f h3{margin:.45em 0 .1em;font-size:1.02rem;} .fl .f code{font-size:.8rem;color:var(--blue-d);background:var(--blue-l);padding:2px 8px;border-radius:999px;}
+    .fl .f p{margin:.55em 0 0;color:var(--gray);font-size:.93rem;line-height:1.6;}
+    .fl .f .miss{margin-top:.7em;padding-top:.6em;border-top:1px dashed var(--line);font-size:.85rem;color:#b3452b;}
+    .fl .f.on{border-color:var(--blue);box-shadow:0 0 0 4px rgba(53,86,232,.15),var(--shadow-h);transform:translateY(-4px);}
+    .fl .f.on::after{content:"지금 일하는 중";position:absolute;top:-11px;right:14px;background:var(--blue);color:#fff;font-size:.72rem;font-weight:800;border-radius:999px;padding:3px 10px;}
+    .stp{background:#fff;border:1px solid var(--line-l);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);margin:10px 0 6px;}
+    .stp .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+    .stp .bar button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:.9rem;cursor:pointer;color:#2a3350;}
+    .stp .bar button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700;}
+    .stp .say{font-size:1.02rem;line-height:1.7;min-height:3.2em;} .stp .say b{color:var(--blue-d);}
+    .fl .f .where{margin-top:.6em;font-size:.84rem;color:#3d3830;background:#f6f2e8;border-radius:10px;padding:6px 10px;line-height:1.5;}
+    .fl .f .mini{margin:.6em 0 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.74rem;line-height:1.5;background:#2b2622;color:#f3ead8;border-radius:10px;padding:8px 10px;white-space:pre-wrap;word-break:break-all;}
+    .fl .f .tagB{display:inline-block;margin-top:.5em;font-size:.74rem;font-weight:700;color:#8a5a00;background:#fff1cc;border-radius:999px;padding:2px 9px;}
+    .fl.fl4{grid-template-columns:repeat(2,1fr);} @media(max-width:600px){.fl.fl4{grid-template-columns:1fr;}}
+    .one3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 4px;}
+    .one3 div{background:var(--blue-l);border-radius:12px;padding:10px 12px;font-size:.92rem;line-height:1.55;text-align:center;}
+    .one3 b{display:block;color:var(--blue-d);font-size:1rem;}
+    @media(max-width:720px){.one3{grid-template-columns:1fr;}}
   </style>
 
   <h2>① 두 길을 한눈에</h2>
   <div class="cmp">
     <div class="c"><div class="eq">📓 혼자 쓰는 앱 · 일반 바이브 코딩</div><h3>“내 책상 위 공책”</h3>
       <p>화면 한 장짜리 앱. Gemini Canvas에 말하면 바로 만들어져 눌러 볼 수 있어요. 기록은 <b>이 기기·이 화면 안</b>에만 있습니다.</p></div>
-    <div class="c s"><div class="eq">📒 함께 쓰는 앱 · 구글 시트 연결 (Apps Script)</div><h3>“교실 게시판 + 공용 공책”</h3>
-      <p>모두 같은 주소로 들어와 같은 <b>구글 시트</b>에 적습니다. 선생님은 시트에서 바로 모아 보고, 필요하면 드라이브·캘린더·메일도 움직여요.</p></div>
+    <div class="c s"><div class="eq">📒 함께 쓰는 앱 · 구글 시트 연결 (Apps Script)</div><h3>“접수 창구 + 공용 장부”</h3>
+      <p>모두 같은 주소의 <b>접수 창구</b>로 들어와, 같은 <b>구글 시트(공용 장부)</b>에 적습니다. 선생님은 장부에서 바로 모아 보고, 필요하면 드라이브·캘린더·메일도 움직여요.</p></div>
   </div>
 
-  <h3>눌러 보며 비교하기</h3>
-  <p class="lead" style="margin-top:4px;">같은 ‘이해도 신호등’ 앱입니다. 위쪽 단추로 길을 바꾸고, 학생 폰에서 색을 눌러 보세요.</p>
+  <h3>눌러 보며 비교하기 · 학부모 상담 예약</h3>
+  <p class="lead" style="margin-top:4px;">상담 주간마다 시간표를 돌려 가며 조율하던 일, 기억나시죠? 이 일을 앱으로 만든다고 해 봅시다. <b>먼저 '혼자 쓰는 앱'</b>에서 두 학부모 폰의 <b>같은 시간(예: 15:00)</b>을 차례로 눌러 보세요. 그다음 <b>'함께 쓰는 앱'</b>으로 바꿔 똑같이 해 보세요.</p>
   <div class="demo" id="demo">
-    <div class="bar"><button class="on" data-m="solo">📓 혼자 쓰는 앱</button><button data-m="shared">📒 함께 쓰는 앱</button></div>
-    <div class="dg">
-      <div class="bx"><div class="h">📱 학생 폰</div>
-        <div style="font-size:.92rem;">오늘 수업, 이해됐나요?</div>
-        <div class="sg"><button data-s="g" aria-label="초록">🟢</button><button data-s="y" aria-label="노랑">🟡</button><button data-s="r" aria-label="빨강">🔴</button></div>
-        <div class="me" id="dme">아직 안 눌렀어요</div>
-        <button class="bt" id="dmore" style="margin-top:8px;">👫 친구 3명이 더 눌렀어요</button></div>
-      <div class="ar" id="dar">✕</div>
-      <div class="bx"><div class="h">🖥 선생님 화면 (다른 기기)</div><div id="dbars"></div></div>
+    <div class="bar"><button class="on" data-m="solo">📓 혼자 쓰는 앱</button><button data-m="shared">📒 함께 쓰는 앱</button><button class="bt" id="dreset" style="margin-left:auto;">↺ 처음부터</button></div>
+    <div class="ph2">
+      <div class="bx"><div class="h">📱 학부모 A의 폰</div><div class="slots" id="sa"></div><div class="me" id="ma"></div></div>
+      <div class="bx"><div class="h">📱 학부모 B의 폰</div><div class="slots" id="sb"></div><div class="me" id="mb"></div></div>
     </div>
-    <div class="sh" id="dsheet" hidden><table><thead><tr><th>시각</th><th>신호</th><th>별명</th></tr></thead><tbody id="dsb"></tbody></table></div>
+    <div class="tv bx"><div class="h">🖥 선생님 화면</div><div id="tv"></div></div>
+    <div class="kb" id="kb" hidden><b>🪪 출입증(appsscript.json)</b> 열쇠 목록: <span class="kk">📒 시트</span> <label class="kk2"><input type="checkbox" id="kcal"> 📅 캘린더 열쇠 달기</label></div>
     <div class="say2" id="dsay" aria-live="polite"></div>
   </div>
   <script>
   (function(){
-    var mode='solo',c={g:0,y:0,r:0},mine='',rows=[],E={g:'🟢',y:'🟡',r:'🔴'},N=['달래','보리','하늘','몽이','나무','구름'];
+    var SL=['15:00','15:20','15:40','16:00'],mode='solo',pick={A:null,B:null},sheet=[],key=false;
     var $=function(i){return document.getElementById(i);};
-    function t(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2);}
-    function draw(){
-      var tot=c.g+c.y+c.r,sh=mode==='shared';
-      $('dar').innerHTML=sh?'→<br><small>시트</small>':'✕';
-      $('dsheet').hidden=!sh;
-      $('dme').textContent=mine?('내가 누른 색: '+E[mine]+(sh?' · 시트에 저장됨':' · 이 폰에만 저장됨')):'아직 안 눌렀어요';
-      if(!sh){ $('dbars').innerHTML='<div class="empty">아직 아무것도 안 보여요 😢<br>이 앱은 기록을 <b>폰 안에만</b> 두기 때문에, 선생님 화면은 알 방법이 없어요.</div>'; }
-      else if(!tot){ $('dbars').innerHTML='<div class="empty" style="color:var(--gray)">기다리는 중… 학생이 누르면 바로 보여요.</div>'; }
-      else{ $('dbars').innerHTML=['g','y','r'].map(function(k){ return '<div class="rw '+k+'">'+E[k]+'<i style="width:'+Math.round(c[k]/tot*70)+'%"></i><b>'+c[k]+'명</b></div>'; }).join(''); }
-      $('dsb').innerHTML=rows.slice(-4).map(function(r){return '<tr><td>'+r[0]+'</td><td>'+E[r[1]]+'</td><td>'+r[2]+'</td></tr>';}).join('');
-      $('dsay').innerHTML=sh?'<b>시트가 가운데에서 이어 줍니다.</b> 눌린 기록이 구글 시트에 한 줄씩 쌓이고, 선생님 화면은 그 시트를 읽어 보여 줘요. 몇 초 안에 모두의 화면에 같은 결과가 떠요.':'<b>길이 없어요.</b> 학생 폰 안의 기록은 다른 기기로 갈 수 없습니다. 퀴즈·타이머처럼 <b>혼자 쓰는 앱</b>에는 이대로 충분해요.';
+    function sl(p){
+      var h='';
+      SL.forEach(function(t){
+        var taken=mode==='shared'&&sheet.some(function(r){return r.t===t&&r.p!==p;});
+        var mine=pick[p]===t;
+        h+='<button data-p="'+p+'" data-t="'+t+'"'+(taken?' disabled':'')+(mine?' class="mine"':'')+'>'+t+(taken?'<small>마감</small>':'')+(mine?'<small>내 예약</small>':'')+'</button>';
+      });
+      $('s'+p.toLowerCase()).innerHTML=h;
     }
-    function add(k,n){ c[k]++; if(mode==='shared') rows.push([t(),k,n||'나']); if(n===undefined) mine=k; draw(); }
-    [].forEach.call(document.querySelectorAll('#demo .bar button'),function(b){ b.addEventListener('click',function(){ mode=b.dataset.m; c={g:0,y:0,r:0}; mine=''; rows=[]; [].forEach.call(document.querySelectorAll('#demo .bar button'),function(x){x.classList.toggle('on',x===b);}); draw(); }); });
-    [].forEach.call(document.querySelectorAll('#demo .sg button'),function(b){ b.addEventListener('click',function(){ if(mode==='solo'){ mine=b.dataset.s; draw(); } else add(b.dataset.s); }); });
-    $('dmore').addEventListener('click',function(){ for(var i=0;i<3;i++){ var k=['g','g','y','r'][Math.floor(Math.random()*4)]; if(mode==='shared') add(k,N[Math.floor(Math.random()*N.length)]); } if(mode==='solo') $('dsay').innerHTML='<b>친구들이 눌러도</b> 각자의 폰에만 남아요. 선생님 화면에는 여전히 아무것도 없습니다.'; });
+    function draw(){
+      var sh=mode==='shared';
+      sl('A'); sl('B');
+      ['A','B'].forEach(function(p){
+        $('m'+p.toLowerCase()).textContent=pick[p]?('✅ '+pick[p]+' 예약 완료'+(sh?' · 공용 장부에 적혔어요':' · 이 폰 안에만 저장됨')):'시간을 눌러 예약하세요';
+      });
+      $('kb').hidden=!sh;
+      var tv=$('tv'),say=$('dsay');
+      if(!sh){
+        var dup=pick.A&&pick.A===pick.B;
+        if(dup) tv.innerHTML='<div class="empty">⚠ 상담 당일, 학부모 두 분이 <b>'+pick.A+'</b>에 나란히 오셨어요!<br>두 폰의 기록이 서로 이어져 있지 않아서, 선생님도 두 폰도 겹친 줄 몰랐습니다.</div>';
+        else tv.innerHTML='<div class="empty" style="color:var(--gray)">📭 아무 소식도 오지 않았어요.<br>예약 기록이 <b>각자의 폰 안에만</b> 있기 때문이에요.</div>';
+        say.innerHTML=dup?'<b>혼자 쓰는 앱의 한계예요.</b> 앱 자체는 잘 만들어졌지만, 폰끼리 기록을 나눌 길이 없어요. 이제 <b>‘함께 쓰는 앱’</b>으로 바꿔 같은 시간을 눌러 보세요.':'<b>혼자 쓰는 앱</b>은 말만 하면 몇 분 만에 만들어지고, 퀴즈·타이머처럼 혼자 쓰는 앱에는 이걸로 충분해요. A·B 폰에서 <b>같은 시간</b>을 눌러 보세요.';
+      }else{
+        var rows=sheet.map(function(r){return '<tr><td>'+r.t+'</td><td>학부모 '+r.p+'</td></tr>';}).join('')||'<tr><td colspan="2" style="color:var(--gray)">아직 예약이 없어요</td></tr>';
+        var cal='';
+        if(sheet.length){
+          var okc=sheet.filter(function(r){return r.cal;}),nc=sheet.length-okc.length;
+          cal=(okc.length?'<div class="ev">📅 내 캘린더: '+okc.map(function(r){return r.t+' 상담 (학부모 '+r.p+')';}).join(' · ')+'</div>':'')+(nc?'<div class="err">⛔ 캘린더에는 넣지 못했어요'+(key?' (열쇠를 달기 전에 들어온 예약 '+nc+'건)':'')+': <b>“권한이 없습니다”</b>. 담당자(Code.gs)는 출입증에 캘린더 열쇠가 없으면 캘린더 서랍을 열 수 없어요.'+(key?'':' 아래 <b>열쇠 달기</b>를 눌러 보세요.')+'</div>':'');
+        }
+        tv.innerHTML='<div class="sh"><table><thead><tr><th>📒 공용 장부(시트)</th><th>예약자</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+cal;
+        say.innerHTML=sheet.length?'<b>공용 장부가 가운데서 이어 줍니다.</b> 한 폰에서 예약하면 장부에 줄이 생기고, 다른 폰에는 그 시간이 바로 <b>마감</b>으로 바뀌어요. 겹칠 수 없습니다.'+(!key?' 선생님 캘린더에도 자동으로 넣고 싶다면 <b>출입증에 캘린더 열쇠</b>가 필요해요.':''):'이제 A 폰에서 <b>15:00</b>을 눌러 보세요. B 폰이 어떻게 바뀌는지 보세요.';
+      }
+    }
+    document.addEventListener('click',function(e){
+      var b=e.target.closest&&e.target.closest('#demo .slots button'); if(!b||b.disabled) return;
+      var p=b.dataset.p,t=b.dataset.t;
+      if(mode==='solo'){ pick[p]=t; }
+      else{
+        sheet=sheet.filter(function(r){return r.p!==p;});
+        pick[p]=t; sheet.push({t:t,p:p,cal:key});
+        sheet.sort(function(x,y){return x.t<y.t?-1:1;});
+      }
+      draw();
+    });
+    [].forEach.call(document.querySelectorAll('#demo .bar button[data-m]'),function(b){ b.addEventListener('click',function(){ mode=b.dataset.m; pick={A:null,B:null}; sheet=[]; [].forEach.call(document.querySelectorAll('#demo .bar button[data-m]'),function(x){x.classList.toggle('on',x===b);}); draw(); }); });
+    $('dreset').addEventListener('click',function(){ pick={A:null,B:null}; sheet=[]; draw(); });
+    $('kcal').addEventListener('change',function(){ key=this.checked; if(key) $('dsay').innerHTML='<b>🪪 출입증에 캘린더 열쇠를 달았어요.</b> (실제로는 한 번 더 실행해서 허용하고, 새 버전으로 배포해요.) 이제부터 들어오는 예약은 선생님 캘린더에도 들어갑니다. 한 번 더 예약해 보세요.'; });
     draw();
   })();
   </script>
 
+  <h2>② 한 장으로 비교</h2>
   <table>
     <tr><th style="width:24%;">물음</th><th>📓 혼자 쓰는 앱</th><th>📒 함께 쓰는 앱</th></tr>
-    <tr><td><b>기록은 어디에?</b></td><td>이 기기·이 화면 안</td><td>구글 시트 (공용 공책)</td></tr>
+    <tr><td><b>기록은 어디에?</b></td><td>이 기기·이 화면 안</td><td>구글 시트 (공용 장부)</td></tr>
     <tr><td><b>친구·선생님 화면에 보이나?</b></td><td>안 보여요</td><td>몇 초 안에 보여요</td></tr>
     <tr><td><b>교사가 모아 보기</b></td><td>기기마다 따로 확인</td><td>시트에서 정렬·집계·그래프</td></tr>
-    <tr><td><b>파일·메일·캘린더</b></td><td>다루기 어려워요</td><td>Code.gs가 대신 움직여요</td></tr>
+    <tr><td><b>파일·메일·캘린더</b></td><td>다루기 어려워요</td><td>접수 담당자(Code.gs)가 대신 움직여요</td></tr>
     <tr><td><b>만드는 시간</b></td><td>말하면 끝 (몇 분)</td><td>파일 붙여넣기 + 배포 (20분 안팎)</td></tr>
     <tr><td><b>비용·준비</b></td><td>무료</td><td>무료 · 배포하는 교사의 구글 계정 · 하루 사용량 한도가 있지만 한 학급에는 넉넉</td></tr>
     <tr><td><b>어울리는 앱</b></td><td>퀴즈, 타이머, 계산기, 연습 게임</td><td>제출, 투표, 예약, 출석, 모음, 피드백</td></tr>
   </table>
 
-  <h2>② 내 앱은 어느 길일까?</h2>
+  <h2>③ 함께 쓰는 앱의 세 파일, 한 번에 이해하기</h2>
+  <p class="lead">방금 본 상담 예약 앱을 <b>교실 앞 접수 창구</b>라고 생각해 보세요. 학부모는 창구에서 시간을 고르고, <b>담당자</b>가 <b>공용 장부</b>를 보고 적어 줍니다. 여기에 담당자의 <b>출입증</b>까지 합치면 파일 세 개가 모두 설명돼요.</p>
+  <div class="fl fl4" id="fl">
+    <div class="f" data-i="html"><div class="em">🪟</div><h3>접수 창구 화면</h3><code>index.html</code><p><b>보이는 것.</b> 학부모가 보고 누르는 화면이에요. 시간 버튼, 글씨, 색이 여기에 있어요.</p><pre class="mini">&lt;button&gt;15:00&lt;/button&gt;</pre><div class="where">📍 <b>＋ → HTML</b>, 이름은 <b>index</b></div><div class="miss">없으면 → 보여 줄 화면이 없어요.</div></div>
+    <div class="f" data-i="gs"><div class="em">🧑‍💼</div><h3>접수 담당자</h3><code>Code.gs</code><p><b>일하는 것.</b> 눌린 요청을 받아 “그 시간 비었나?”를 확인하고, 장부에 적고, 필요하면 캘린더·메일도 움직여요.</p><pre class="mini">sheet.appendRow([시간, 예약자]);</pre><div class="where">📍 처음부터 있는 <b>Code.gs</b> 칸</div><div class="miss">없으면 → 눌러도 아무 일도 안 일어나요.</div></div>
+    <div class="f" data-i="sheet"><div class="em">📒</div><h3>공용 장부</h3><code>구글 시트</code><p><b>남는 것.</b> 모두의 기록이 한 줄씩 쌓이는 곳. 선생님이 직접 열어 고치거나 모아 볼 수 있어요.</p><div class="where">📍 시트에서 <b>확장 프로그램 → Apps Script</b>로 열면 자동 연결</div><div class="miss">없으면 → 기록을 둘 곳이 없어요.</div></div>
+    <div class="f" data-i="json"><div class="em">🪪</div><h3>담당자 출입증</h3><code>appsscript.json</code><p><b>허락받는 것.</b> 담당자가 장부만 볼지, 캘린더·드라이브·메일 서랍도 열지를 <b>열쇠 목록</b>으로 적은 증이에요.</p><pre class="mini">"oauthScopes": [ 시트, 캘린더 ]</pre><div class="where">📍 <b>⚙ 프로젝트 설정 → 매니페스트 표시</b>를 켜면 나타나요</div><span class="tagB">★ 장부(시트)만 쓰는 앱은 손대지 않아요</span></div>
+  </div>
+  <div class="one3"><div><b>index.html</b>보이는 것</div><div><b>Code.gs</b>일하는 것</div><div><b>appsscript.json</b>허락받는 것</div></div>
+  <div class="stp" id="stp">
+    <div class="bar"><button class="on" data-s="0">① 예약 버튼을 누름</button><button data-s="1">② 장부에서 빈 시간 확인</button><button data-s="2">③ 장부에 적음</button><button data-s="3">④ ★ 캘린더에도 넣으려면</button><button data-s="4">⑤ 결과가 화면에 보임</button></div>
+    <div class="say" id="say"></div>
+  </div>
+  <script>
+  (function(){
+    var T=[['html','학부모가 <b>접수 창구 화면(index.html)</b>에서 <b>15:00</b> 버튼을 누릅니다. 화면은 눌린 것을 담당자에게 전달만 해요.'],['gs sheet','<b>접수 담당자(Code.gs)</b>가 <b>공용 장부(시트)</b>를 펼쳐 “15:00에 이미 적힌 사람이 있나?” 확인합니다. 이 확인 덕분에 같은 시간 예약이 겹치지 않아요.'],['gs sheet','비어 있으면 담당자가 장부에 <b>한 줄</b>을 적습니다. 선생님은 시트에서 언제든 모아 볼 수 있어요.'],['gs json','<b>선생님 캘린더에도 일정을 넣고 싶다면?</b> 담당자는 캘린더 서랍을 열기 전에 <b>출입증(appsscript.json)</b>의 열쇠 목록을 확인합니다. <b>캘린더 열쇠가 없으면 “권한이 없습니다”</b>. 그래서 이런 앱은 파일이 <b>세 개</b>예요.'],['html','결과(예약 완료, 또는 이미 마감)가 <b>창구 화면</b>에 보입니다. 다른 학부모 폰에도 그 시간이 마감으로 바뀝니다.']];
+    var say=document.getElementById('say'),cards=[].slice.call(document.querySelectorAll('#fl .f')),btns=[].slice.call(document.querySelectorAll('#stp .bar button'));
+    function go(n){btns.forEach(function(b,i){b.classList.toggle('on',i===n);});cards.forEach(function(c){c.classList.toggle('on',T[n][0].indexOf(c.dataset.i)>=0);});say.innerHTML=T[n][1];}
+    btns.forEach(function(b,i){b.addEventListener('click',function(){go(i);});}); go(0);
+  })();
+  </script>
+
+  <div class="tip"><b>장부만 쓰는 앱</b>(신호등·투표판·질문 마당 등)은 출입증을 건드리지 않아 <b>파일 2개</b>로 끝나요. 드라이브·캘린더·메일 같은 <b>다른 서랍</b>까지 열어야 할 때만 출입증에 열쇠를 더합니다.</div>
+
+  <h2>④ 내 앱은 어느 길일까?</h2>
   <div class="find" id="find">
     <div class="q" data-q="1"><span>1. 다른 사람 화면에도 <b>기록이 보여야</b> 하나요?</span><div class="yn"><button data-v="1">예</button><button data-v="0">아니요</button></div></div>
     <div class="q" data-q="2"><span>2. 기록이 남아서 나중에 <b>모아 봐야</b> 하나요?</span><div class="yn"><button data-v="1">예</button><button data-v="0">아니요</button></div></div>
@@ -122,25 +205,25 @@
     var a={},R=document.getElementById('res');
     function show(){
       if(a[1]===undefined||a[2]===undefined||a[3]===undefined){ R.innerHTML='세 가지에 답하면 길이 나와요.'; return; }
-      if(a[3]==='1') R.innerHTML='🔑 <b>파일 3개 길 ★</b> — Code.gs · index.html · <b>appsscript.json(설정표)</b>. 드라이브·캘린더·메일 같은 서랍을 열려면 설정표에 열쇠를 더해야 해요. 먼저 2-2에서 화면을 만들고, <b>2-5</b>로 가세요.';
-      else if(a[1]==='1'||a[2]==='1') R.innerHTML='📒 <b>파일 2개 길</b> — Code.gs · index.html. 시트만 쓰면 되고 <b>설정표는 그대로</b>예요. 2-2에서 화면을 만들고 <b>2-4</b>로 가세요. 대부분의 주제가 여기에 있습니다.';
+      if(a[3]==='1') R.innerHTML='🔑 <b>파일 3개 길 ★</b> — Code.gs · index.html · <b>appsscript.json(출입증)</b>. 드라이브·캘린더·메일 같은 서랍을 열려면 설정표에 열쇠를 더해야 해요. 먼저 2-2에서 화면을 만들고, <b>2-5</b>로 가세요.';
+      else if(a[1]==='1'||a[2]==='1') R.innerHTML='📒 <b>파일 2개 길</b> — Code.gs · index.html. 시트만 쓰면 되고 <b>출입증은 그대로</b>예요. 2-2에서 화면을 만들고 <b>2-4</b>로 가세요. 대부분의 주제가 여기에 있습니다.';
       else R.innerHTML='📓 <b>혼자 쓰는 길</b> — Canvas에서 만들고 다듬으면 끝이에요(2-2, 2-3). 나중에 함께 쓰고 싶어지면 그때 시트를 연결하면 됩니다.';
     }
     [].forEach.call(document.querySelectorAll('#find .q'),function(q){ [].forEach.call(q.querySelectorAll('button'),function(b){ b.addEventListener('click',function(){ a[q.dataset.q]=b.dataset.v; [].forEach.call(q.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);}); show(); }); }); });
   })();
   </script>
 
-  <h2>③ 오늘 만들 수 있는 앱 11가지</h2>
-  <p class="lead">파일 2개로 끝나는 앱과, 설정표에 <b>열쇠(권한)</b>를 더해야 하는 앱으로 나눴어요. 처음이라면 왼쪽에서 고르세요.</p>
+  <h2>⑤ 오늘 만들 수 있는 앱 11가지</h2>
+  <p class="lead">파일 2개로 끝나는 앱과, 출입증에 <b>열쇠(권한)</b>를 더해야 하는 앱으로 나눴어요. 처음이라면 왼쪽에서 고르세요.</p>
   <div class="tg">
-    <div><h3>📒 파일 2개 · 설정표 그대로</h3><p class="sub2">Code.gs + index.html · 시트 권한만 사용</p><div class="tp"><div class="te">🚦</div><div><b>이해도 신호등</b><p>수업 끝 1분, 초록·노랑·빨강을 누르면 교사 화면에 분포가 바로 떠요</p></div></div><div class="tp"><div class="te">💭</div><div><b>생각 말풍선 보드</b><p>주제어를 띄우면 아이들의 짧은 문장이 칠판 위에 말풍선으로 떠올라요</p></div></div><div class="tp"><div class="te">📣</div><div><b>우리 반 질문 마당</b><p>궁금한 점을 올리고 공감을 누르는 질문 게시판</p></div></div><div class="tp"><div class="te">🗳</div><div><b>학급 회의 투표판</b><p>안건을 올리고 한 사람 한 표로 찬반 결과를 막대로 봐요</p></div></div><div class="tp"><div class="te">🧑‍🤝‍🧑</div><div><b>모둠 현황판</b><p>모둠별 진행 상태를 한눈에, 도움 필요 모둠은 맨 위에</p></div></div><div class="tp"><div class="te">✅</div><div><b>관찰 기록장 (교사용)</b><p>번호별로 참여·협력·탐구를 체크하고 학생별로 모아 봐요</p></div></div></div>
+    <div><h3>📒 파일 2개 · 출입증 그대로</h3><p class="sub2">Code.gs + index.html · 시트 권한만 사용</p><div class="tp"><div class="te">🚦</div><div><b>이해도 신호등</b><p>수업 끝 1분, 초록·노랑·빨강을 누르면 교사 화면에 분포가 바로 떠요</p></div></div><div class="tp"><div class="te">💭</div><div><b>생각 말풍선 보드</b><p>주제어를 띄우면 아이들의 짧은 문장이 칠판 위에 말풍선으로 떠올라요</p></div></div><div class="tp"><div class="te">📣</div><div><b>우리 반 질문 마당</b><p>궁금한 점을 올리고 공감을 누르는 질문 게시판</p></div></div><div class="tp"><div class="te">🗳</div><div><b>학급 회의 투표판</b><p>안건을 올리고 한 사람 한 표로 찬반 결과를 막대로 봐요</p></div></div><div class="tp"><div class="te">🧑‍🤝‍🧑</div><div><b>모둠 현황판</b><p>모둠별 진행 상태를 한눈에, 도움 필요 모둠은 맨 위에</p></div></div><div class="tp"><div class="te">✅</div><div><b>관찰 기록장 (교사용)</b><p>번호별로 참여·협력·탐구를 체크하고 학생별로 모아 봐요</p></div></div></div>
     <div><h3>🔑 파일 3개 · 열쇠를 더해요 ★</h3><p class="sub2">Code.gs + index.html + appsscript.json</p><div class="tp b"><div class="te">📂</div><div><b>과제·사진 제출함</b><p>학생이 올린 파일이 내 드라이브 폴더에 과제별로 정리돼요</p><span class="key">🔑 드라이브</span></div></div><div class="tp b"><div class="te">📅</div><div><b>상담 예약 + 캘린더</b><p>빈 시간을 골라 예약하면 내 캘린더에 일정이 자동으로 생겨요</p><span class="key">🔑 캘린더</span></div></div><div class="tp b"><div class="te">✉️</div><div><b>신청 접수 + 마감 메일</b><p>정원이 차는 순간 나에게 알림 메일이 한 통 와요</p><span class="key">🔑 메일</span></div></div><div class="tp b"><div class="te">📄</div><div><b>활동 모음 문서 만들기</b><p>모둠 글을 단추 하나로 구글 문서 한 편으로 정리해요</p><span class="key">🔑 문서·드라이브</span></div></div><div class="tp b"><div class="te">🤖</div><div><b>AI 격려 피드백 ★★</b><p>Gemini가 만든 초안을 교사가 확인해 공개해요(학교 정책 확인)</p><span class="key">🔑 외부 AI 호출</span></div></div></div>
   </div>
-  <div class="tip"><b>왜 ★은 설정표를 고칠까요?</b> 수업의 설정표는 <b>시트 열쇠 하나</b>만 달아 둡니다. 시트 공책만 열 수 있다는 뜻이에요. 드라이브 서랍이나 캘린더를 열려면 열쇠를 더 달아 줘야 하고, 그렇지 않으면 실행할 때 “권한이 없습니다” 오류가 납니다. 이 약속 종이가 <code>appsscript.json</code>입니다.</div>
+  <div class="tip"><b>왜 ★은 출입증을 고칠까요?</b> 수업의 기본 출입증에는 <b>시트(장부) 열쇠 하나</b>만 달려 있습니다. 드라이브 서랍이나 캘린더를 열려면 열쇠를 더 적어 줘야 하고, 그렇지 않으면 실행할 때 “권한이 없습니다” 오류가 납니다. 이 출입증 파일이 <code>appsscript.json</code>입니다.</div>
   <div class="note"><b>개인정보 금지.</b> 어느 길이든 학생은 번호나 별명으로만 씁니다. 이름·연락처·얼굴 사진은 받지 않아요.</div>
-  <div class="pager"><a class="btn" href="module5b.html?v=20261217a">다음 ▶ 2-2 앱 만들기</a></div>
+  <div class="pager"><a class="btn" href="module5b.html?v=20261218a">다음 ▶ 2-2 앱 만들기</a></div>
   <div class="foot">코딩 몰라도 만든다, 교실 앱 워크숍 · 2 · 바이브 코딩</div>
 </div>
-<script src="app.js?v=20261217a"></script>
+<script src="app.js?v=20261218a"></script>
 </body>
 </html>

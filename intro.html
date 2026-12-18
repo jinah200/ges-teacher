@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>1 · 여는 성찰 — 나는 무엇을 원하는가</title>
-<link rel="stylesheet" href="style.css?v=20261217a">
+<link rel="stylesheet" href="style.css?v=20261218a">
 <style>
   .hl{background:linear-gradient(180deg,transparent 58%,#ffe4a0 58%);padding:0 .05em;}
   .hl-g{background:linear-gradient(180deg,transparent 58%,#d2e7d8 58%);padding:0 .05em;color:var(--blue-d);font-weight:700;}
@@ -18,13 +18,34 @@
   <h1>나는, 무엇을 원하는가</h1>
   <p class="lead">우리는 오늘 코딩을 잘 몰라도 <span class="hl-g">'나만의 앱'</span>을 만들어 보겠습니다. 그 앱은 기술이 아니라 <span class="hl">내가 교실에서 오래 고민해 온 질문</span>에서 시작합니다. 지금 적는 한 문장이 오늘 만들 앱의 출발점이 됩니다.</p>
 
-  <h2>네 질문에 답하기</h2>
-  <p class="lead">정답은 없습니다. 짧아도 좋으니 지금 떠오르는 대로 적으세요. 저장하면 선생님들의 <span class="hl">공용 시트</span>에 담기고, 아래 단계에서 서로의 '성찰'을 함께 살펴볼 수 있습니다. <b>2번(앱의 씨앗)과 3번(앱 이름)</b>은 다음 단계 〈바이브 코딩〉에서 그대로 불러 쓰니, 여기서 마무리해 두세요.</p>
+  <h2>네 질문에 답하기 <span class="opt" style="background:#fff3c8;color:#8a5a00">✍ 여기에 적어요</span></h2>
+  <p class="lead">정답은 없습니다. 짧아도 좋으니 지금 떠오르는 대로 적으세요. 저장하면 선생님들의 <span class="hl">공용 시트</span>에 담기고, 아래 단계에서 서로의 '성찰'을 함께 살펴볼 수 있습니다.</p>
+  <div class="seedguide">
+    <p class="sg-t">📍 바로 아래 입력 폼에서, 네 칸 중 <u>두 칸</u>이 오늘 만들 앱의 재료입니다</p>
+    <ol>
+      <li><i>1</i>AI에게 무엇을 맡기고 싶은가?</li>
+      <li class="hit"><i>2</i>🌱 앱의 씨앗 — 가장 풀고 싶은 고민<span class="arr">← 여기에 적기</span></li>
+      <li class="hit"><i>3</i>🏷️ 앱 이름 — 그 앱의 이름표<span class="arr">← 여기에 적기</span></li>
+      <li><i>4</i>끝까지 지키고 싶은 것</li>
+    </ol>
+    <p class="sg-d">다 적었으면 폼 맨 아래 <b>[저장]</b> 단추를 꼭 눌러 주세요. 2번 씨앗과 3번 이름은 다음 단계 〈2 · 바이브 코딩〉 빈칸에 <b>자동으로 채워집니다.</b></p>
+  </div>
   <div id="reflect-embed"></div>
+  <div class="seedcheck" id="seedcheck">
+    <p class="sc-t">✅ 저장 확인 · 2단계로 가져갈 두 가지</p>
+    <p class="sc-s">위 폼에서 저장하면 아래 두 칸이 자동으로 채워집니다. 비어 있으면 <b>여기에 직접 적어도</b> 2단계로 그대로 넘어갑니다.</p>
+    <label for="scSeed">🌱 앱의 씨앗 <small>(내 교실에서 가장 풀고 싶은 고민)</small></label>
+    <textarea id="scSeed" placeholder="예: 발표를 어려워하는 아이도 자기 생각을 먼저 꺼내 보게 돕고 싶다"></textarea>
+    <label for="scName">🏷️ 앱 이름</label>
+    <input id="scName" type="text" placeholder="예: 우리 반 질문 마당">
+    <p class="sc-st" id="scSt"></p>
+  </div>
 
   <h2>그래도 교실에 희망을 거는 이유</h2>
   <p class="lead">힘든 시대에도 교실 문을 여는 이유를, <span class="hl">아이들 곁을 지켜 온 선생님들</span>에게 물어봅니다.</p>
+  <div class="ptest" id="ptest"></div>
   <div class="comp-bar">
+    <span class="pt-or">테스트가 번거롭다면 →</span>
     <button type="button" id="pickBtn" class="pick">🎲 오늘의 동반자 뽑기</button>
     <div class="meter"><span class="mt">만난 동반자</span><span id="dots" class="dots"></span><span id="mcount" class="mc">0/7</span></div>
   </div>
@@ -84,15 +105,16 @@
       <button type="button" class="talk" data-who="살 칸">💬 이분과 대화 시작하기</button>
     </div>
   </div>
-  <p class="comp-note">초상 사진은 저작권·초상권을 고려해 쓰지 않고, 상징 일러스트로 대신했습니다. 링크는 새 창으로 열리며, TED는 한국어 자막을 고를 수 있습니다.</p>
+  <p class="comp-note">이 페이지의 카드는 저작권·초상권을 고려해 상징 일러스트로 꾸몄습니다. 대화를 시작하면 Gemini가 검색해 찾은 얼굴 사진 1장이 첫 화면에 뜨도록 요청합니다(출처 확인 필수, 못 찾으면 사진 없이 시작). 링크는 새 창으로 열리며, TED는 한국어 자막을 고를 수 있습니다.</p>
 
   <h2>한 걸음 더 · 동반자와 대화하기 <span class="opt">선택</span></h2>
-  <p class="lead">조금 더 깊이 들어가고 싶다면, 위 카드에서 한 분을 골라 대화해 보세요. 카드의 <b>질문 단추</b>를 누르면 아래 조립판이 자동으로 채워집니다. 답을 구하기보다 <span class="hl">더 나은 질문</span>을 얻기 위한 것입니다. 어렵게 느껴지면 지나쳐도 괜찮습니다. 오늘의 핵심은 위에 적은 세 질문이니까요.</p>
+  <p class="lead">조금 더 깊이 들어가고 싶다면, 위 카드에서 한 분을 골라 대화해 보세요. 카드의 <b>질문 단추</b>를 누르면 아래 조립판이 자동으로 채워집니다. 답을 구하기보다 <span class="hl">더 나은 질문</span>을 얻기 위한 것입니다. 어렵게 느껴지면 지나쳐도 괜찮습니다. 오늘의 핵심은 위에 적은 앱의 씨앗과 이름이니까요.</p>
+  <div class="tip"><b>💬 대화는 이렇게 흘러가요</b> 대화창이 열리면 먼저 <b>그분의 얼굴 사진 1장</b>이 뜨고, 이어서 질문이 하나 나옵니다. 질문 아래 <b>①②③④ 보기</b> 중 마음에 가까운 번호만 입력하면 됩니다. 보기에 내 마음이 없으면 내 말로 답해도 됩니다.</div>
   <p class="lead" style="margin-top:-.3em;color:var(--gray);font-size:.95rem;">아래에서 고른 뒤 <b>💬 복사 후 Gemini 열기</b>를 누르면, 프롬프트가 복사되고 Gemini가 새 창으로 열립니다. 입력창에 붙여넣기(Ctrl+V)만 하면 대화가 시작됩니다.</p>
   <div class="builder" data-b="thinker"></div>
 
   <div class="nextstep">
-    <span class="ns-t"><b>위에서 적은 ‘앱의 씨앗’과 ‘앱 이름’</b>은 〈2 · 바이브 코딩〉의 빈칸에 자동으로 채워집니다. 그 씨앗을 <span class="hl-g">작동하는 앱</span>으로 키워 봅니다.</span>
+    <span class="ns-t"><b>다음으로 가기 전에 확인해 주세요.</b> 위쪽 <a href="#seedcheck"><b>✅ 저장 확인</b> 칸</a>에 <b>🌱 앱의 씨앗</b>과 <b>🏷️ 앱 이름</b>이 적혀 있나요? 적혀 있다면 〈2 · 바이브 코딩〉 빈칸에 자동으로 채워지고, 그 씨앗을 <span class="hl-g">작동하는 앱</span>으로 키워 봅니다.</span>
   </div>
   <div class="foot">코딩 몰라도 만든다, 교실 앱 워크숍 · 1 · 여는 성찰</div>
 </div>
@@ -145,10 +167,135 @@
   document.addEventListener('DOMContentLoaded',paint); paint();
 })();
 </script>
-<script src="app.js?v=20261217a"></script>
-<script src="builder-engine.js?v=20261217a"></script>
-<script src="builders.js?v=20261217a"></script>
-<script src="builders-v2.js?v=20261217a"></script>
+
+<script>
+/* 저장 확인 카드: 씨앗·앱 이름을 눈으로 확인하고, 비어 있으면 직접 적기 */
+(function(){
+  var K='reflect_journal', seed=document.getElementById('scSeed'), nm=document.getElementById('scName'), st=document.getElementById('scSt');
+  if(!seed||!nm) return;
+  function get(){ try{ return JSON.parse(localStorage.getItem(K)||'{}'); }catch(e){ return {}; } }
+  function put(o){ var p=get(); p.ask=o.ask!=null?o.ask:(p.ask||''); p.appname=o.appname!=null?o.appname:(p.appname||''); p.give=p.give||''; p.keep=p.keep||''; try{ localStorage.setItem(K,JSON.stringify(p)); }catch(e){} }
+  function status(){
+    var a=seed.value.trim(), b=nm.value.trim();
+    if(a&&b){ st.className='sc-st ok'; st.textContent='✅ 씨앗과 앱 이름이 준비됐어요. 다음 단계에서 자동으로 채워집니다.'; }
+    else if(a||b){ st.className='sc-st no'; st.textContent='⚠ '+(a?'앱 이름':'앱의 씨앗')+'만 더 적으면 준비 끝!'; }
+    else { st.className='sc-st no'; st.textContent='⚠ 아직 비어 있어요. 위 폼의 ②·③번을 적고 [저장]을 누르거나, 여기에 직접 적어 주세요.'; }
+  }
+  function refresh(){
+    var j=get();
+    if(document.activeElement!==seed && (j.ask||'')!==seed.value) seed.value=j.ask||'';
+    if(document.activeElement!==nm && (j.appname||'')!==nm.value) nm.value=j.appname||'';
+    status();
+  }
+  seed.addEventListener('input',function(){ put({ask:seed.value}); status(); });
+  nm.addEventListener('input',function(){ put({appname:nm.value}); status(); });
+  window.__scRefresh=refresh; refresh();
+  window.addEventListener('storage',refresh);
+})();
+</script>
+<script>
+/* 동반자 성향 테스트 (재미로 보는 가벼운 테스트 · 결과는 저장하지 않음) */
+(function(){
+  var host=document.getElementById('ptest'); if(!host) return;
+  var P={
+    '권정생':{em:'🌼',type:'곁을 지키는 돌봄형',c1:'#f6d77a',c2:'#f1a65b',why:'느리고 서툰 아이, 뒤처진 아이가 먼저 눈에 밟히는 선생님입니다. 하찮아 보이는 것에서도 쓸모를 찾아 주었던 권정생과 이야기하면, AI 시대에도 놓치지 말아야 할 아이가 또렷해집니다.'},
+    '이오덕':{em:'✏️',type:'아이의 삶을 읽는 관찰형',c1:'#bfe3c9',c2:'#7cc39a',why:'아이의 말과 글, 삶의 결을 지키고 싶은 선생님입니다. 아이들에게 배워야 한다고 했던 이오덕과 이야기하면, 매끄러운 AI 글 앞에서 아이 자신의 목소리를 지킬 방법이 보입니다.'},
+    '김용택':{em:'🌊',type:'하루를 살아 내는 일상형',c1:'#bcd9ee',c2:'#7fb0d6',why:'특별한 방법보다 아이들과 보내는 하루하루를 믿는 선생님입니다. 산골 학교에서 평생 아이들과 산 김용택과 이야기하면, 기술이 바뀌어도 끝까지 남는 것이 무엇인지 차분히 떠오릅니다.'},
+    '페이페이 리':{em:'🔍',type:'사람을 먼저 보는 윤리형',c1:'#e3d4f1',c2:'#b69ad6',why:'AI를 어떻게 쓸지보다 사람이 어떻게 지켜질지를 먼저 묻는 선생님입니다. 인간 중심 AI를 강조해 온 페이페이 리와 이야기하면, 교실에서 지켜야 할 기준이 구체적인 장면으로 그려집니다.'},
+    '제프리 힌턴':{em:'🧠',type:'위험을 먼저 살피는 신중형',c1:'#f6c9c4',c2:'#e58f86',why:'편리함 뒤의 위험과 아이들의 생각 습관을 먼저 살피는 선생님입니다. AI의 위험을 알려 온 제프리 힌턴과 이야기하면, 어디까지 써 보고 무엇을 경계할지 선이 분명해집니다.'},
+    '앤드루 응':{em:'🎓',type:'한 걸음 먼저 떼는 시작형',c1:'#f7e1b5',c2:'#eebd6a',why:'막막하지만 일단 해 보고 싶은 선생님입니다. 누구나 AI를 배울 수 있어야 한다고 말해 온 앤드루 응과 이야기하면, 오늘 당장 해 볼 첫걸음이 가벼워집니다.'},
+    '살 칸':{em:'🍎',type:'시간을 아이에게 돌려주는 설계형',c1:'#cfe8d6',c2:'#8fcaa3',why:'바쁜 하루 속에서 아이 한 명 한 명에게 닿을 시간을 만들고 싶은 선생님입니다. AI 튜터로 교사를 돕는 길을 찾아 온 살 칸과 이야기하면, 아낀 시간을 어디에 쓸지 선명해집니다.'}
+  };
+  var NAMES=['권정생','이오덕','김용택','페이페이 리','제프리 힌턴','앤드루 응','살 칸'];
+  var Q=[
+   ['요즘 교실에서 가장 마음에 걸리는 장면은 무엇인가요?',[
+     ['발표나 활동에서 늘 뒤처지고 위축된 아이',{'권정생':2}],
+     ['AI가 쓴 듯 매끄럽지만 아이 목소리가 없는 글',{'이오덕':2,'제프리 힌턴':1}],
+     ['쫓기는 하루, 아이들과 눈 맞출 틈이 없는 나',{'김용택':2,'살 칸':2}],
+     ['새 AI 도구는 쏟아지는데 어디서 시작할지 막막함',{'앤드루 응':2,'페이페이 리':1}]]],
+   ['AI에 대한 지금의 마음에 가장 가까운 것은?',[
+     ['편리하지만 아이들이 생각을 안 하게 될까 걱정돼요',{'제프리 힌턴':2,'이오덕':1}],
+     ['기대 반 두려움 반, 아직 잘 모르겠어요',{'앤드루 응':2,'김용택':1}],
+     ['사람을 위해 쓰이면 좋겠는데, 어떻게 지킬지 궁금해요',{'페이페이 리':2,'권정생':1}],
+     ['잘 쓰면 시간을 벌어 아이들에게 돌려줄 수 있을 것 같아요',{'살 칸':2,'앤드루 응':1}]]],
+   ['지칠 때 나에게 힘이 되는 말은?',[
+     ['"느려도 괜찮아, 쓸모없는 건 하나도 없어"',{'권정생':2}],
+     ['"아이들에게서 배우면 돼"',{'이오덕':2,'김용택':1}],
+     ['"특별한 건 없어, 하루하루가 곧 수업이야"',{'김용택':2}],
+     ['"미리 살피고 준비하면 길이 보여"',{'제프리 힌턴':2,'페이페이 리':1,'앤드루 응':1}]]],
+   ['내 수업에서 가장 중요하게 여기는 것은?',[
+     ['한 명도 놓치지 않는 것',{'권정생':2}],
+     ['아이 자신의 말과 글',{'이오덕':2}],
+     ['안전하고 바른 사용 습관',{'제프리 힌턴':2,'페이페이 리':2}],
+     ['아이마다 속도에 맞춘 도움',{'살 칸':2,'앤드루 응':1}]]],
+   ['오늘 연수에서 가장 얻고 싶은 것은?',[
+     ['흔들릴 때 붙잡을 교육의 중심',{'김용택':1,'이오덕':1,'권정생':1}],
+     ['내일 교실에서 바로 쓸 도구',{'앤드루 응':2,'살 칸':1}],
+     ['AI 시대 교사의 역할에 대한 큰 그림',{'페이페이 리':2,'제프리 힌턴':1}],
+     ['다시 힘을 내는 따뜻한 위로',{'권정생':1,'김용택':2}]]],
+   ['어떤 방식의 대화가 가장 편한가요?',[
+     ['따뜻한 이야기와 비유로',{'권정생':1,'김용택':1}],
+     ['아이들 사례와 삶의 장면으로',{'이오덕':2}],
+     ['근거와 논리로 차분하게',{'제프리 힌턴':1,'페이페이 리':2}],
+     ['해 볼 수 있는 구체적인 행동 제안으로',{'앤드루 응':1,'살 칸':2}]]]
+  ];
+  var ans, step;
+  function score(){
+    var s={}; NAMES.forEach(function(n){ s[n]=0; });
+    ans.forEach(function(a,i){ var w=Q[i][1][a][1]; for(var k in w) s[k]+=w[k]; });
+    var off=ans.reduce(function(x,y){ return x+y; },0)%NAMES.length;
+    return NAMES.slice().sort(function(a,b){ return s[b]-s[a] || ((NAMES.indexOf(a)+off)%NAMES.length)-((NAMES.indexOf(b)+off)%NAMES.length); });
+  }
+  window.__ptScore=function(a){ ans=a; return score(); };
+  function intro(){
+    host.innerHTML='<div class="pt-k">1분 성향 테스트</div><div class="pt-t">나에게 맞는 동반자는 누구일까?</div>'+
+      '<p class="pt-s">요즘의 고민과 내 성향을 여섯 문항으로 가볍게 살펴보고, 어울리는 동반자를 추천해 드립니다. 정답은 없고, 결과는 저장되지 않습니다.</p>'+
+      '<button type="button" class="pt-start" data-act="start">✨ 테스트 시작하기</button>';
+  }
+  function ask(){
+    var q=Q[step];
+    host.innerHTML='<div class="pt-k">'+(step+1)+' / '+Q.length+'</div><div class="pt-bar"><i style="width:'+(step/Q.length*100)+'%"></i></div>'+
+      '<p class="pt-q">'+q[0]+'</p>'+
+      q[1].map(function(o,i){ return '<button type="button" class="pt-o" data-act="pick" data-i="'+i+'"><b>'+'①②③④'.charAt(i)+'</b>'+o[0]+'</button>'; }).join('')+
+      (step>0?'<button type="button" class="pt-back" data-act="back">← 이전 문항</button>':'');
+    setTimeout(function(){ var b=host.querySelector('.pt-bar i'); if(b) b.style.width=((step+1)/Q.length*100)+'%'; },20);
+  }
+  function result(){
+    var r=score(), a=r[0], b=r[1], p=P[a], pb=P[b];
+    host.innerHTML='<div class="pt-k">나와 맞는 동반자</div>'+
+      '<div class="pt-res"><div class="pt-em" style="--c1:'+p.c1+';--c2:'+p.c2+'">'+p.em+'</div><div>'+
+      '<div class="pt-nm">'+a+'<small>'+p.em+' '+p.type+'</small></div>'+
+      '<p class="pt-why">'+p.why+'</p>'+
+      '<p class="pt-sub">함께 만나 보면 좋은 분: <b>'+b+'</b> ('+pb.type+')</p>'+
+      '<div class="pt-btns"><button type="button" class="main" data-act="go" data-n="'+a+'">💬 '+a+'님과 대화 시작하기</button>'+
+      '<button type="button" data-act="see" data-n="'+b+'">'+b+'님 카드 보기</button>'+
+      '<button type="button" data-act="start">↺ 다시 해 보기</button></div></div></div>'+
+      '<p class="pt-note">재미로 보는 가벼운 테스트이며, 성격이나 능력을 진단하지 않습니다. 끌리는 분이 따로 있다면 그분을 만나셔도 좋습니다.</p>';
+  }
+  function card(n){ return document.querySelector('.comp[data-name="'+n+'"]'); }
+  function show(n){
+    var el=card(n); if(!el) return null;
+    el.scrollIntoView({behavior:'smooth',block:'center'});
+    document.querySelectorAll('.comp.pop').forEach(function(x){ x.classList.remove('pop'); });
+    el.classList.add('pop'); setTimeout(function(){ el.classList.remove('pop'); },2400);
+    return el;
+  }
+  host.addEventListener('click',function(e){
+    var t=e.target.closest('[data-act]'); if(!t) return;
+    var act=t.getAttribute('data-act');
+    if(act==='start'){ ans=[]; step=0; ask(); }
+    else if(act==='pick'){ ans[step]=+t.getAttribute('data-i'); step++; if(step>=Q.length) result(); else ask(); }
+    else if(act==='back'){ step=Math.max(0,step-1); ask(); }
+    else if(act==='see'){ show(t.getAttribute('data-n')); }
+    else if(act==='go'){ var el=card(t.getAttribute('data-n')); if(el){ var tk=el.querySelector('.talk'); if(tk) tk.click(); } }
+  });
+  intro();
+})();
+</script>
+<script src="app.js?v=20261218a"></script>
+<script src="builder-engine.js?v=20261218a"></script>
+<script src="builders.js?v=20261218a"></script>
+<script src="builders-v2.js?v=20261218a"></script>
 <script>
 (function(){
   // ▼ 구글 Apps Script 웹앱을 배포한 뒤 발급되는 /exec 주소를 여기에 붙여넣으세요.
@@ -159,7 +306,9 @@
   var mount = document.getElementById('reflect-embed');
 
   function syncDown(o){
-    try{ localStorage.setItem(K, JSON.stringify({give:o.give||'', keep:o.keep||'', ask:o.ask||'', appname:o.appname||''})); }catch(e){}
+    var p={}; try{ p=JSON.parse(localStorage.getItem(K)||'{}'); }catch(e){}
+    try{ localStorage.setItem(K, JSON.stringify({give:o.give||p.give||'', keep:o.keep||p.keep||'', ask:o.ask||p.ask||'', appname:o.appname||p.appname||''})); }catch(e){}
+    if(window.__scRefresh) setTimeout(window.__scRefresh,150);
   }
 
   if (REFLECT_APP_URL) {
