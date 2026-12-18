@@ -3,42 +3,70 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2-3 · 다듬기</title>
-<link rel="stylesheet" href="style.css?v=20261218a">
+<title>2-3 · 첫인상과 다듬기</title>
+<link rel="stylesheet" href="style.css?v=20261218b">
 </head>
 <body>
 <div class="wrap">
   <div class="mod-head"><span class="pill">2 · 바이브 코딩</span><span class="pill">약 60분</span></div>
-  <nav class="sub" aria-label="바이브 코딩 단계"><a href="module5.html?v=20261218a"><b>2-1</b> 길 이해</a><a href="module5b.html?v=20261218a"><b>2-2</b> 앱 만들기</a><a href="module5c.html?v=20261218a" class="on"><b>2-3</b> 다듬기</a><a href="module5d.html?v=20261218a"><b>2-4</b> 시트 연결 · 파일 2개</a><a href="module5e.html?v=20261218a"><b>2-5</b> 도전 · 파일 3개 ★</a></nav>
-  <h1>써 보고 고치기, 첫인상 다듬기</h1>
-  <p class="lead">첫 버전은 마음에 안 드는 것이 정상입니다. <b>눌러 본 사람이 막힌 곳</b>을 골라 고치고, 처음 여는 사람에게 건넬 <b>첫 화면 문구</b>를 다듬습니다.</p>
+  <nav class="sub" aria-label="바이브 코딩 단계"><a href="module5.html?v=20261218b"><b>2-1</b> 길 이해</a><a href="module5b.html?v=20261218b"><b>2-2</b> 앱 만들기</a><a href="module5c.html?v=20261218b" class="on"><b>2-3</b> 첫인상 · 다듬기</a><a href="module5d.html?v=20261218b"><b>2-4</b> 시트 연결 · 파일 2개</a><a href="module5e.html?v=20261218b"><b>2-5</b> 도전 · 파일 3개 ★</a></nav>
+  <h1>내 앱의 첫인상 남기기</h1>
+  <p class="lead">만든 앱을 열어 <b>처음 만난 느낌</b>부터 한 줄 남겨 봅니다. 고치고 싶은 곳이 있을 때만 아래 <b>고치기</b>를 열면 돼요. 안 열어도 괜찮습니다.</p>
 
-  <h2>① 써 보고 고치기</h2>
-  <div class="loop"><span>만든다</span><i>→</i><span>눌러 본다</span><i>→</i><span>막힌 곳을 고른다</span><i class="back">↻ 반복</i></div>
-  <div class="builder" data-b="refine"></div>
-
-  <h2>② 소개 화면 — 앱의 첫인상</h2>
-  <p class="lead">처음 여는 사람에게 앱이 먼저 인사합니다. 널리 쓰이는 협업 보드 앱 <b>개들렛(Gadlet)</b>도 이 순서예요.</p>
-  <div class="grid c3">
-    <div class="card"><h3>1 앱 소개</h3><p style="margin:.2em 0;color:var(--gray);font-size:.95rem;">누구를 위한 무슨 앱인지, 두세 문장.</p></div>
-    <div class="card"><h3>2 주요 기능</h3><p style="margin:.2em 0;color:var(--gray);font-size:.95rem;">할 수 있는 일 3~4가지를 카드로.</p></div>
-    <div class="card"><h3>3 시작 가이드</h3><p style="margin:.2em 0;color:var(--gray);font-size:.95rem;">처음 쓰는 순서 3단계와 [시작하기].</p></div>
+  <h2>① 앱의 첫인상</h2>
+  <style>
+    .fi{background:#fff;border:1px solid var(--line-l);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);margin:12px 0;}
+    .fi .mood{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 12px;} .fi .mood button{font:inherit;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;cursor:pointer;font-size:.98rem;} .fi .mood button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700;}
+    .fi label{display:block;font-weight:700;margin:10px 0 4px;font-size:.95rem;} .fi input{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;font:inherit;}
+    .fi .fb{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--blue-l);line-height:1.65;} details.opt{background:#fff;border:1.5px dashed var(--line);border-radius:18px;padding:6px 18px;margin:12px 0;} details.opt>summary{cursor:pointer;font-weight:800;padding:10px 0;list-style:none;} details.opt>summary::-webkit-details-marker{display:none;} details.opt>summary:after{content:"  ▾";color:var(--gray);} details.opt[open]>summary:after{content:"  ▴";}
+  </style>
+  <div class="fi" id="fi">
+    <b>내가 만든 앱을 처음 열었을 때, 어떤 느낌이었나요?</b>
+    <div class="mood" id="mood"><button data-v="😍">😍 마음에 들어요</button><button data-v="🙂">🙂 괜찮아요</button><button data-v="🤔">🤔 아쉬운 곳이 있어요</button></div>
+    <label for="fi1">① 한눈에 보이는 것은? (앱이 뭘 하는지 알겠나요?)</label><input id="fi1" placeholder="예: 질문을 적는 칸이 바로 보여서 좋았다">
+    <label for="fi2">② 가장 마음에 든 곳 한 가지</label><input id="fi2" placeholder="예: 색이 편안하다">
+    <div class="fb" id="fb" hidden></div>
   </div>
-  <p class="lead" style="margin-top:18px;">코드 전에, <b>첫 화면에서 건넬 말</b>부터 만들어 봅니다.</p>
-  <div class="builder" data-b="introcopy"></div>
-  <div class="tip"><b>확인</b> 아이들 말투로 소리 내어 읽어 보세요. 어색한 문장은 말투만 바꿔 다시 받으세요.</div>
+  <script>
+  (function(){
+    var K='first_impression',$=function(i){return document.getElementById(i);},st={};
+    try{st=JSON.parse(localStorage.getItem(K)||'{}');}catch(e){}
+    function save(){try{localStorage.setItem(K,JSON.stringify(st));}catch(e){}}
+    function show(){
+      [].forEach.call(document.querySelectorAll('#mood button'),function(b){b.classList.toggle('on',b.dataset.v===st.m);});
+      var fb=$('fb'); if(!st.m){fb.hidden=true;return;} fb.hidden=false;
+      if(st.m==='🤔'){ fb.innerHTML='<b>아쉬운 곳이 보였군요.</b> 바로 아래 <b>② 고치기</b>를 열어 한두 가지만 골라 보세요.'; var d=$('fixbox'); if(d) d.open=true; }
+      else fb.innerHTML=(st.m==='😍'?'<b>좋아요!</b> ':'<b>충분히 괜찮아요.</b> ')+'고치지 않고 바로 시트 연결로 넘어가도 됩니다. 나중에 아이들이 쓰다가 막히는 곳이 생기면 그때 고쳐도 늦지 않아요.';
+    }
+    [].forEach.call(document.querySelectorAll('#mood button'),function(b){b.addEventListener('click',function(){st.m=b.dataset.v;save();show();});});
+    ['fi1','fi2'].forEach(function(id){var e=$(id);e.value=st[id]||'';e.addEventListener('input',function(){st[id]=e.value;save();});});
+    show();
+  })();
+  </script>
+
+  <h2>② 고치기 <span style="font-size:.8em;color:var(--gray);font-weight:600;">· 원하는 분만</span></h2>
+  <details class="opt" id="fixbox"><summary>✏️ 고치고 싶은 곳이 있다면 열어 보세요</summary>
+    <p class="lead" style="margin-top:4px;">눌러 보고, 막힌 곳 <b>한두 가지만</b> 골라 고치면 충분합니다.</p>
+    <div class="builder" data-b="refine"></div>
+  </details>
+
+  <h2>③ 첫 화면 문구 <span style="font-size:.8em;color:var(--gray);font-weight:600;">· 원하는 분만</span></h2>
+  <details class="opt"><summary>💬 처음 여는 사람에게 건넬 인사말도 다듬어 볼까요?</summary>
+    <p class="lead" style="margin-top:4px;">앱 소개 → 주요 기능 → 시작 순서로 두세 줄이면 충분해요. 소리 내어 읽어 보고 아이들 말투에 맞게 고치세요.</p>
+    <div class="builder" data-b="introcopy"></div>
+  </details>
 
   <h2>이제 길을 고르세요</h2>
   <div class="grid c3">
     <div class="card"><h3>📓 혼자 쓰는 앱</h3><p style="margin:.2em 0;color:var(--gray);font-size:.95rem;">여기서 끝! 마음에 들면 Canvas의 공유 기능으로 링크를 나눠요.</p></div>
-    <div class="card"><h3>📒 파일 2개 길</h3><p style="margin:.2em 0;color:var(--gray);font-size:.95rem;">시트만 쓰는 6가지 주제. <b>처음이라면 여기로.</b></p><p style="margin:.6em 0 0;"><a class="btn" href="module5d.html?v=20261218a">2-4로 ▶</a></p></div>
-    <div class="card"><h3>🔑 파일 3개 길 ★</h3><p style="margin:.2em 0;color:var(--gray);font-size:.95rem;">드라이브·캘린더·메일·문서·AI를 쓰는 5가지 주제.</p><p style="margin:.6em 0 0;"><a class="btn ghost" href="module5e.html?v=20261218a">2-5로 ▶</a></p></div>
+    <div class="card"><h3>📒 파일 2개 길</h3><p style="margin:.2em 0;color:var(--gray);font-size:.95rem;">시트만 쓰는 6가지 주제. <b>처음이라면 여기로.</b></p><p style="margin:.6em 0 0;"><a class="btn" href="module5d.html?v=20261218b">2-4로 ▶</a></p></div>
+    <div class="card"><h3>🔐 파일 3개 길 ★</h3><p style="margin:.2em 0;color:var(--gray);font-size:.95rem;">드라이브·캘린더·메일·문서·AI를 쓰는 5가지 주제.</p><p style="margin:.6em 0 0;"><a class="btn ghost" href="module5e.html?v=20261218b">2-5로 ▶</a></p></div>
   </div>
-  <div class="pager"><a class="btn ghost" href="module5b.html?v=20261218a">◀ 2-2 앱 만들기</a><a class="btn" href="module5d.html?v=20261218a">다음 ▶ 2-4 시트 연결 · 파일 2개</a></div>
+  <div class="pager"><a class="btn ghost" href="module5b.html?v=20261218b">◀ 2-2 앱 만들기</a><a class="btn" href="module5d.html?v=20261218b">다음 ▶ 2-4 시트 연결 · 파일 2개</a></div>
   <div class="foot">코딩 몰라도 만든다, 교실 앱 워크숍 · 2 · 바이브 코딩</div>
 </div>
-<script src="app.js?v=20261218a"></script>
-<script src="builder-engine.js?v=20261218a"></script>
-<script src="builders-v3.js?v=20261218a"></script>
+<script src="app.js?v=20261218b"></script>
+<script src="builder-engine.js?v=20261218b"></script>
+<script src="builders-v3.js?v=20261218b"></script>
 </body>
 </html>

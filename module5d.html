@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>2-4 · 시트 연결 · 파일 2개</title>
-<link rel="stylesheet" href="style.css?v=20261218a">
+<link rel="stylesheet" href="style.css?v=20261218b">
 </head>
 <body>
 <div class="wrap">
   <div class="mod-head"><span class="pill">2 · 바이브 코딩</span><span class="pill">약 60분</span></div>
-  <nav class="sub" aria-label="바이브 코딩 단계"><a href="module5.html?v=20261218a"><b>2-1</b> 길 이해</a><a href="module5b.html?v=20261218a"><b>2-2</b> 앱 만들기</a><a href="module5c.html?v=20261218a"><b>2-3</b> 다듬기</a><a href="module5d.html?v=20261218a" class="on"><b>2-4</b> 시트 연결 · 파일 2개</a><a href="module5e.html?v=20261218a"><b>2-5</b> 도전 · 파일 3개 ★</a></nav>
+  <nav class="sub" aria-label="바이브 코딩 단계"><a href="module5.html?v=20261218b"><b>2-1</b> 길 이해</a><a href="module5b.html?v=20261218b"><b>2-2</b> 앱 만들기</a><a href="module5c.html?v=20261218b"><b>2-3</b> 첫인상 · 다듬기</a><a href="module5d.html?v=20261218b" class="on"><b>2-4</b> 시트 연결 · 파일 2개</a><a href="module5e.html?v=20261218b"><b>2-5</b> 도전 · 파일 3개 ★</a></nav>
   <h1>시트 연결 ㉠ — 파일 2개면 충분해요</h1>
-  <p class="lead">대부분의 주제는 <b>Code.gs</b>와 <b>index.html</b> 두 파일이면 됩니다. 출입증(appsscript.json)는 <b>건드리지 않아요.</b> 아래에서 주제를 고르면 두 파일을 한 번에 요청하는 프롬프트가 완성됩니다.</p>
+  <p class="lead">대부분의 주제는 <b>Code.gs</b>와 <b>index.html</b> 두 파일이면 됩니다. 권한 설정(appsscript.json)은 <b>건드리지 않아요.</b> 아래에서 주제를 고르면 두 파일을 한 번에 요청하는 프롬프트가 완성됩니다.</p>
   <h2>① 두 파일은 이렇게 일합니다</h2>
-  <p class="lead">교실 앞 <b>접수 창구</b>를 떠올려 보세요. 학생이 창구에 내면, <b>담당자</b>가 <b>공용 장부</b>에 적고, 결과를 창구에 붙여 줍니다. 파일 두 개와 시트가 각자 이 역할을 맡아요.</p>
+  <p class="lead">학생이 생각을 보내면, <b>처리 파일(Code.gs)</b>이 <b>기록 시트</b>에 적고, 결과를 <b>화면</b>에 보여 줍니다. 파일 두 개와 시트가 각자 이 역할을 맡아요.</p>
   <style>
     .fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin:18px 0 8px;}
     .fl .f{background:#fff;border:1.5px solid var(--line-l);border-radius:18px;padding:18px 18px 16px;box-shadow:var(--shadow);transition:.25s;position:relative;}
@@ -37,18 +37,18 @@
     @media(max-width:720px){.one3{grid-template-columns:1fr;}}
   </style>
   <div class="fl" id="fl">
-    <div class="f" data-i="html"><div class="em">🪟</div><h3>접수 창구 화면</h3><code>index.html</code><p>학생이 <b>보고, 쓰고, 누르는</b> 화면. 버튼·글씨·색을 정해요.</p><div class="where">📍 Apps Script에서 <b>＋ → HTML</b>, 이름은 <b>index</b></div><div class="miss">없으면 → 보여 줄 화면이 없어요.</div></div>
-    <div class="f" data-i="gs"><div class="em">🧑‍💼</div><h3>접수 담당자</h3><code>Code.gs</code><p>받은 내용을 <b>장부에 적고</b> 다시 읽어 와요. 규칙(중복 막기 등)도 여기서 지켜요.</p><div class="where">📍 처음부터 있는 <b>Code.gs</b> 칸에 붙여넣기</div><div class="miss">없으면 → 눌러도 저장이 안 돼요.</div></div>
-    <div class="f" data-i="sheet"><div class="em">📒</div><h3>공용 장부</h3><code>구글 시트</code><p>모두의 기록이 <b>한 줄씩 쌓이는</b> 곳. 선생님이 직접 고쳐도 돼요.</p><div class="where">📍 시트에서 <b>확장 프로그램 → Apps Script</b>로 열면 자동 연결</div><div class="miss">없으면 → 기록을 둘 곳이 없어요.</div></div>
+    <div class="f" data-i="html"><div class="em">🖥</div><h3>화면 파일</h3><code>index.html</code><p>학생이 <b>보고, 쓰고, 누르는</b> 화면. 버튼·글씨·색을 정해요.</p><div class="where">📍 Apps Script에서 <b>＋ → HTML</b>, 이름은 <b>index</b></div><div class="miss">없으면 → 보여 줄 화면이 없어요.</div></div>
+    <div class="f" data-i="gs"><div class="em">⚙️</div><h3>처리 파일</h3><code>Code.gs</code><p>받은 내용을 <b>시트에 적고</b> 다시 읽어 와요. 규칙(중복 막기 등)도 여기서 지켜요.</p><div class="where">📍 처음부터 있는 <b>Code.gs</b> 칸에 붙여넣기</div><div class="miss">없으면 → 눌러도 저장이 안 돼요.</div></div>
+    <div class="f" data-i="sheet"><div class="em">📒</div><h3>기록 시트</h3><code>구글 시트</code><p>모두의 기록이 <b>한 줄씩 쌓이는</b> 곳. 선생님이 직접 고쳐도 돼요.</p><div class="where">📍 시트에서 <b>확장 프로그램 → Apps Script</b>로 열면 자동 연결</div><div class="miss">없으면 → 기록을 둘 곳이 없어요.</div></div>
   </div>
   <div class="one3"><div><b>index.html</b>보이는 것</div><div><b>Code.gs</b>일하는 것</div><div><b>구글 시트</b>남는 것</div></div>
   <div class="stp" id="stp">
-    <div class="bar"><button class="on" data-s="0">① 학생이 [저장]을 누름</button><button data-s="1">② 담당자가 장부에 적음</button><button data-s="2">③ 결과가 창구 화면에 보임</button></div>
+    <div class="bar"><button class="on" data-s="0">① 학생이 [저장]을 누름</button><button data-s="1">② 처리 파일이 시트에 적음</button><button data-s="2">③ 결과가 화면에 보임</button></div>
     <div class="say" id="say"></div>
   </div>
   <script>
   (function(){
-    var T=[['html','<b>접수 창구 화면(index.html)</b>에서 학생이 색을 고르고 [저장]을 누릅니다. 창구 화면은 <b>보여 주고 받기만</b> 해요.'],['gs sheet','<b>접수 담당자(Code.gs)</b>가 받은 내용을 <b>공용 장부(구글 시트)</b>에 한 줄로 적습니다.'],['html sheet','담당자가 장부에서 읽어 온 결과가 <b>창구 화면</b>에 걸려요. 친구들 화면에도 몇 초 안에 보입니다.']];
+    var T=[['html','<b>화면 파일(index.html)</b>에서 학생이 색을 고르고 [저장]을 누릅니다. 화면은 <b>보여 주고 받기만</b> 해요.'],['gs sheet','<b>처리 파일(Code.gs)</b>이 받은 내용을 <b>기록 시트(구글 시트)</b>에 한 줄로 적습니다.'],['html sheet','처리 파일이 시트에서 읽어 온 결과가 <b>화면</b>에 걸려요. 친구들 화면에도 몇 초 안에 보입니다.']];
     var say=document.getElementById('say'),cards=[].slice.call(document.querySelectorAll('#fl .f')),btns=[].slice.call(document.querySelectorAll('#stp .bar button'));
     function go(n){btns.forEach(function(b,i){b.classList.toggle('on',i===n);});cards.forEach(function(c){c.classList.toggle('on',T[n][0].indexOf(c.dataset.i)>=0);});say.innerHTML=T[n][1];}
     btns.forEach(function(b,i){b.addEventListener('click',function(){go(i);});}); go(0);
@@ -77,11 +77,11 @@
   <div class="after"><span class="ak">아이들에게 주기 전에</span>
     <ul><li>내가 먼저 <b>학생처럼</b> 끝까지 써 보았는가?</li><li>누가 <b>막힌 곳</b>을 찾아 주었고, 반영했는가?</li><li>엉뚱한 입력과 개인정보 입력은 어떻게 되는가?</li></ul>
   </div>
-  <div class="pager"><a class="btn ghost" href="module5c.html?v=20261218a">◀ 2-3 다듬기</a><a class="btn" href="module5e.html?v=20261218a">도전 ▶ 2-5 열쇠를 더하는 앱 ★</a></div>
+  <div class="pager"><a class="btn ghost" href="module5c.html?v=20261218b">◀ 2-3 첫인상 · 다듬기</a><a class="btn" href="module5e.html?v=20261218b">도전 ▶ 2-5 권한을 더하는 앱 ★</a></div>
   <div class="foot">코딩 몰라도 만든다, 교실 앱 워크숍 · 2 · 바이브 코딩</div>
 </div>
-<script src="app.js?v=20261218a"></script>
-<script src="builder-engine.js?v=20261218a"></script>
-<script src="builders-v3.js?v=20261218a"></script>
+<script src="app.js?v=20261218b"></script>
+<script src="builder-engine.js?v=20261218b"></script>
+<script src="builders-v3.js?v=20261218b"></script>
 </body>
 </html>

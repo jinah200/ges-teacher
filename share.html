@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3 · 웹앱 나눔터</title>
+<link rel="stylesheet" href="style.css?v=20261218b">
+<style>
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0;}
+  .three div{background:#fff;border:1px solid var(--line-l);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);} .three b{display:block;color:var(--blue-d);margin-bottom:.2em;} .three p{margin:0;color:var(--gray);font-size:.92rem;line-height:1.6;}
+  .embed{border:1px solid #e7ddcf;border-radius:14px;background:#fbf7ef;overflow:hidden;margin:10px 0;} .embed iframe{display:block;width:100%;height:1100px;border:0;}
+  .guide{background:#fff8e6;border:1px solid #f0dca8;border-radius:16px;padding:14px 18px;margin:14px 0;} .guide ul{margin:.4em 0 0 1.1em;padding:0;} .guide li{margin:.3em 0;line-height:1.7;font-size:.95rem;}
+  .chk{background:#fff;border:1px solid var(--line-l);border-radius:16px;padding:12px 18px;box-shadow:var(--shadow);margin:10px 0;}
+  .chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);line-height:1.6;font-size:.95rem;cursor:pointer;} .chk label:last-of-type{border-bottom:0;} .chk input{margin-top:.35em;width:18px;height:18px;flex:0 0 auto;}
+  .chk label.ok span{color:var(--gray);text-decoration:line-through;} .chk .prog{font-size:.88rem;color:var(--blue-d);font-weight:700;margin-top:6px;}
+  .brk{background:linear-gradient(160deg,#f1f7ee,#e9f0e4);border:1px solid #cfe0c8;border-radius:20px;padding:22px 22px 20px;margin:26px 0 10px;text-align:center;}
+  .brk h2{margin:.1em 0 .2em;} .brk .tm{font-size:2.6rem;font-weight:800;color:#3d5a3a;letter-spacing:.04em;margin:.2em 0;font-variant-numeric:tabular-nums;} .brk .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px;} .brk button,.brk a.bt{font:inherit;font-weight:700;border:1.5px solid #8fae88;background:#fff;color:#3d5a3a;border-radius:999px;padding:9px 18px;cursor:pointer;text-decoration:none;} .brk a.main{background:#5c7f55;border-color:#5c7f55;color:#fff;}
+  @media(max-width:720px){.three{grid-template-columns:1fr;}.embed iframe{height:900px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mod-head"><span class="pill">3 · 웹앱 나눔터</span><span class="pill">약 30분 · 쉬는 시간 포함</span></div>
+  <h1>웹앱 나눔터</h1>
+  <p class="lead">방금 바이브 코딩으로 만든 웹앱을 여기에 나눕니다. 다른 선생님의 앱을 <b>학생이 된 마음으로 눌러 보고</b>, 한마디를 남겨 주세요. 서로의 앱이 가장 좋은 연수 자료가 됩니다.</p>
+  <div class="three">
+    <div><b>① 내 앱 올리기</b><p>앱 이름, 링크(<code>/exec</code>로 끝나는 주소), 한 줄 소개를 적어요.</p></div>
+    <div><b>② 둘러보고 눌러 보기</b><p>다른 선생님의 앱 링크를 열어 학생처럼 써 봐요.</p></div>
+    <div><b>③ 한마디 남기기</b><p>공감을 누르고, 응원이나 궁금한 점을 댓글로 남겨요.</p></div>
+  </div>
+  <div class="note"><b>별명으로 참여해요.</b> 실명과 학교 이름은 쓰지 않습니다. 링크는 학생에게 줄 수 있도록 <b>접근 권한을 ‘모든 사용자’</b>로 배포한 주소여야 열려요.</div>
+
+  <h2>나눔터</h2>
+  <div class="embed" id="share-embed"></div>
+  <p style="font-size:.88rem;color:var(--gray);margin:4px 0 0;">창이 비어 있거나 불러오지 못하면 <a href="https://docs.google.com/spreadsheets/d/1-orozMbBQpaQvKh7RjkTj4STZ9mfxQfLtxZsCWm5BeU/edit" target="_blank" rel="noopener">공용 시트 열기 ↗</a> 에서 확인할 수 있어요.</p>
+
+  <div class="guide"><b>💌 한마디가 막막할 때, 세 가지 길잡이</b>
+    <ul>
+      <li><b>눌러 보니</b> — 어디에서 멈칫했는지 한 군데만 알려 주세요. 가장 값진 피드백입니다.</li>
+      <li><b>좋았던 점은</b> — 우리 반에서 쓰고 싶은 이유를 한 줄로.</li>
+      <li><b>이 앱이 대신하지 않았으면 하는 일은</b> — 끝까지 교사가 직접 할 일은 무엇일까요?</li>
+    </ul>
+  </div>
+
+  <h2>막힐 때 점검표</h2>
+  <p class="lead" style="margin-top:4px;">링크가 안 열리거나 화면이 비어 있을 때, 위에서부터 하나씩 확인해 보세요.</p>
+  <div class="chk" id="chk">
+    <label><input type="checkbox"><span>주소가 <b>/exec</b>로 끝나나요? (<code>/dev</code>로 끝나는 주소는 나만 열려요)</span></label>
+    <label><input type="checkbox"><span>배포 → 배포 관리에서 <b>접근 권한: 모든 사용자</b>로 되어 있나요?</span></label>
+    <label><input type="checkbox"><span>코드를 고친 뒤 <b>새 버전으로 배포</b>했나요? (저장만 하면 반영되지 않아요)</span></label>
+    <label><input type="checkbox"><span>Apps Script에서 함수를 <b>한 번 실행</b>해 권한을 허용했나요?</span></label>
+    <label><input type="checkbox"><span>시트 탭 이름이 코드에 적힌 이름과 <b>똑같나요</b>? (띄어쓰기까지)</span></label>
+    <label><input type="checkbox"><span>학교 계정이라 막혔다면, <b>개인 구글 계정</b>의 시트에서 만들어 보았나요?</span></label>
+    <label><input type="checkbox"><span>그래도 안 되면 Gemini에게 <b>오류 문구를 그대로</b> 붙여넣고 “원인과 고치는 순서를 알려 줘”라고 물어보았나요?</span></label>
+    <div class="prog" id="prog"></div>
+  </div>
+  <script>
+  (function(){
+    var K='stuck_check',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}');}catch(e){}
+    var ls=[].slice.call(document.querySelectorAll('#chk label')),pg=document.getElementById('prog');
+    function upd(){var n=ls.filter(function(l){return l.querySelector('input').checked;}).length;pg.textContent=n+' / '+ls.length+' 확인했어요';}
+    ls.forEach(function(l,i){var c=l.querySelector('input');c.checked=!!st[i];l.classList.toggle('ok',c.checked);c.addEventListener('change',function(){st[i]=c.checked;l.classList.toggle('ok',c.checked);try{localStorage.setItem(K,JSON.stringify(st));}catch(e){}upd();});});
+    upd();
+    var box=document.getElementById('share-embed'),URL_='https://script.google.com/macros/s/AKfycbw9SrLYtD1rCIG6S3gXBoPOVhGh5sns14P8nFfuHnWgunuLk-kM6_TNKsf8pjSsWGQ6/exec';
+    var f=document.createElement('iframe');f.src=URL_;f.title='웹앱 나눔터';f.setAttribute('loading','lazy');box.appendChild(f);
+    window.addEventListener('message',function(ev){var d=ev.data||{};if(d&&d.h&&/height/.test(d.type||'')){f.style.height=Math.max(600,d.h)+'px';}});
+  })();
+  </script>
+
+  <div class="brk">
+    <div style="font-size:2rem;">☕</div>
+    <h2>쉬는 시간</h2>
+    <p style="margin:.2em 0 0;color:#4a5a47;">나눔을 마치셨다면 잠시 쉬어 가요. 화면에서 눈을 떼고 몸을 풀거나, 마음쉼터에서 숨을 골라 보세요.</p>
+    <div class="tm" id="tm">10:00</div>
+    <div class="row"><button id="tgo">▶ 쉬는 시간 시작</button><button id="trs">↺ 처음으로</button><a class="bt main" href="https://jinah200.github.io/maeum/" target="_blank" rel="noopener">🌿 마음쉼터로 쉬러 가기</a></div>
+    <p style="margin:12px 0 0;font-size:.88rem;color:#5d6d5a;">마음쉼터는 새 창에서 열려요. 쉬고 나면 이 연수 창으로 돌아와 다음 단계를 이어 가요.</p>
+  </div>
+  <script>
+  (function(){
+    var sec=600,run=null,tm=document.getElementById('tm');
+    function fmt(){var m=Math.floor(sec/60),s=sec%60;tm.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;}
+    document.getElementById('tgo').addEventListener('click',function(){
+      if(run){clearInterval(run);run=null;this.textContent='▶ 이어서 쉬기';return;}
+      this.textContent='⏸ 잠깐 멈춤';
+      run=setInterval(function(){sec--;fmt();if(sec<=0){clearInterval(run);run=null;tm.textContent='다시 모여요 🙂';document.getElementById('tgo').textContent='▶ 쉬는 시간 시작';sec=600;}},1000);
+    });
+    document.getElementById('trs').addEventListener('click',function(){if(run){clearInterval(run);run=null;}sec=600;fmt();document.getElementById('tgo').textContent='▶ 쉬는 시간 시작';});
+  })();
+  </script>
+
+  <div class="nextstep" style="margin-top:22px;">
+    <span class="ns-t">쉬고 오셨다면, 앱에 담을 <b>내용</b>을 믿을 수 있게 채워 볼 차례입니다. <b>〈4 · Gemini Notebook〉</b>으로 이어집니다.</span>
+  </div>
+  <div class="pager"><a class="btn ghost" href="module5.html?v=20261218b">◀ 바이브 코딩</a><a class="btn" href="module3.html?v=20261218b" onclick="try{parent.postMessage({type:'goto',src:'module3.html'},'*');return false;}catch(e){}">다음 ▶ Gemini Notebook</a></div>
+  <div class="foot">코딩 몰라도 만든다, 교실 앱 워크숍 · 3 · 웹앱 나눔터</div>
+</div>
+<script src="app.js?v=20261218b"></script>
+</body>
+</html>

@@ -59,7 +59,6 @@
   <div class="brand"><span class="bt">🎄 코딩 몰라도 만든다, 교실 앱 워크숍</span><span class="bsub">GES · Gemini &amp; Gemini Notebook · 초·중·고 · 교육연수원·교육지원청</span></div>
   <div class="acts">
   <a class="sv-top" href="https://forms.gle/c3F2HAdHbyHX28X28" target="_blank" rel="noopener" title="연수생 사후설문 ">📝 사후설문</a>
-  <a class="ges-top" href="https://educertifications.google/google-ai-educator-series" target="_blank" rel="noopener" title="GES 공식 연수 바로가기">🎓 GES 바로가기</a>
   <a class="wow-top" href="https://jinah200.github.io/maeum/" target="_blank" rel="noopener" title="마음쉼터 — 쉬어가는 숲">🌿 마음쉼터</a>
   </div>
 </header>
@@ -68,7 +67,7 @@
     <button class="st" data-src="home.html" data-m="0"><span class="here">지금 여기</span><span class="dot">🏠</span><span class="nm">홈</span><span class="mn">시작</span></button>
     <button class="st" data-src="intro.html" data-m="25"><span class="here">지금 여기</span><span class="dot">1</span><span class="nm">여는 성찰</span><span class="mn">약 25분</span></button>
     <button class="st" data-src="module5.html" data-m="60"><span class="here">지금 여기</span><span class="dot">2</span><span class="nm">바이브 코딩</span><span class="mn">약 60분 · 중심</span></button>
-    <button class="st" data-src="aistudio.html" data-m="40"><span class="here">지금 여기</span><span class="dot">3</span><span class="nm">캔버스 실습</span><span class="mn">약 40분</span></button>
+    <button class="st" data-src="share.html" data-m="30"><span class="here">지금 여기</span><span class="dot">3</span><span class="nm">웹앱 나눔터</span><span class="mn">약 30분 · 쉬는 시간</span></button>
     <button class="st" data-src="module3.html" data-m="35"><span class="here">지금 여기</span><span class="dot">4</span><span class="nm">Notebook</span><span class="mn">약 35분</span></button>
     <button class="st" data-src="badge.html" data-m="25"><span class="here">지금 여기</span><span class="dot">5</span><span class="nm">GES 배지</span><span class="mn">약 25분</span></button>
   </div>
@@ -80,15 +79,15 @@
     <button class="rs" id="reset">스탬프 초기화</button>
   </div>
 </div>
-<div class="stage"><iframe id="frame" src="home.html?v=20261218a" title="연수 교안"></iframe></div>
+<div class="stage"><iframe id="frame" src="home.html?v=20261218b" title="연수 교안"></iframe></div>
 <div class="credit">🎄 제작: <b>by.똑지나쌤(정진아)</b></div>
 <canvas id="fx"></canvas><div class="toast" id="toast"></div>
 <script>
 (function(){
-  var VER="20261218a", frame=document.getElementById('frame');
+  var VER="20261218b", frame=document.getElementById('frame');
   var nodes=[].slice.call(document.querySelectorAll('.st')), cur=0, KEY='ges_journey_v1';
-  var NAMES=['홈','여는 성찰','바이브 코딩','캔버스 실습','Notebook','GES 배지'];
-  var CHEER=['','첫 걸음! 오늘의 질문을 적어 볼까요 ✏️','앱이 열립니다. 고르고 복사하면 끝! 🚀','진짜로 움직이는 앱까지 왔어요 🎉','내 자료로 똑똑하게 채워 봐요 📚','마지막 단계! 배지를 받으러 가요 🏅'];
+  var NAMES=['홈','여는 성찰','바이브 코딩','웹앱 나눔터','Notebook','GES 배지'];
+  var CHEER=['','첫 걸음! 오늘의 질문을 적어 볼까요 ✏️','앱이 열립니다. 고르고 복사하면 끝! 🚀','내 웹앱을 나누고, 푹 쉬어 가요 ☕','내 자료로 똑똑하게 채워 봐요 📚','마지막 단계! 배지를 받으러 가요 🏅'];
   function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }
   function save(o){ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
   var seen=load();
