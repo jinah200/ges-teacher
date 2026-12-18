@@ -39,7 +39,7 @@ window.GESB={register:function(id,cfg){
 
   function curLevel(){ try{ return localStorage.getItem('ges_level')||'elem'; }catch(e){ return 'elem'; } }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-  function norm(o){ return typeof o==='string' ? {l:o,v:o,d:false} : {l:o[0],v:(o[1]!=null?o[1]:o[0]),d:!!o[2]}; }
+  function norm(o){ return typeof o==='string' ? {l:o,v:o,d:false,t:''} : {l:o[0],v:(o[1]!=null?o[1]:o[0]),d:!!o[2],t:(o[3]||'')}; }
 
   /* 고른 내용·적은 내용을 이 기기(브라우저)에 자동 저장 — 다른 단계로 옮겼다 돌아와도 남습니다 */
   function skey(id){ return 'gesb_state_v1:'+id; }
@@ -76,7 +76,25 @@ window.GESB={register:function(id,cfg){
       // 레벨이 바뀌어 선택지가 사라졌으면 기본값으로
       s.sel=s.sel.filter(function(i){ return i<opts.length; });
       if(!s.sel.length && !s.cus && !g.none && (g.max||1)===1 && opts.length) s.sel=[0];
+      if(g.link) self.applyLink(g,s);
     });
+  };
+  /* 앞 단계(예: 2-2)에서 고른 주제를 읽어 이 칸에 자동으로 채움 */
+  Builder.prototype.srcState=function(l){
+    try{ var o=JSON.parse(localStorage.getItem(skey(l.frm))||'null'); return o && o.st && o.st[l.key] ? o.st[l.key] : null; }catch(e){ return null; }
+  };
+  Builder.prototype.applyLink=function(g,s){
+    var l=g.link, src=this.srcState(l); this.linkInfo={kind:'none'};
+    var cfg=REG[l.frm], sg=cfg && cfg.groups.filter(function(x){return x.key===l.key;})[0];
+    if(!src || !sg){ return; }
+    if(src.cus && (src.ct||'').trim()){ this.linkInfo={kind:'custom',label:src.ct.trim()}; return; }
+    var idx=(src.sel&&src.sel.length)?src.sel[0]:0, so=sg.opts.map(norm)[idx]; if(!so) return;
+    var label=so.l;
+    if(idx>=l.off && idx<l.off+l.n){
+      var sig=String(idx);
+      if(s._lk!==sig){ s.sel=[idx-l.off]; s.cus=false; s._lk=sig; }
+      this.linkInfo={kind:'ok',label:label};
+    } else { this.linkInfo={kind:'other',label:label,to:l.to}; }
   };
   Builder.prototype.val=function(g){
     if(g.calc){ var me=this; return g.calc(function(k){ var gg=me.conf().groups.filter(function(x){return x.key===k;})[0]; return gg?me.val(gg):''; }); }
@@ -103,6 +121,8 @@ window.GESB={register:function(id,cfg){
         });
         if(g.custom) html+='<button type="button" class="chip cus'+(s.cus?' on':'')+'" data-k="'+g.key+'" data-i="c">✏️ 직접 쓰기</button>';
         html+='</div>';
+        if(g.filterfor) html+='<div class="fnote" data-for="'+g.filterfor+'"></div>';
+        if(g.link) html+=self.linkNote();
         if(g.custom) html+='<input class="btext cinp" type="text" data-k="'+g.key+'" data-c="1" placeholder="'+esc(g.cph||'직접 입력')+'" value="'+esc(s.ct||'')+'" style="'+(s.cus?'':'display:none')+'">';
       }
       html+='</div>';
@@ -119,7 +139,32 @@ window.GESB={register:function(id,cfg){
       '<div class="minewarn" id="mw"></div>'+
       '<pre class="bout'+(this.cfg.code?' code':'')+'"></pre></div>';
     this.root.querySelectorAll('.whoami button').forEach(function(b){ b.addEventListener('click',function(){ var lv=b.dataset.lv; try{ localStorage.setItem('ges_level',lv); }catch(x){} if(window.__setLevel) window.__setLevel(lv); else INST.forEach(function(i){ i.level=lv; i.draw(); }); }); });
-    this.bind(); this.renderOut(null);
+    this.bind(); this.applyFilter(); this.renderOut(null);
+  };
+  Builder.prototype.linkNote=function(){
+    var i=this.linkInfo||{kind:'none'}, m;
+    if(i.kind==='ok') m='<div class="lknote ok">✅ 2-2에서 고른 <b>'+esc(i.label)+'</b>이(가) 자동으로 선택됐어요. 다른 주제로 바꾸고 싶으면 아래에서 다시 고르세요.</div>';
+    else if(i.kind==='other') m='<div class="lknote warn">2-2에서 고른 <b>'+esc(i.label)+'</b>은(는) 이 페이지가 아니라 <b>'+i.to+'</b>에서 이어 갑니다. 이 페이지에서 만들려면 아래에서 직접 고르세요.</div>';
+    else if(i.kind==='custom') m='<div class="lknote">2-2에서 직접 쓰신 주제 「'+esc(i.label)+'」는 아래에서 가장 가까운 것을 고르면 시트 설계가 채워져요. 맞는 게 없으면 ✏️ 직접 쓰기로 설계를 적어도 됩니다.</div>';
+    else m='<div class="lknote">2-2에서 앱 주제를 고르면 여기에 자동으로 채워져요. 아직이라면 아래에서 고르세요.</div>';
+    return m;
+  };
+  /* 학교급·상황을 고르면 어울리는 주제만 보여 줌 */
+  Builder.prototype.applyFilter=function(){
+    var self=this, root=this.root;
+    this.conf().groups.forEach(function(g){
+      if(!g.filterby) return;
+      var fg=self.conf().groups.filter(function(x){return x.key===g.filterby;})[0], fs=self.state[g.filterby];
+      var tag=(fg && fs && fs.sel.length) ? fg.opts.map(norm)[fs.sel[0]].v : 'all';
+      var s=self.state[g.key], n=0, tot=0;
+      g.opts.map(norm).forEach(function(o,i){
+        var chip=root.querySelector('.chip[data-k="'+g.key+'"][data-i="'+i+'"]'); if(!chip) return;
+        var show=(tag==='all') || (o.t||'').split(' ').indexOf(tag)>=0 || s.sel.indexOf(i)>=0;
+        chip.style.display=show?'':'none'; tot++; if(show) n++;
+      });
+      var note=root.querySelector('.fnote[data-for="'+g.key+'"]');
+      if(note) note.textContent = tag==='all' ? '' : '이 상황에 어울리는 주제 '+n+'가지만 추렸어요. 전체를 보려면 위에서 “전체 보기”를 고르세요.';
+    });
   };
   Builder.prototype.lines=function(){
     var self=this, c=this.conf(), gm={};
@@ -184,6 +229,7 @@ window.GESB={register:function(id,cfg){
         });
         var ci=root.querySelector('.cinp[data-k="'+k+'"]'); if(ci){ ci.style.display=s.cus?'':'none'; if(s.cus) ci.focus(); }
         self.renderOut(k);
+        self.applyFilter();
       });
     });
     root.querySelectorAll('.btext').forEach(function(inp){

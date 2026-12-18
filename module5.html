@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>2-1 · 바이브 코딩 — 두 갈래 길</title>
-<link rel="stylesheet" href="style.css?v=20261218b">
+<link rel="stylesheet" href="style.css?v=20261219a">
 </head>
 <body>
 <div class="wrap">
   <div class="mod-head"><span class="pill">2 · 바이브 코딩</span><span class="pill">약 60분</span></div>
-  <nav class="sub" aria-label="바이브 코딩 단계"><a href="module5.html?v=20261218b" class="on"><b>2-1</b> 길 이해</a><a href="module5b.html?v=20261218b"><b>2-2</b> 앱 만들기</a><a href="module5c.html?v=20261218b"><b>2-3</b> 첫인상 · 다듬기</a><a href="module5d.html?v=20261218b"><b>2-4</b> 시트 연결 · 파일 2개</a><a href="module5e.html?v=20261218b"><b>2-5</b> 도전 · 파일 3개 ★</a></nav>
+  <nav class="sub" aria-label="바이브 코딩 단계"><a href="module5.html?v=20261219a" class="on"><b>2-1</b> 길 이해</a><a href="module5b.html?v=20261219a"><b>2-2</b> 앱 만들기</a><a href="module5c.html?v=20261219a"><b>2-3</b> 첫인상 · 다듬기</a><a href="module5d.html?v=20261219a"><b>2-4</b> 시트 연결 · 파일 2개</a><a href="module5e.html?v=20261219a"><b>2-5</b> 도전 · 파일 3개 ★</a></nav>
   <h1>같은 바이브 코딩, 두 갈래 길</h1>
   <p class="lead">말로 시키면 AI가 앱을 만들어 줍니다. 그런데 앱에는 <b>혼자 쓰는 앱</b>과 <b>함께 쓰는 앱</b>이 있어요. 이 차이를 알면 오늘 무엇을 만들지 바로 정할 수 있습니다.</p>
 
@@ -51,6 +51,8 @@
     .res{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--blue-l);line-height:1.7;}
     .tg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0;}
     .tg h3{margin:.2em 0 .2em;font-size:1.02rem;} .tg .sub2{color:var(--gray);font-size:.9rem;margin:0 0 8px;}
+    .lvbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px;} .lvbar button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:.9rem;cursor:pointer;color:#2a3350;} .lvbar button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700;}
+    .lvcount{margin:.2em 0 .6em;color:var(--gray);font-size:.88rem;} .tp.hide{display:none;}
     .tp{display:flex;gap:10px;background:#fff;border:1px solid var(--line-l);border-radius:14px;padding:10px 12px;margin:8px 0;}
     .tp.b{border-color:#e6c27a;background:#fffaf0;} .tp .te{font-size:1.6rem;line-height:1.2;}
     .tp p{margin:.1em 0 0;color:var(--gray);font-size:.88rem;line-height:1.55;}
@@ -240,17 +242,32 @@
   })();
   </script>
 
-  <h2>⑥ 오늘 만들 수 있는 앱 11가지</h2>
-  <p class="lead">파일 2개로 끝나는 앱과, appsscript.json에 <b>권한</b>을 더 적어야 하는 앱으로 나눴어요. 처음이라면 왼쪽에서 고르세요.</p>
+  <h2>⑥ 오늘 만들 수 있는 앱 38가지</h2>
+  <p class="lead">교실 수업뿐 아니라 특수학급, 교사 업무, 일상에서도 쓸 수 있는 앱을 모았어요. 아래에서 <b>내 상황</b>을 누르면 어울리는 앱만 추려 보여 줍니다. 파일 2개로 끝나는 앱과, appsscript.json에 <b>권한</b>을 더 적어야 하는 앱으로 나눴어요. 처음이라면 왼쪽에서 고르세요.</p>
+  <div class="lvbar" id="lvbar"><button type="button" class="" data-t="elem">초등 학생</button><button type="button" class="" data-t="mid">중학생</button><button type="button" class="" data-t="high">고등학생</button><button type="button" class="" data-t="sped">특수교육</button><button type="button" class="" data-t="tch">교사 업무·연수</button><button type="button" class="" data-t="life">일상·모임</button><button type="button" class="on" data-t="all">전체 보기</button></div>
+  <p class="lvcount" id="lvcount"></p>
   <div class="tg">
-    <div><h3>📒 파일 2개 · 권한 설정 그대로</h3><p class="sub2">Code.gs + index.html · 시트 권한만 사용</p><div class="tp"><div class="te">🚦</div><div><b>이해도 신호등</b><p>수업 끝 1분, 초록·노랑·빨강을 누르면 교사 화면에 분포가 바로 떠요</p></div></div><div class="tp"><div class="te">💭</div><div><b>생각 말풍선 보드</b><p>주제어를 띄우면 아이들의 짧은 문장이 칠판 위에 말풍선으로 떠올라요</p></div></div><div class="tp"><div class="te">📣</div><div><b>우리 반 질문 마당</b><p>궁금한 점을 올리고 공감을 누르는 질문 게시판</p></div></div><div class="tp"><div class="te">🗳</div><div><b>학급 회의 투표판</b><p>안건을 올리고 한 사람 한 표로 찬반 결과를 막대로 봐요</p></div></div><div class="tp"><div class="te">🧑‍🤝‍🧑</div><div><b>모둠 현황판</b><p>모둠별 진행 상태를 한눈에, 도움 필요 모둠은 맨 위에</p></div></div><div class="tp"><div class="te">✅</div><div><b>관찰 기록장 (교사용)</b><p>번호별로 참여·협력·탐구를 체크하고 학생별로 모아 봐요</p></div></div></div>
-    <div><h3>🔐 파일 3개 · 권한을 더해요 ★</h3><p class="sub2">Code.gs + index.html + appsscript.json</p><div class="tp b"><div class="te">📂</div><div><b>과제·사진 제출함</b><p>학생이 올린 파일이 내 드라이브 폴더에 과제별로 정리돼요</p><span class="key">🔐 드라이브</span></div></div><div class="tp b"><div class="te">📅</div><div><b>발표·면담 신청 + 캘린더</b><p>빈 시간을 골라 신청하면 내 캘린더에 일정이 자동으로 생겨요</p><span class="key">🔐 캘린더</span></div></div><div class="tp b"><div class="te">✉️</div><div><b>신청 접수 + 마감 메일</b><p>정원이 차는 순간 나에게 알림 메일이 한 통 와요</p><span class="key">🔐 메일</span></div></div><div class="tp b"><div class="te">📄</div><div><b>활동 모음 문서 만들기</b><p>모둠 글을 단추 하나로 구글 문서 한 편으로 정리해요</p><span class="key">🔐 문서·드라이브</span></div></div><div class="tp b"><div class="te">🤖</div><div><b>AI 격려 피드백 ★★</b><p>Gemini가 만든 초안을 교사가 확인해 공개해요(학교 정책 확인)</p><span class="key">🔐 외부 AI 호출</span></div></div></div>
+    <div><h3>📒 파일 2개 · 권한 설정 그대로</h3><p class="sub2">Code.gs + index.html · 시트 권한만 사용</p><div class="tp" data-t="elem mid high sped"><div class="te">🚦</div><div><b>이해도 신호등</b><p>수업 끝 1분, 초록·노랑·빨강을 누르면 분포가 바로 떠요</p></div></div><div class="tp" data-t="elem mid high tch life"><div class="te">💭</div><div><b>생각 말풍선 보드</b><p>주제어를 띄우면 짧은 문장이 칠판에 말풍선으로 떠올라요</p></div></div><div class="tp" data-t="elem mid high"><div class="te">📣</div><div><b>우리 반 질문 마당</b><p>궁금한 점을 올리고 공감을 누르는 질문 게시판</p></div></div><div class="tp" data-t="elem mid high"><div class="te">🗳</div><div><b>학급 회의 투표판</b><p>안건을 올리고 한 사람 한 표로 찬반을 막대로 봐요</p></div></div><div class="tp" data-t="elem mid high"><div class="te">🧑‍🤝‍🧑</div><div><b>모둠 현황판</b><p>모둠별 진행 상태를 한눈에, 도움 필요 모둠은 맨 위에</p></div></div><div class="tp" data-t="tch"><div class="te">✅</div><div><b>관찰 기록장(교사용)</b><p>번호별로 참여·협력·탐구를 체크하고 학생별로 모아 봐요</p></div></div><div class="tp" data-t="elem sped mid"><div class="te">🌤</div><div><b>오늘의 마음 날씨</b><p>그림 하나로 오늘 기분을 고르고 우리 반 마음 날씨를 봐요</p></div></div><div class="tp" data-t="elem mid"><div class="te">🌱</div><div><b>관찰 일기</b><p>식물·곤충의 측정값을 쌓으면 변화가 선 그래프로 이어져요</p></div></div><div class="tp" data-t="elem mid high life"><div class="te">📚</div><div><b>독서 마라톤</b><p>읽은 쪽수가 모여 우리 반 목표를 향해 달려가요</p></div></div><div class="tp" data-t="elem mid sped life"><div class="te">🌟</div><div><b>칭찬 릴레이</b><p>고마운 점을 카드로 남기고 확인 후 칭찬 벽에 붙여요</p></div></div><div class="tp" data-t="elem mid high"><div class="te">🧠</div><div><b>오늘의 퀴즈</b><p>시트에 낸 문제를 풀고 바로 확인, 문항별 정답률도 막대로</p></div></div><div class="tp" data-t="elem mid high tch"><div class="te">🎲</div><div><b>모둠·자리 뽑기(교사용)</b><p>번호로 모둠·발표 순서를 뽑고 결과를 기록해 둬요</p></div></div><div class="tp" data-t="elem"><div class="te">🧹</div><div><b>1인 1역 당번 체크</b><p>역할 카드를 체크하고 오늘 안 한 역할을 한눈에 봐요</p></div></div><div class="tp" data-t="mid high elem"><div class="te">📰</div><div><b>우리 반 뉴스 클리핑</b><p>기사 링크에 한 줄 요약과 내 생각을 남겨 서로 읽어요</p></div></div><div class="tp" data-t="mid high elem"><div class="te">🎤</div><div><b>발표 동료평가</b><p>기준 3가지 별점과 칭찬·바라는 점을 모아 발표자에게 줘요</p></div></div><div class="tp" data-t="mid high elem"><div class="te">🧪</div><div><b>실험 결과 모으기</b><p>모둠 측정값을 모아 평균선과 함께 막대로 비교해요</p></div></div><div class="tp" data-t="high mid"><div class="te">📈</div><div><b>나의 탐구 일지</b><p>활동·배운 점·다음 계획을 쌓고 키워드로 모아 봐요</p></div></div><div class="tp" data-t="high mid"><div class="te">🆘</div><div><b>질문·멘토링 신청</b><p>막힌 곳을 올리면 접수→확인 중→해결로 상태가 바뀌어요</p></div></div><div class="tp" data-t="high mid"><div class="te">📝</div><div><b>오답 노트</b><p>틀린 이유별로 모아 보고 다시 풀 날짜를 알려 줘요</p></div></div><div class="tp" data-t="high mid tch life"><div class="te">🏫</div><div><b>행사 준비 체크 보드</b><p>할 일 상태를 바꾸며 진행률을 함께 봐요</p></div></div><div class="tp" data-t="sped elem"><div class="te">🖼</div><div><b>그림 말하기 판</b><p>글자 없이 그림 버튼으로 마음을 전하고 소리로 읽어 줘요</p></div></div><div class="tp" data-t="sped elem"><div class="te">📅</div><div><b>오늘 일과 카드</b><p>하루 일과를 그림 카드로 보고 끝낸 카드에 별을 붙여요</p></div></div><div class="tp" data-t="sped elem mid"><div class="te">🏅</div><div><b>작은 성공 스티커</b><p>해낸 일을 고르면 스티커가 쌓여요(비교 없음)</p></div></div><div class="tp" data-t="sped elem"><div class="te">🔤</div><div><b>소리 낱말 카드</b><p>그림·낱말 카드를 소리로 읽고 알았어요/다시로 표시해요</p></div></div><div class="tp" data-t="tch elem"><div class="te">📞</div><div><b>가정통신문 읽음 확인</b><p>번호로 읽음을 체크하고 안 읽은 번호를 교사가 봐요</p></div></div><div class="tp" data-t="tch elem life"><div class="te">💸</div><div><b>준비물·비용 걷기 현황</b><p>낸 번호/안 낸 번호를 격자로 보는 현황판(금액 없음)</p></div></div><div class="tp" data-t="tch"><div class="te">⭐</div><div><b>연수 만족도 · 한 줄 평</b><p>별점과 한 줄 의견이 바로 모이는 현장 만족도 앱</p></div></div><div class="tp" data-t="life tch"><div class="te">🍽</div><div><b>모임 장소·메뉴 투표</b><p>후보를 올리고 한 사람 한 표로 정해요</p></div></div><div class="tp" data-t="life elem"><div class="te">🏃</div><div><b>습관 챌린지</b><p>운동·독서 같은 습관을 체크하고 연속 일수를 함께 봐요</p></div></div><div class="tp" data-t="life"><div class="te">🧾</div><div><b>간단 가계부</b><p>분류별 합계를 막대로 보는 가계부(계좌 정보 없음)</p></div></div><div class="tp" data-t="life elem"><div class="te">🪴</div><div><b>반려식물·동물 돌봄 기록</b><p>물·밥·병원 기록과 다음 돌봄 알림 배지</p></div></div></div>
+    <div><h3>🔐 파일 3개 · 권한을 더해요 ★</h3><p class="sub2">Code.gs + index.html + appsscript.json</p><div class="tp b" data-t="elem mid high"><div class="te">📂</div><div><b>과제·사진 제출함</b><p>올린 파일이 내 드라이브에 과제별로 정리돼요</p><span class="key">🔐 드라이브</span></div></div><div class="tp b" data-t="mid high tch"><div class="te">📅</div><div><b>발표·면담 신청 + 캘린더</b><p>빈 시간을 골라 신청하면 내 캘린더에 일정이 생겨요</p><span class="key">🔐 캘린더</span></div></div><div class="tp b" data-t="tch elem mid high life"><div class="te">✉️</div><div><b>신청 접수 + 마감 메일</b><p>정원이 차는 순간 나에게 알림 메일이 한 통 와요</p><span class="key">🔐 메일</span></div></div><div class="tp b" data-t="mid high tch elem"><div class="te">📄</div><div><b>활동 모음 문서 만들기</b><p>모둠 글을 단추 하나로 구글 문서 한 편으로 정리해요</p><span class="key">🔐 드라이브 · 문서</span></div></div><div class="tp b" data-t="tch mid high"><div class="te">🤖</div><div><b>AI 격려 피드백</b><p>Gemini 초안을 교사가 확인해 공개해요(학교 정책 확인)</p><span class="key">🔐 외부 AI 호출</span></div></div><div class="tp b" data-t="life tch"><div class="te">🗓</div><div><b>모임·가족 일정 → 내 캘린더</b><p>올린 일정이 내 구글 캘린더에 자동으로 생겨요</p><span class="key">🔐 캘린더</span></div></div><div class="tp b" data-t="life tch sped elem"><div class="te">🗂</div><div><b>사진·파일 모음함</b><p>행사 사진을 날짜별 폴더로 모아 정리해요</p><span class="key">🔐 드라이브</span></div></div></div>
   </div>
   <div class="tip"><b>왜 ★은 appsscript.json을 고칠까요?</b> 수업의 기본 설정에는 <b>시트를 써도 된다는 권한 하나</b>만 들어 있습니다. 드라이브나 캘린더를 쓰려면 권한을 더 적어 줘야 하고, 그렇지 않으면 실행할 때 “권한이 없습니다” 오류가 납니다.</div>
   <div class="note"><b>개인정보 금지.</b> 어느 길이든 학생은 번호나 별명으로만 씁니다. 이름·연락처·얼굴 사진은 받지 않아요.</div>
-  <div class="pager"><a class="btn" href="module5b.html?v=20261218b">다음 ▶ 2-2 앱 만들기</a></div>
+  <script>
+  (function(){
+    var bar=document.getElementById('lvbar'), cnt=document.getElementById('lvcount');
+    function go(tag){
+      var n=0,all=document.querySelectorAll('.tp');
+      all.forEach(function(c){ var ok=tag==='all'||(c.dataset.t||'').split(' ').indexOf(tag)>=0; c.classList.toggle('hide',!ok); if(ok) n++; });
+      bar.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on',b.dataset.t===tag); });
+      cnt.textContent= tag==='all' ? '전체 '+all.length+'가지' : '이 상황에 어울리는 앱 '+n+'가지';
+    }
+    bar.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) go(b.dataset.t); });
+    go('all');
+  })();
+  </script>
+  <div class="pager"><a class="btn" href="module5b.html?v=20261219a">다음 ▶ 2-2 앱 만들기</a></div>
   <div class="foot">코딩 몰라도 만든다, 교실 앱 워크숍 · 2 · 바이브 코딩</div>
 </div>
-<script src="app.js?v=20261218b"></script>
+<script src="app.js?v=20261219a"></script>
 </body>
 </html>

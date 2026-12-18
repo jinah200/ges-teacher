@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>2-5 · 시트 연결 · 파일 3개</title>
-<link rel="stylesheet" href="style.css?v=20261218b">
+<link rel="stylesheet" href="style.css?v=20261219a">
 </head>
 <body>
 <div class="wrap">
   <div class="mod-head"><span class="pill">2 · 바이브 코딩</span><span class="pill">약 60분</span></div>
-  <nav class="sub" aria-label="바이브 코딩 단계"><a href="module5.html?v=20261218b"><b>2-1</b> 길 이해</a><a href="module5b.html?v=20261218b"><b>2-2</b> 앱 만들기</a><a href="module5c.html?v=20261218b"><b>2-3</b> 첫인상 · 다듬기</a><a href="module5d.html?v=20261218b"><b>2-4</b> 시트 연결 · 파일 2개</a><a href="module5e.html?v=20261218b" class="on"><b>2-5</b> 도전 · 파일 3개 ★</a></nav>
+  <nav class="sub" aria-label="바이브 코딩 단계"><a href="module5.html?v=20261219a"><b>2-1</b> 길 이해</a><a href="module5b.html?v=20261219a"><b>2-2</b> 앱 만들기</a><a href="module5c.html?v=20261219a"><b>2-3</b> 첫인상 · 다듬기</a><a href="module5d.html?v=20261219a"><b>2-4</b> 시트 연결 · 파일 2개</a><a href="module5e.html?v=20261219a" class="on"><b>2-5</b> 도전 · 파일 3개 ★</a></nav>
   <h1>시트 연결 ㉡ — 권한을 더하는 앱 ★</h1>
   <p class="lead">드라이브·캘린더·메일·문서·AI처럼 <b>시트 밖의 서비스</b>를 움직이는 앱입니다. 파일 두 개에 <b>권한 설정(appsscript.json)</b>이 하나 더 필요해요. 2-4를 해 본 뒤 도전하세요.</p>
   <h2>① 왜 권한 설정을 고칠까요?</h2>
@@ -21,6 +21,8 @@
     <tr><td>✉️ 신청 접수 + 마감 메일</td><td>메일 보내기 · 내 이메일</td><td>MailApp, Session</td></tr>
     <tr><td>📄 활동 모음 문서</td><td>구글 문서 · 드라이브</td><td>DocumentApp, DriveApp</td></tr>
     <tr><td>🤖 AI 격려 피드백</td><td>외부 호출</td><td>UrlFetchApp</td></tr>
+    <tr><td>🗓 모임·가족 일정 → 내 캘린더</td><td>캘린더</td><td>CalendarApp</td></tr>
+    <tr><td>🗂 사진·파일 모음함</td><td>드라이브</td><td>DriveApp</td></tr>
   </table>
   <style>
     .fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin:18px 0 8px;}
@@ -64,7 +66,7 @@
   </script>
 
   <h2>② 세 파일 프롬프트</h2>
-  <p class="lead">2-2에서 만든 앱과 <b>같은 대화</b>에 이어 붙입니다. 주제를 고르면 <b>필요한 권한이 appsscript.json에 자동으로</b> 들어가요.</p>
+  <p class="lead">2-2에서 만든 앱과 <b>같은 대화</b>에 이어 붙입니다. 2-2에서 고른 주제가 자동으로 선택되고, <b>필요한 권한이 appsscript.json에 자동으로</b> 들어가요.</p>
   <div class="builder" data-b="sheet3"></div>
 
   <h2>③ 권한 설정 바꿔 보기</h2>
@@ -103,11 +105,11 @@
   <div class="nextstep">
     <span class="ns-t">앱에 담을 <b>내용</b>은 믿을 수 있어야 합니다. <b>〈4 · Gemini Notebook〉</b>으로 이어집니다.</span>
   </div>
-  <div class="pager"><a class="btn ghost" href="module5d.html?v=20261218b">◀ 2-4 시트 연결 · 파일 2개</a></div>
+  <div class="pager"><a class="btn ghost" href="module5d.html?v=20261219a">◀ 2-4 시트 연결 · 파일 2개</a></div>
   <div class="foot">코딩 몰라도 만든다, 교실 앱 워크숍 · 2 · 바이브 코딩</div>
 </div>
-<script src="app.js?v=20261218b"></script>
-<script src="builder-engine.js?v=20261218b"></script>
-<script src="builders-v3.js?v=20261218b"></script>
+<script src="app.js?v=20261219a"></script>
+<script src="builder-engine.js?v=20261219a"></script>
+<script src="builders-v3.js?v=20261219a"></script>
 </body>
 </html>

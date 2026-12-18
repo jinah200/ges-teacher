@@ -4,8 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>홈 · 코딩 몰라도 만든다, 교실 앱 워크숍</title>
-<link rel="stylesheet" href="style.css?v=20261218b">
+<link rel="stylesheet" href="style.css?v=20261219a">
 <style>
+  #gosuFrame{width:100%;border:1px solid var(--line);border-radius:16px;background:#fbf7ef;display:block;}
+  .gl{display:grid;gap:10px;margin-top:12px;} .gi{background:#fffdf8;border:1px solid var(--line);border-left:3px solid #c99a2e;border-radius:4px 12px 12px 4px;padding:10px 14px;} .gi b{color:var(--blue-d);} .gi small{color:var(--gray);margin-left:6px;}
+  .gform textarea,.gform input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:.98rem;background:#fffefb;margin-top:6px;}
   .hl{background:linear-gradient(180deg,transparent 58%,#ffe4a0 58%);padding:0 .05em;}
   .hl-g{background:linear-gradient(180deg,transparent 58%,#d2e7d8 58%);padding:0 .05em;color:var(--blue-d);font-weight:700;}
   .hero-sub .hl,.hero-sub .hl-g{font-weight:600;}
@@ -56,22 +59,10 @@
     <p class="sc-note">※ 모두 코딩 전문가가 아니어도 만든 사이트입니다. 앞의 두 곳은 Gemini로, 마지막 아카이브는 AI 에이전트가 깃허브에 정리했습니다. 오늘 이 워크숍에서 그 방법을 함께 익힙니다.</p>
   </section>
 
-  <!-- ② AI와 교실, 요즘 이야기 -->
-  <h2>AI를 쓰는 방식이 조금씩 달라지고 있습니다</h2>
-  <p class="lead">생성형 AI가 교실에 들어온 지 몇 해 사이, 쓰는 방식이 조금씩 바뀌었습니다. 처음엔 ‘AI를 어떻게 쓸까’였는데, 요즘은 한 사람이 여러 도구에 일을 나눠 맡기기도 합니다.</p>
-  <div class="twoway">
-    <div class="way">
-      <span class="way-badge canvas" style="background:var(--gray);">예전</span>
-      <div class="way-name">하나의 AI에게 묻기</div>
-      <p class="way-desc">내가 묻고, AI가 답하면 받아서 씁니다.</p>
-    </div>
-    <div class="way">
-      <span class="way-badge studio" style="background:var(--blue);">요즘</span>
-      <div class="way-name">여러 도구와 함께</div>
-      <p class="way-desc">방향을 정해 두면, 여러 도구가 부분을 나눠 맡습니다.</p>
-    </div>
-  </div>
-  <p class="lead">달라진 것은 도구의 수가 아니라 <span class="hl">무엇을 맡길지 정하는 일</span>의 중요성입니다. 도구가 좋아질수록 손이 가는 일은 줄지만, 무엇을 왜 만들지 정하는 교사의 역할은 더 커집니다.</p>
+  <!-- ② 오늘의 질문 · 함께 보기 -->
+  <h2>진짜 AI를 잘 쓰는 고수는 어떤 사람이라고 생각하세요?</h2>
+  <p class="lead">정답은 없습니다. 지금 떠오르는 생각을 한두 줄로 적어 주세요. 올리면 아래에서 <span class="hl">다른 선생님들의 생각</span>을 함께 볼 수 있습니다. 실명 대신 별명을 써 주세요.</p>
+  <div id="gosu-embed"></div>
 
   <h2>AI가 대신 정해 주지 못하는 것</h2>
   <p class="lead">AI는 ‘무엇을 할지’는 금세 제안합니다. 하지만 ‘나는 무엇을 원하는가’, ‘이 수업을 왜 하는가’는 대신 답해 주지 못합니다. <span class="hl-g">그 답은 선생님이 직접 찾아야 합니다.</span></p>
@@ -119,11 +110,37 @@
   <div class="foot">코딩 몰라도 만든다, 교실 앱 워크숍 · 초·중·고 교사 연수</div>
 </div>
 
-<script src="app.js?v=20261218b"></script>
+<script src="app.js?v=20261219a"></script>
 <script>
   document.querySelectorAll('.mcard').forEach(function(c){
     c.addEventListener('click',function(){ try{ window.parent.postMessage({type:'goto',src:c.dataset.go},'*'); }catch(e){} });
   });
+</script>
+<script>
+(function(){
+  // ▼ 「고수」 Apps Script 웹앱을 배포한 뒤 발급되는 /exec 주소를 여기에 붙여넣으세요.
+  var GOSU_APP_URL = '';
+  var mount=document.getElementById('gosu-embed');
+  if(!mount) return;
+  if(GOSU_APP_URL){
+    var f=document.createElement('iframe'); f.id='gosuFrame'; f.src=GOSU_APP_URL; f.style.height='640px'; f.setAttribute('loading','lazy');
+    mount.appendChild(f);
+    window.addEventListener('message',function(ev){ var d=ev.data||{}; if(d.type==='gosu-height'&&d.h) f.style.height=Math.max(420,d.h)+'px'; });
+    return;
+  }
+  var K='gosu_local';
+  function get(){ try{ return JSON.parse(localStorage.getItem(K)||'[]'); }catch(e){ return []; } }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  mount.innerHTML='<div class="journal gform"><textarea id="g_t" rows="3" maxlength="300" placeholder="예: AI의 답을 그대로 쓰지 않고, 왜 그런지 되물어 보는 사람"></textarea><input id="g_n" maxlength="20" placeholder="별명 (선택)"><button class="save" id="g_s" type="button">내 생각 올리기</button> <span class="hint">공용 시트를 연결하기 전이라 이 기기에서만 보입니다.</span></div><div class="gl" id="g_l"></div>';
+  function draw(){ document.getElementById('g_l').innerHTML=get().slice().reverse().map(function(r){ return '<div class="gi"><b>'+esc(r.n||'익명')+'</b><small>'+esc(r.d)+'</small><div>'+esc(r.t)+'</div></div>'; }).join(''); }
+  document.getElementById('g_s').addEventListener('click',function(){
+    var t=document.getElementById('g_t').value.trim(); if(!t) return;
+    var a=get(), d=new Date(); a.push({t:t,n:document.getElementById('g_n').value.trim(),d:(d.getMonth()+1)+'/'+d.getDate()+' '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2)});
+    try{ localStorage.setItem(K,JSON.stringify(a)); }catch(e){}
+    document.getElementById('g_t').value=''; draw();
+  });
+  draw();
+})();
 </script>
 </body>
 </html>

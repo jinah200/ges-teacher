@@ -785,3 +785,9 @@ body::before{content:none !important;}
 .builder>*{min-width:0;}
 @media(max-width:820px){.builder{grid-template-columns:minmax(0,1fr);}}
 .builder pre,.builder textarea{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;}
+
+/* 빌더: 앞 단계 자동 연결 안내 · 학교급 필터 */
+.lknote{margin:8px 0 2px;padding:8px 12px;border-radius:10px;font-size:.88rem;line-height:1.6;background:#f3efe6;color:var(--gray);}
+.lknote.ok{background:#e6f2ea;color:var(--blue-d);}
+.lknote.warn{background:#fff1cc;color:#7a5200;}
+.fnote{margin:6px 2px 0;font-size:.84rem;color:var(--gray);}
